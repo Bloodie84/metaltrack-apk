@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité — Metal Track</title>
+<meta name="description" content="Politique de confidentialité de l’application Metal Track.">
+<link rel="icon" href="icone.png">
+<style>
+:root{--fond:#F4F1EA;--carte:#FFFFFF;--texte:#23272D;--doux:#5E5A52;--or:#8A5D12;--trait:#E6DFD0}
+@media (prefers-color-scheme:dark){:root{--fond:#0B0E12;--carte:#141920;--texte:#E9E6DF;--doux:#A9A397;--or:#E3B86A;--trait:#262D36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:14px;margin:8px 0 20px}
+header img{width:56px;height:56px;border-radius:12px}
+header a{color:inherit;text-decoration:none}
+header .nom{font-size:22px;font-weight:700}
+header .sous{color:var(--doux);font-size:14px}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+h1{font-size:28px;line-height:1.25;margin:4px 0 14px}
+h2{font-size:21px;line-height:1.3;margin:28px 0 10px;color:var(--or)}
+a{color:var(--or)}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:15px}
+th,td{border:1px solid var(--trait);padding:8px 10px;text-align:left;vertical-align:top}
+li{margin:4px 0}
+.bouton{display:inline-block;margin:6px 8px 6px 0;padding:12px 18px;border-radius:10px;border:1px solid var(--or);text-decoration:none;font-weight:600;min-height:44px}
+footer{color:var(--doux);font-size:14px;margin-top:28px;border-top:1px solid var(--trait);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><img src="icone.png" alt="" width="56" height="56"></a>
+<div><a href="index.html" class="nom">Metal Track</a><div class="sous">La carte et le carnet du détectoriste</div></div></header>
+<div class="carte"><h1>Politique de confidentialité de Metal Track</h1>
+<p>Dernière mise à jour : 2 décembre 2026</p>
+<p>Metal Track est une application Android de prospection : carte, relief, cartes
+anciennes, patrimoine, trace GPS de vos sorties, carnet de trouvailles, et, avec
+un compte, forum, amis et rallyes entre détectoristes.</p>
+<p>Cette page dit, sans détour, quelles données l'application utilise, où elles
+vont, qui peut les voir, et comment les effacer.</p>
+<h2>1. Qui est responsable</h2>
+<p>Bloo, éditeur de Metal Track.
+Contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a></p>
+<h2>2. L'essentiel en cinq lignes</h2>
+<ul>
+<li><strong>Sans compte, vos sorties, votre trace GPS, vos trouvailles, vos photos et
+  vos repères restent sur votre téléphone.</strong> Metal Track ne les envoie à aucun
+  serveur. Seules partent les demandes que vous faites en utilisant une
+  fonction : cartes, recherche, numéro de parcelle, dictée… (voir § 6 et § 7).
+  Si la sauvegarde Google du téléphone est activée, Android peut aussi en
+  copier une partie sur votre Google Drive (voir § 3).</li>
+<li><strong>Le compte est facultatif.</strong> Avec un compte, une copie de sauvegarde de vos
+  sorties, positions GPS, trouvailles et photos est envoyée sur notre serveur, et
+  vous pouvez utiliser le forum, les amis et les rallyes (voir § 5 bis).</li>
+<li><strong>Pas de publicité, pas de revente, pas d'outil de mesure d'audience.</strong>
+  L'application ne contient aucun module publicitaire ni de suivi.</li>
+<li>Pour afficher la carte, l'application demande des images à des services de
+  cartes (voir § 6) : ces services voient votre adresse IP et la zone de carte
+  affichée.</li>
+<li>Vous pouvez tout effacer depuis l'application (PLUS → CONFIDENTIALITÉ), et
+  supprimer votre compte (PLUS → COMPTE) (voir § 8).</li>
+</ul>
+<h2>3. Ce qui reste sur votre téléphone</h2>
+<p>L'application enregistre sur le téléphone, dans sa propre mémoire :</p>
+<ul>
+<li>vos <strong>sorties</strong> : date, durée, distance ;</li>
+<li>votre <strong>trace GPS</strong> pendant une sortie : chaque position mesurée, avec sa
+  précision, son heure, l'altitude, la vitesse et le cap quand le téléphone
+  les donne ;</li>
+<li>vos <strong>trouvailles</strong> : numéro de sachet, position, catégorie, nom, métal,
+  profondeur, VDI, époque, état, notes, détecteur utilisé, photo ;</li>
+<li>vos <strong>repères</strong> posés sur la carte ;</li>
+<li>vos <strong>réglages</strong> (couleurs, couches affichées, étalonnage de la règle…) ;</li>
+<li>les <strong>packs de pays</strong> et les <strong>zones de carte gardées hors ligne</strong> que vous
+  avez choisi de télécharger ;</li>
+<li>un <strong>journal technique</strong> des dernières actions de l'application (« boîte
+  noire »), qui sert à comprendre un plantage. Il ne quitte le téléphone que si
+  vous l'envoyez vous-même (voir § 7).</li>
+</ul>
+<p>Sans compte, Metal Track n'envoie rien de tout cela à un serveur.</p>
+<p><strong>La sauvegarde automatique d'Android.</strong> L'application ne la désactive pas. Si
+la sauvegarde Google est activée dans les réglages du téléphone, Android peut
+copier les données de l'application (sorties, traces, trouvailles, photos,
+réglages) sur votre propre Google Drive, et les remettre après une
+réinstallation. C'est un service d'Android, sous votre compte Google : Metal
+Track n'y a pas accès. Il n'est pas garanti : la copie s'arrête à 25 Mo, que
+quelques photos suffisent à dépasser. Pour une sauvegarde sûre, utilisez le
+fichier de sauvegarde complète (§ 5).</p>
+<h2>4. La position GPS</h2>
+<ul>
+<li>L'application demande l'autorisation de position <strong>« pendant
+  l'utilisation »</strong>. Après le départ d'une sortie, elle propose aussi
+  « Toujours autoriser » (position en arrière-plan) : c'est facultatif, la
+  trace démarre sans.</li>
+<li>La position sert à afficher où vous êtes sur la carte, à enregistrer la trace
+  d'une sortie, à placer une trouvaille, et aux outils (boussole, heures du
+  soleil).</li>
+<li><strong>Pendant une sortie</strong>, la trace continue d'être enregistrée écran éteint,
+  grâce à un service Android « au premier plan ». Android le signale dans la
+  liste des applications actives (volet des réglages rapides). La
+  notification « Metal Track enregistre la sortie » s'affiche dans le volet
+  des notifications si vous autorisez les notifications (Android 13 et plus :
+  l'application le demande au départ d'une sortie) ; sans cette autorisation,
+  le service reste visible dans les applications actives. Le suivi s'arrête quand
+  la sortie est terminée ou mise en pause.</li>
+<li><strong>Hors sortie</strong>, la position n'est pas enregistrée en continu. Elle n'est
+  gardée que si vous enregistrez une trouvaille et choisissez « Ma position »
+  pour la placer.</li>
+</ul>
+<h2>5. Le compte (facultatif) et la sauvegarde</h2>
+<p>Créer un compte n'est pas nécessaire pour utiliser l'application.</p>
+<p><strong>Ce qui est demandé pour créer un compte :</strong></p>
+<ul>
+<li>une <strong>adresse e-mail</strong> et un <strong>mot de passe</strong>, ou la <strong>connexion avec
+  Google</strong> ou <strong>avec Facebook</strong> ;</li>
+<li>un <strong>pseudo</strong> (3 à 20 caractères). Il est montré aux autres utilisateurs dans
+  le forum, à vos amis et aux participants de vos rallyes (§ 5 bis). Votre nom
+  n'est jamais montré : seul le pseudo l'est.</li>
+</ul>
+<p>Avec la connexion Google, notre hébergeur garde avec le compte ce que Google
+transmet : votre adresse e-mail, votre nom, l'adresse de votre photo de profil
+et l'identifiant de votre compte Google. Avec Facebook, il garde de même ce que
+Facebook transmet (en général l'adresse e-mail, le nom et la photo de profil).
+Ces informations ne sont montrées à personne.</p>
+<p><strong>Ce qui est envoyé sur le serveur quand vous êtes connecté :</strong></p>
+<ul>
+<li>vos sorties (date, durée, distance) ;</li>
+<li>toutes les positions GPS de vos sorties ;</li>
+<li>vos trouvailles (position, catégorie, nom, métal, profondeur, VDI, époque,
+  état, notes) et leurs photos.</li>
+</ul>
+<p>Ce qui était déjà sur le téléphone avant la connexion est envoyé aussi, à la
+première synchronisation.</p>
+<p><strong>Ce qui n'est pas envoyé</strong> : vos repères (y compris les points importés), les
+traces d'amis importées, vos réglages, le détecteur noté sur une trouvaille ou une sortie, le journal
+technique — sauf ce que vous envoyez vous-même à un ami (§ 5 bis).</p>
+<p><strong>Une sauvegarde à sens unique.</strong> L'application envoie, elle ne relit pas : en
+changeant de téléphone ou en réinstallant l'application, vous ne récupérez pas
+vos données depuis le serveur. Pour les garder, utilisez la sauvegarde complète
+(PLUS → EXPORT) : un fichier que vous rangez vous-même, et qui se relit sur ce
+téléphone ou un autre (« Relire une sauvegarde »). Ce qui est relu depuis ce
+fichier reste sur le téléphone et n'est pas renvoyé au serveur. Les exports KML,
+tableur (CSV), GeoPackage (QGIS) et GPX (PLUS → EXPORT, PLUS → MES SORTIES)
+servent aux autres logiciels.</p>
+<p><strong>Où sont les données.</strong> Le serveur est fourni par Supabase (Supabase, Inc.),
+qui héberge les données pour notre compte, dans sa région de Paris (France).
+Supabase, comme tout serveur, enregistre aussi des journaux techniques des
+connexions (dont l'adresse IP), gardés pour une durée limitée fixée par son
+offre. Supabase, Inc. est une société américaine : ses engagements sur les
+données sont dans ses conditions et sa politique de confidentialité
+(supabase.com/privacy).</p>
+<p><strong>Qui peut les lire.</strong> Les autres utilisateurs ne peuvent pas lire cette
+sauvegarde (sorties, positions, trouvailles, photos) : les règles du serveur n'autorisent que votre compte à les lire ou à les modifier,
+et elles ne sont montrées à aucun autre utilisateur. L'éditeur, qui administre
+le serveur, et l'hébergeur Supabase y ont techniquement accès, pour faire
+fonctionner le service. Elles ne sont ni vendues ni louées.</p>
+<p><strong>Sécurité.</strong> Tous les échanges avec le serveur passent par une connexion
+chiffrée (HTTPS). Sur le téléphone, les jetons de connexion sont rangés dans le
+stockage sécurisé d'Android.</p>
+<p><em>Note : le service de sauvegarde peut être momentanément indisponible ; vos
+données restent alors sur le téléphone et partent quand il revient.</em></p>
+<h2>5 bis. Entre détectoristes (avec un compte)</h2>
+<p>Ces fonctions ne servent que si vous les utilisez. Ce que vous y mettez est
+gardé sur notre serveur (§ 5, « Où sont les données »).</p>
+<ul>
+<li><strong>Le forum</strong> : vos sujets, réponses et photos sont lus par tous les
+  utilisateurs connectés, sous votre pseudo, avec votre rang (nombre de
+  messages). Les photos partent <strong>sans leur position GPS</strong> : l'application le
+  vérifie avant l'envoi, et une photo qu'elle ne peut pas vérifier ne part pas.
+  « Demander au forum », sur la fiche d'une trouvaille, prépare la question avec
+  ses photos et ses mesures, sans sa position. Vous pouvez modifier et supprimer
+  vos messages. Un message signalé par trois personnes est masqué en attendant
+  l'éditeur.</li>
+<li><strong>Les amis</strong> : on devient amis avec un code à 6 caractères, et une demande
+  s'accepte. Vos amis voient votre pseudo.</li>
+<li><strong>Les messages</strong> : ce que vous écrivez à un ami, et ce que vous lui envoyez
+  (un repère, une trouvaille sans sa photo, la trace d'une sortie), ne sont lus
+  que par lui et vous.</li>
+<li><strong>La position en direct</strong> : seulement si « Partager ma position » est allumé,
+  ou pendant un rallye auquel vous participez, et seulement pendant une sortie
+  en cours. Votre position est alors envoyée environ toutes les 12 secondes, et
+  vue par vos amis (et, pendant le rallye, par ses participants). Elle est
+  effacée à la fin de la sortie, et au plus tard 12 heures après sur le serveur.</li>
+<li><strong>Les rallyes</strong> : le nom, la zone tracée sur la carte, les horaires, les
+  participants (pseudos), les pièces comptées et le classement sont vus par les
+  participants. Compter une pièce n'envoie pas sa position.</li>
+<li><strong>Les notifications</strong> (version 4.41.0 et après) : avec un compte, l'application
+  interroge le serveur environ toutes les 15 minutes, même fermée, pour vous
+  dire le neuf de vos sujets suivis et rappeler vos rallyes.</li>
+</ul>
+<h2>6. Les services tiers que l'application contacte</h2>
+<p>Pour fonctionner, l'application demande des fichiers à des services extérieurs.
+Ces demandes ne contiennent ni votre compte, ni vos trouvailles, ni votre trace.
+Mais, comme toute connexion à Internet, chaque service voit <strong>l'adresse IP</strong> de
+votre téléphone, et ce que vous lui demandez.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Pourquoi</th>
+<th>Ce qu'il voit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IGN — Géoplateforme (France)</td>
+<td>images de carte, relief, cartes anciennes, cadastre ; recherche d'adresse dans EXPLORE</td>
+<td>votre IP, la zone de carte affichée ; pour la recherche d'adresse, le texte tapé</td>
+</tr>
+<tr>
+<td>OpenFreeMap</td>
+<td>carte hors de France</td>
+<td>votre IP, la zone de carte affichée</td>
+</tr>
+<tr>
+<td>Esri (World Imagery)</td>
+<td>photo aérienne hors de France</td>
+<td>votre IP, la zone de carte affichée</td>
+</tr>
+<tr>
+<td>EOX (Sentinel-2 cloudless)</td>
+<td>photo satellite de secours hors de France</td>
+<td>votre IP, la zone de carte affichée</td>
+</tr>
+<tr>
+<td>NASA — catalogue CMR et GIBS</td>
+<td>seulement si vous choisissez « Satellite récent » (menu du bouton Satellite) : la liste des passages du satellite, puis leurs photos</td>
+<td>votre IP ; pour la liste, le centre de la carte, arrondi à environ 1 km ; pour les photos, la zone de carte affichée</td>
+</tr>
+<tr>
+<td>Services de cartes publics d'autres pays (Suisse, Belgique, Allemagne, Espagne, Italie, Royaume-Uni…)</td>
+<td>relief, photos et cartes anciennes du pays affiché</td>
+<td>votre IP, la zone de carte affichée</td>
+</tr>
+<tr>
+<td>GitHub (raw.githubusercontent.com)</td>
+<td>mises à jour du code de l'application, packs de pays, zones hors ligne</td>
+<td>votre IP, la version de l'application, l'identifiant de la mise à jour installée et un identifiant d'installation tiré au hasard par le module de mise à jour</td>
+</tr>
+<tr>
+<td>Sites d'actualités de la détection (flux RSS)</td>
+<td>écran ACTUALITÉS</td>
+<td>votre IP</td>
+</tr>
+<tr>
+<td>Supabase</td>
+<td>compte, sauvegarde, forum, amis, messages, position en direct et rallyes (voir § 5 et § 5 bis) ; vérifier si la connexion Google est disponible</td>
+<td>votre IP ; avec un compte, ce que vous y envoyez</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>seulement si vous choisissez « Continuer avec Google »</td>
+<td>votre connexion à Google</td>
+</tr>
+<tr>
+<td>Facebook</td>
+<td>seulement si vous choisissez « Continuer avec Facebook »</td>
+<td>votre connexion à Facebook</td>
+</tr>
+<tr>
+<td>Annuaire de l'administration (Service-Public)</td>
+<td>seulement si vous touchez « Écrire à la mairie » sur une parcelle du cadastre</td>
+<td>votre IP, le code de la commune</td>
+</tr>
+<tr>
+<td>Google My Maps</td>
+<td>seulement si vous importez le lien d'une carte (PLUS → EXPORT)</td>
+<td>votre IP, le lien de la carte demandée</td>
+</tr>
+<tr>
+<td>Google Maps (liens courts)</td>
+<td>seulement si vous collez un lien court de Google Maps (maps.app.goo.gl…) dans EXPLORE : il est ouvert pour y lire le point</td>
+<td>votre IP, le lien collé</td>
+</tr>
+<tr>
+<td>Spreadshirt (image.spreadshirtmedia.net)</td>
+<td>photos des articles dans l'écran SHOP</td>
+<td>votre IP</td>
+</tr>
+<tr>
+<td>IGN — API Carto</td>
+<td>seulement si vous demandez le numéro de parcelle d'une trouvaille (sur sa fiche, ou en préparant la déclaration au maire avec la parcelle), ou celui de l'endroit où vous êtes (« Parcelle ici », dans l'accord du propriétaire, en France seulement)</td>
+<td>votre IP, la position de cette trouvaille, ou votre position du moment</td>
+</tr>
+<tr>
+<td>IGN — Géoplateforme (altitudes du LiDAR HD)</td>
+<td>seulement si vous demandez une « Coupe du terrain » (outils de la carte, en France seulement)</td>
+<td>votre IP, la position des deux points posés (l'altitude est demandée sur de petits rectangles de terrain, de 2 à 27 m de large, autour du segment qui les joint)</td>
+</tr>
+<tr>
+<td>IGN — Géoplateforme (points de rencontre des secours en forêt)</td>
+<td>pendant une sortie en France, quand le réseau répond et qu'aucune liste gardée ne couvre l'endroit (au départ, à la reprise, ou loin de la zone déjà gardée) : la liste est gardée sur le téléphone pour dire le point le plus proche sans réseau</td>
+<td>votre IP, un carré d'une vingtaine de kilomètres autour de votre position, dont le centre est arrondi à environ 1 km</td>
+</tr>
+<tr>
+<td>IGN — Géoplateforme (bâtiments, service WFS)</td>
+<td>seulement si vous affichez « Bâtiments de 1850 disparus » (outils de la carte, en France, au zoom 15 et plus)</td>
+<td>votre IP, la zone de carte affichée (découpée en carrés d'environ 1 km)</td>
+</tr>
+</tbody>
+</table>
+<p>Quand la carte suit votre position, la zone affichée correspond à l'endroit où
+vous êtes. Ces services ont leurs propres règles de confidentialité ; nous ne
+leur transmettons rien d'autre.</p>
+<h2>7. Ce que vous envoyez vous-même</h2>
+<p>Rien de ce qui suit ne part sans votre geste, et vous voyez ce qui part :</p>
+<ul>
+<li><strong>Rapport de diagnostic (PLUS → SIGNALER UN PROBLÈME)</strong> : version, modèle du téléphone,
+  version d'Android, dernière erreur, dernières actions de l'application. Il ne
+  contient ni position ni adresse e-mail : l'application refuse de l'envoyer si
+  elle y en trouve. Vous le copiez ou l'envoyez par votre application de
+  courrier, au destinataire que vous choisissez.</li>
+<li><strong>Diagnostic d'une sortie (PLUS → MES SORTIES)</strong> : les positions y sont
+  données en mètres depuis le point de départ, sans coordonnées, avec leurs
+  heures et leur précision. Vous le copiez ou le partagez vous-même.</li>
+<li><strong>Exports GPX, KML, tableur (CSV) et GeoPackage</strong> : ils contiennent les
+  coordonnées exactes de vos traces, trouvailles et repères (en Lambert 93 dans
+  le GeoPackage). Vous choisissez l'application qui les reçoit (par exemple
+  Google My Maps, Google Earth ou QGIS).</li>
+<li><strong>Sauvegarde complète (PLUS → EXPORT)</strong> : un fichier qui contient toutes vos
+  sorties, traces, trouvailles et repères, avec leurs coordonnées exactes, et,
+  si vous le choisissez, les photos (fichier ZIP ; sinon JSON). Vous choisissez
+  où le ranger. Le relire, ou importer
+  des spots depuis un fichier .kml ou .kmz, se fait sur le téléphone : le
+  fichier choisi n'est envoyé nulle part.</li>
+<li><strong>Trace d'un ami (PLUS → EXPORT)</strong> : un fichier GPX ou KML que vous
+  choisissez est lu sur le téléphone ; sa trace y reste, affichée sur la
+  carte, jusqu'à ce que vous l'effaciez. Elle n'est envoyée nulle part, ni
+  copiée dans la sauvegarde complète.</li>
+<li><strong>« Prévenir un proche » (onglet TERRAIN)</strong> : un message prêt, avec un lien
+  vers votre position et l'heure de retour prévue, qui s'ouvre dans le partage
+  d'Android ; vous choisissez à qui l'envoyer (SMS, WhatsApp…).</li>
+<li><strong>Munition trouvée</strong> : « Copier ma position » met votre position dans le
+  presse-papiers, pour la donner au 17 ; « Appeler le 17 » ouvre le téléphone.</li>
+<li><strong>« Écrire à la mairie »</strong> (parcelle du cadastre) : un courriel prérempli
+  (commune, parcelle) que vous relisez et envoyez vous-même depuis votre
+  application de courrier, à l'adresse de la mairie donnée par l'annuaire
+  officiel.</li>
+<li><strong>Déclaration d'une découverte au maire</strong> : un texte prérempli avec la
+  position de la trouvaille, que vous relisez et envoyez depuis votre
+  application de courrier, à l'adresse que vous choisissez.</li>
+<li><strong>« Chercher cette image »</strong> : la photo de la trouvaille est confiée à
+  l'application Google (Google Lens) ou à l'application que vous choisissez.
+  Elle est alors traitée selon les règles de Google ou de cette application.</li>
+<li><strong>« Dicter » (écran TROUVAILLE)</strong> : votre voix est confiée à la
+  reconnaissance vocale de l'application Google, qui la traite selon ses
+  propres règles. Metal Track ne reçoit que la phrase écrite, et ne garde
+  aucun son.</li>
+<li><strong>Accord du propriétaire</strong> : un texte prérempli (lieu, dates, partage des
+  trouvailles) que vous relisez et envoyez vous-même au propriétaire. S'il est
+  signé au doigt sur l'écran, les deux noms et les deux signatures ne vont que
+  dans le PDF que vous partagez ; l'application n'en envoie rien, et le dernier
+  PDF reste dans le cache du téléphone jusqu'au suivant ou jusqu'à l'effacement
+  de vos données.</li>
+<li><strong>Rapport des trouvailles (PLUS → OUTILS → Accord du propriétaire)</strong> : un PDF
+  avec photo, date, catégorie, nom, matière, époque, profondeur et notes des
+  trouvailles choisies, et leur position seulement si vous cochez la case ; il
+  part par le partage d'Android, vers qui vous choisissez.</li>
+<li><strong>« Ma saison »</strong> : un résumé de l'année (nombres, sans aucune position) que
+  vous partagez si vous le voulez.</li>
+<li><strong>Liens</strong> : Wikipédia, Numista, Pleiades (les lieux antiques des voies
+  romaines), la boutique Spreadshirt et les sources des règles de détection s'ouvrent dans votre navigateur, sur des sites qui ont
+  leurs propres règles.</li>
+</ul>
+<h2>8. Effacer vos données</h2>
+<p><strong>Dans l'application : PLUS → CONFIDENTIALITÉ → « Effacer toutes mes données ».</strong> Après confirmation,
+l'application supprime :</p>
+<ul>
+<li>sur le serveur (si vous êtes connecté) : vos sorties, positions GPS,
+  trouvailles et photos ;</li>
+<li>sur le téléphone : vos sorties, positions, trouvailles, photos prises par
+  l'application, repères et traces d'amis importées. Les points de secours en
+  forêt gardés autour de vos sorties partent aussi.</li>
+</ul>
+<p>Elle vous dit ensuite ce qui a été supprimé et ce qui n'a pas pu l'être.</p>
+<p><strong>Supprimer votre compte : PLUS → COMPTE → « Supprimer mon compte ».</strong> Après
+confirmation, l'application efface vos photos du serveur (trouvailles et forum),
+puis supprime le compte et tout ce qu'il a sur le serveur : adresse e-mail,
+pseudo, sorties, positions, trouvailles, repères, sujets, réponses et photos du
+forum, amis, positions partagées, rallyes et messages. Si une photo n'a pas pu
+être effacée, le compte n'est pas supprimé, et l'application le dit. Les
+données du téléphone restent : « Effacer toutes mes données » les efface.</p>
+<p><strong>Sans l'application</strong> (désinstallée, téléphone perdu) : écrivez à
+<a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> depuis l'adresse du compte ; nous supprimons le compte et
+ses données à la main, dans un délai d'un mois au plus (le délai du RGPD).
+Page dédiée : <a href="supprimer-mon-compte.html">metaltrack.fr/supprimer-mon-compte.html</a></p>
+<p><strong>Vos messages du forum</strong> se suppriment aussi un à un, depuis le forum.</p>
+<p><strong>Ce que ce bouton n'efface pas :</strong></p>
+<ul>
+<li><strong>le compte lui-même</strong> (adresse e-mail, pseudo, et le lien vers votre compte
+  Google ou Facebook le cas échéant) : il se supprime à part, voir « Supprimer
+  votre compte » ci-dessus ;</li>
+<li>les réglages, le compteur des numéros de sachet et la liste des numéros
+  déjà donnés, chacun avec l'identifiant tiré au hasard de sa trouvaille, sans
+  position ni description (pour ne jamais redonner un numéro déjà écrit sur un
+  sachet), les packs de pays, les zones de carte
+  gardées hors ligne et le journal technique, qui restent sur le téléphone. <strong>Désinstaller l'application
+  les supprime.</strong></li>
+<li>les photos choisies dans votre galerie : l'original reste dans votre galerie.</li>
+</ul>
+<p>Désinstaller l'application efface tout ce qu'elle a gardé sur le téléphone,
+mais pas la sauvegarde sur le serveur : utilisez d'abord le bouton Effacer.</p>
+<p><strong>Combien de temps.</strong> Les données sauvegardées restent sur le serveur jusqu'à
+ce que vous les effaciez ou demandiez la suppression du compte.</p>
+<h2>9. Vos droits</h2>
+<p>Selon le règlement européen sur la protection des données (RGPD), vous pouvez
+demander l'accès à vos données, leur correction, leur suppression, leur
+portabilité, ou vous opposer à leur traitement, en écrivant à
+<a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a>. L'export KML de l'application vous
+donne déjà vos points dans un format ouvert.</p>
+<p>Les données ne sont traitées que pour rendre le service que vous demandez :
+enregistrer vos sorties et, si vous créez un compte, les sauvegarder et faire
+fonctionner le forum, les amis et les rallyes.</p>
+<p>Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).</p>
+<h2>10. Âge</h2>
+<p>Metal Track s'adresse aux adultes (18 ans et plus). Elle n'est pas destinée aux
+enfants et ne collecte pas sciemment de données d'enfants.</p>
+<h2>11. Les autorisations Android demandées</h2>
+<table>
+<thead>
+<tr>
+<th>Autorisation</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position précise et approximative (pendant l'utilisation)</td>
+<td>carte, trace des sorties, placement des trouvailles</td>
+</tr>
+<tr>
+<td>Service au premier plan (position)</td>
+<td>garder la trace écran éteint pendant une sortie ; Android le montre dans les applications actives</td>
+</tr>
+<tr>
+<td>Position en arrière-plan (« Toujours autoriser », facultative)</td>
+<td>proposée après le départ d'une sortie, pour garder la trace quand le téléphone est verrouillé ; la trace démarre sans</td>
+</tr>
+<tr>
+<td>Notifications (Android 13 et plus)</td>
+<td>afficher « Metal Track enregistre la sortie » pendant une sortie ; l'application le demande au départ, et le service reste visible dans les applications actives si vous refusez. Depuis la version 4.41.0, avec un compte : le neuf du forum et les rappels de rallye</td>
+</tr>
+<tr>
+<td>Empêcher la mise en veille (verrou de réveil)</td>
+<td>garder le processeur actif pendant une sortie, écran éteint</td>
+</tr>
+<tr>
+<td>Ignorer l'économie de batterie (facultative)</td>
+<td>proposée au départ d'une sortie (pas à chaque fois), pour que la trace tienne écran éteint ; vous pouvez refuser</td>
+</tr>
+<tr>
+<td>Vibration (version 4.35 et après)</td>
+<td>une vibration à l'enregistrement d'une trouvaille et au départ d'une sortie</td>
+</tr>
+<tr>
+<td>Démarrage du téléphone</td>
+<td>exigé par le module de suivi d'Android ; l'application ne démarre pas de sortie toute seule</td>
+</tr>
+<tr>
+<td>Appareil photo</td>
+<td>photographier une trouvaille, seulement quand vous appuyez sur APPAREIL</td>
+</tr>
+<tr>
+<td>Photos (Android 12 et avant)</td>
+<td>choisir une photo dans la galerie ; sur les Android récents, le sélecteur ne donne à l'application que la photo choisie</td>
+</tr>
+<tr>
+<td>Internet, état du réseau</td>
+<td>cartes, sauvegarde, mises à jour</td>
+</tr>
+</tbody>
+</table>
+<p>L'application n'utilise pas le microphone et ne lit pas vos contacts.</p>
+<h2>12. Mises à jour du code</h2>
+<p>L'application peut recevoir des mises à jour de son code depuis GitHub, sans
+passer par le Play Store. La demande porte la version de l'application,
+l'identifiant de la mise à jour installée et un identifiant d'installation tiré
+au hasard ; aucune position, aucune trouvaille, rien de votre compte.
+L'application vérifie l'empreinte de chaque fichier reçu ; les mises à jour ne
+sont pas signées, leur sûreté est celle du compte GitHub de l'éditeur.</p>
+<h2>13. Changements de cette politique</h2>
+<p>Si cette politique change, la date en haut de la page change, et les
+changements importants seront signalés dans l'application.</p></div>
+<footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> ·
+<a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
+</main>
+</body>
+</html>
