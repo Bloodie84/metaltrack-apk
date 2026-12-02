@@ -109,7 +109,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 /* les chiffres */
 .chiffres{display:grid;gap:14px}
 .chiffres div{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--trait);border-radius:24px;padding:26px 24px}
-.chiffres strong{display:block;font:900 clamp(46px,7vw,76px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em}
+.chiffres strong{display:block;font:900 clamp(46px,7vw,76px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.14em}
 .chiffres span{display:block;margin-top:10px;color:var(--doux)}
 
 /* les écrans */
@@ -124,11 +124,24 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .fiche p{margin:0 4px;color:var(--doux);font-size:15px;line-height:1.5}
 .glisser{font-size:13px;color:var(--doux);margin:0}
 
-/* la vidéo */
-.video{display:grid;gap:34px;align-items:center}
-.cadre-video{width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;border:2px solid rgba(255,255,255,.16);
-  box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
-.cadre-video video{display:block;width:100%;height:auto}
+/* les vidéos */
+.film-large{position:relative;margin:30px -16px 0;border-radius:0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1)}
+.cadre-video{position:relative;width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:480/854;
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
+.film-large video,.cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
+.son{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(7,9,12,.62);color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.son[aria-pressed=true]{border-color:var(--or);color:var(--or-vif)}
+.avantapres{display:grid;gap:30px;align-items:center;margin-top:56px}
+.avantapres h3.grand{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+.duo{display:grid;gap:12px}
+.duo div{border-radius:20px;padding:18px 20px;border:1px solid var(--trait);background:var(--carte)}
+.duo .avec{border-color:rgba(227,184,106,.45);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
+.duo h4{font:800 18px/1.2 'Inter Display',Inter,sans-serif;margin:0 0 6px}
+.duo .sans h4{color:var(--doux)}.duo .avec h4{color:var(--or-vif)}
+.duo p{margin:0;color:var(--doux)}
+.mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
 
 /* entre détectoristes */
 .trio{display:grid;gap:14px;margin-top:30px}
@@ -184,7 +197,8 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
   .hero .bas{margin-top:10px}
   .chiffres{grid-template-columns:repeat(3,1fr)}
   .compare{aspect-ratio:16/10;max-height:78vh;margin:0 auto}
-  .video{grid-template-columns:1.1fr .9fr}
+  .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
+  .film-large{margin:30px 0 0;border-radius:28px}
   .trio{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:1180px){
@@ -196,7 +210,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <body class="accueil">
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
-<div class="liens"><a href="#cartes">Les cartes</a><a href="#fonctions">L’appli</a><a href="#video">La vidéo</a></div>
+<div class="liens"><a href="#cartes">Les cartes</a><a href="#fonctions">L’appli</a><a href="#video">Vidéos</a></div>
 <a class="bouton dore petit" href="#testeur"><span class="long">Devenir testeur</span><span class="court">Tester</span></a>
 </nav>
 
@@ -214,7 +228,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 </div>
 <div class="bas">
 <p class="sous">Relief LiDAR, cartes anciennes, trace GPS, carnet de trouvailles, voies romaines : tout ce qu’il faut au détectoriste, dans la poche.</p>
-<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#video">▶ Voir la vidéo</a></div>
+<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#video">▶ Voir les vidéos</a></div>
 <p class="note">Gratuit pendant le test · sans publicité</p>
 </div>
 </div>
@@ -263,14 +277,26 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <p class="glisser">← Faites glisser pour voir tous les écrans →</p>
 </div></section>
 
-<section class="bloc" id="video"><div class="largeur video">
+<section class="bloc" id="video"><div class="largeur">
 <div class="revele">
 <p class="titre">En vidéo</p>
-<h2>19 secondes<br>pour <span class="or">tout voir.</span></h2>
-<p class="chapeau">Le relief LiDAR, la carte de Cassini, la trace d’une sortie, le carnet de trouvailles : l’un après l’autre, en vrai.</p>
+<h2>Une sortie,<br><span class="or">comme on la rêve.</span></h2>
+<p class="chapeau">Au lever du soleil : la carte ancienne, le bip, la trouvaille marquée d’un rond, et la trace de chacun dans le champ.</p>
 </div>
-<div class="cadre-video revele"><video id="film" src="video.mp4" poster="video-affiche.jpg" width="720" height="1280" muted loop playsinline preload="none"
-aria-label="Vidéo de présentation de Metal Track : le relief LiDAR, la carte de Cassini, la trace d’une sortie et le carnet de trouvailles"></video></div>
+<div class="film-large revele"><video data-auto src="film-sortie.mp4" poster="film-sortie.jpg" width="1280" height="720" muted loop playsinline preload="none"
+aria-label="Vidéo d’illustration : une sortie de détection au lever du soleil, une carte ancienne, une pièce trouvée, un rond pointillé et les traces des détectoristes"></video><button class="son" type="button" aria-pressed="false">Activer le son</button></div>
+<div class="avantapres">
+<div class="cadre-video revele"><video data-auto src="film-avant-apres.mp4" poster="film-avant-apres.jpg" width="480" height="854" muted loop playsinline preload="none"
+aria-label="Vidéo d’illustration : un détectoriste perdu dans son champ, puis la même sortie avec sa trace en pointillé et sa trouvaille marquée"></video><button class="son" type="button" aria-pressed="false">Activer le son</button></div>
+<div class="revele">
+<h3 class="grand">Sans l’appli.<br><span class="or">Avec.</span></h3>
+<div class="duo">
+<div class="sans"><h4>Sans</h4><p>On se perd dans le champ, on repasse trois fois au même endroit, on note la trouvaille au stylo sur la main.</p></div>
+<div class="avec"><h4>Avec Metal Track</h4><p>La trace montre où vous êtes déjà passé, chaque trouvaille garde sa place exacte, et entre amis, chacun voit où est l’autre si vous l’avez choisi.</p></div>
+</div>
+</div>
+</div>
+<p class="mention-ia">Vidéos d’illustration, créées par IA. Dans l’appli, la trace, les ronds et les cartes s’affichent sur l’écran du téléphone, pas sur le sol.</p>
 </div></section>
 
 <section class="bloc"><div class="largeur">
@@ -307,7 +333,7 @@ Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous vous e
 les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
 </div></section>
 
-<p class="credits">Photos d’illustration · écrans réels de l’application, données d’exemple · cartes © IGN</p>
+<p class="credits">Photos et vidéos d’illustration (IA) · écrans réels de l’application, données d’exemple · cartes © IGN</p>
 <footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
 <script>
 (function () {
@@ -354,19 +380,32 @@ les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
       });
     });
   }
-  // La vidéo se lance, sans le son, quand elle arrive à l'écran ; elle s'arrête quand on la quitte.
-  var v = document.getElementById('film');
-  if (v) {
-    if (moins || !('IntersectionObserver' in window)) { v.controls = true; }
-    else {
-      new IntersectionObserver(function (vus) {
-        vus.forEach(function (e) {
-          if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
-          else { v.pause(); }
-        });
-      }, { threshold: 0.35 }).observe(v);
-    }
+  // Les vidéos se lancent, sans le son, quand elles arrivent à l'écran, et s'arrêtent quand on les quitte.
+  // « Activer le son » : une seule vidéo parle à la fois.
+  var films = Array.prototype.slice.call(document.querySelectorAll('video[data-auto]'));
+  function sonCoupe(x) {
+    x.muted = true;
+    var b = x.parentNode.querySelector('.son');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Activer le son'; }
   }
+  films.forEach(function (v) {
+    var b = v.parentNode.querySelector('.son');
+    if (b) b.addEventListener('click', function () {
+      var allumer = v.muted;
+      films.forEach(sonCoupe);
+      if (allumer) {
+        v.muted = false; b.setAttribute('aria-pressed', 'true'); b.textContent = 'Couper le son';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+    });
+    if (moins || !('IntersectionObserver' in window)) { v.controls = true; if (b) b.hidden = true; return; }
+    new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) {
+        if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; if (b) b.hidden = true; }); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.35 }).observe(v);
+  });
 })();
 </script>
 </body>
