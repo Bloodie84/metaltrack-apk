@@ -68,56 +68,30 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
 .hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
 
-/* les téléphones : les vrais écrans de l'appli */
-.tel{position:relative;flex:none;border-radius:clamp(20px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
-  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
-.tel img{display:block;width:100%;height:100%;object-fit:cover}
-.groupe{display:flex;justify-content:center;align-items:center}
-.groupe .tel{width:min(54vw,290px);z-index:2}
-.groupe .tel.cote{width:min(40vw,220px);z-index:1;opacity:.94}
-.groupe.deux .tel.cote{margin-left:-12%;transform:translateY(8%)}
-.groupe.trois .tel{width:min(46vw,290px)}
-.groupe.trois .tel.cote{width:min(32vw,210px)}
-.groupe.trois .tel.cote:first-child{margin-right:-12%;transform:translateY(7%)}
-.groupe.trois .tel.cote:last-child{margin-left:-12%;transform:translateY(7%)}
-
-/* l'appli en vrai, sous le grand visuel */
-.vitrine{padding:8px 0 40px;overflow:hidden}
-.vitrine .groupe{padding:20px 0 34px}
-.vitrine .groupe .tel{width:min(46vw,300px)}
-.vitrine .groupe .tel.cote{width:min(32vw,232px)}
-.vitrine .legende{text-align:center;color:var(--doux);font-size:15px;margin:0}
-.sommaire{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.sommaire a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;text-decoration:none;
-  color:var(--texte);font-weight:600;font-size:15px;background:rgba(255,255,255,.05);border:1px solid var(--trait);transition:border-color .2s,color .2s}
-.sommaire a:hover{border-color:rgba(227,184,106,.6);color:var(--or-vif)}
-
 /* les sections */
-.bloc{padding:64px 0}
+.bloc{padding:72px 0}
 section[id]{scroll-margin-top:64px}
 .titre{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:600;margin:0 0 12px}
 .titre::before{content:"";width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none}
 .bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,64px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
 .bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
+.centre{text-align:center}.centre .titre{justify-content:center}.centre .chapeau{margin:0 auto}
 .bloc + .bloc{border-top:1px solid var(--trait)}
+.exemple{font-size:13px;color:var(--doux);margin:18px 0 0}
 
-/* une fonction : ses écrans et son texte */
-.rangee{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
-.rangee > *{min-width:0}
-.rangee .texte p{margin:0 0 14px;color:#DCD7CC}
-.points{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
-.points li{position:relative;padding:0 0 0 32px;color:var(--doux);font-size:16px;line-height:1.5}
-.points li::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;
-  background:radial-gradient(circle,#E3B86A 0 3px,transparent 3.5px);border:1.5px solid rgba(227,184,106,.7)}
-.points b{color:var(--texte);font-weight:600}
+/* les téléphones : les vrais écrans de l'appli */
+.tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
+  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
+.tel img{display:block;width:100%;height:100%;object-fit:cover}
 
-/* le curseur photo / carte */
+/* le curseur photo / carte, tout de suite sous le grand visuel */
+.cartes{padding-top:24px}
 .onglets{display:flex;gap:10px;margin:28px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 .onglets::-webkit-scrollbar{display:none}
 .onglets button{flex:none;white-space:nowrap;font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
   color:var(--texte);background:rgba(255,255,255,.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
 .onglets button[aria-selected=true]{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;border-color:#E3B86A;box-shadow:0 0 22px rgba(227,184,106,.35)}
-.compare{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
+.compare{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
   box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1);touch-action:pan-y;--pos:50%}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .compare .dessus{clip-path:inset(0 0 0 var(--pos))}
@@ -131,27 +105,36 @@ section[id]{scroll-margin-top:64px}
   background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
 .etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
+.aussi{margin:22px 0 0;color:#DCD7CC;font-size:16px}
+.aussi b{color:var(--or-vif);font-weight:600}
 
-/* des écrans côte à côte, avec leur légende */
-.bande{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;margin:34px -16px 0;scrollbar-width:none}
-.bande::-webkit-scrollbar{display:none}
-.fiche{flex:0 0 min(64vw,270px);scroll-snap-align:start;background:var(--carte);border:1px solid var(--trait);border-radius:28px;
-  padding:14px 14px 20px;transition:transform .3s,border-color .3s,box-shadow .3s}
-.fiche:hover{transform:translateY(-6px);border-color:rgba(227,184,106,.5);box-shadow:0 20px 60px rgba(227,184,106,.12)}
-.fiche .tel{width:100%;border-radius:20px;box-shadow:none;border-width:1px}
-.fiche h3{font-weight:800;font-size:21px;margin:16px 4px 6px}
-.fiche p{margin:0 4px;color:var(--doux);font-size:15px;line-height:1.5}
-.glisser{font-size:13px;color:var(--doux);margin:0}
-.exemple{font-size:13px;color:var(--doux);margin:14px 0 0}
+/* une sortie, en trois temps */
+.temps{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -16px 0;padding:4px 16px 10px;list-style:none;scrollbar-width:none}
+.temps::-webkit-scrollbar{display:none}
+.temps li{flex:0 0 min(72vw,300px);scroll-snap-align:center}
+.temps .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px dashed var(--fluo);
+  font:800 16px/1 'Inter Display',Inter,sans-serif;margin:28px 0 12px}
+.temps h3{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 8px}
+.temps p{margin:0;color:var(--doux);font-size:16px;line-height:1.55}
+.glisser{font-size:13px;color:var(--doux);margin:12px 0 0;text-align:center}
 
-/* les chiffres */
-.chiffres{display:grid;gap:14px}
-.chiffres div{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--trait);border-radius:24px;padding:26px 24px}
-.chiffres strong{display:block;font:900 clamp(46px,7vw,76px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.14em}
-.chiffres span{display:block;margin-top:10px;color:var(--doux)}
+/* les cases : un détail agrandi de l'écran, son titre, une phrase */
+.cases{display:grid;gap:16px;margin:40px 0 0}
+.case{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:28px;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.case:hover{transform:translateY(-4px);border-color:rgba(227,184,106,.45);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.case .vue{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.case .vue img{display:block;width:100%;height:100%;object-fit:cover}
+.case .vue::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(16,21,28,0),var(--carte));pointer-events:none}
+.case .mots{padding:6px 24px 26px}
+.case h3{font-weight:800;font-size:23px;line-height:1.15;margin:0 0 8px}
+.case p{margin:0;color:var(--doux);font-size:16px;line-height:1.55}
+.chiffres{display:flex;flex-wrap:wrap;gap:16px 32px;margin:22px 0 0}
+.chiffres strong{display:block;font:900 clamp(38px,4.6vw,52px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.12em}
+.chiffres span{display:block;color:var(--doux);font-size:14px;line-height:1.4;margin-top:6px;max-width:190px}
 
 /* les vidéos */
-.film-large{position:relative;margin:30px -16px 0;border-radius:0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
+.film-large{position:relative;margin:36px -16px 0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
   box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1)}
 .cadre-video{position:relative;width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:480/854;
   border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
@@ -169,14 +152,14 @@ section[id]{scroll-margin-top:64px}
 .duo p{margin:0;color:var(--doux)}
 .mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
 
-/* la loi */
-.loi{border:1px solid rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02));border-radius:24px;padding:24px}
-.loi h3{font-weight:800;font-size:22px;color:var(--or-vif);margin:0 0 8px}
-.loi p{margin:0 0 8px}
-.loi .petit{font-size:14px;color:var(--doux);margin:0}
-
-/* les questions */
-.questions{margin-top:26px;border-top:1px solid var(--trait)}
+/* bon à savoir : trois engagements, puis les questions */
+.engagements{display:grid;gap:14px;margin:36px 0 0}
+.engagements div{border:1px solid var(--trait);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-radius:24px;padding:24px}
+.engagements .loi{border-color:rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
+.engagements h3{font-weight:800;font-size:21px;color:var(--or-vif);margin:0 0 8px}
+.engagements p{margin:0 0 8px;color:#DCD7CC;font-size:16px;line-height:1.55}
+.engagements .petit{font-size:14px;color:var(--doux);margin:0}
+.questions{margin-top:36px;border-top:1px solid var(--trait)}
 .questions details{border-bottom:1px solid var(--trait)}
 .questions summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;
   font:700 18px/1.35 'Inter Display',Inter,sans-serif}
@@ -186,20 +169,25 @@ section[id]{scroll-margin-top:64px}
 .questions details[open] summary::after{content:"−"}
 .questions p{margin:0 0 18px;color:var(--doux);max-width:760px}
 
-/* l'appel */
-.appel{position:relative;text-align:center;padding:72px 0 64px;overflow:hidden;isolation:isolate;border-top:1px solid var(--trait)}
-.appel::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:90%;z-index:-1;
-  background:radial-gradient(ellipse at 50% 100%,rgba(227,184,106,.18),transparent 60%)}
-.appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px}
-.appel p{max-width:640px;margin:0 auto 14px;color:#DCD7CC}
+/* l'appel, sur la vidéo du lever du soleil */
+.appel{position:relative;text-align:center;padding:84px 0 72px;overflow:hidden;isolation:isolate;border-top:1px solid var(--trait)}
+.appel .film-fond{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.5}
+.appel::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,#07090C 0%,rgba(7,9,12,.55) 30%,rgba(7,9,12,.7) 70%,#07090C 100%)}
+.appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.appel p{max-width:640px;margin:0 auto 14px;color:#E6E1D7}
 .appel .titre{justify-content:center}
-.appel .actions{margin:30px 0 18px}
+.etapes{list-style:none;margin:30px auto 0;padding:0;max-width:820px;display:grid;gap:10px;text-align:left;counter-reset:e}
+.etapes li{counter-increment:e;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
+  background:rgba(7,9,12,.55);border:1px solid var(--trait);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:16px;line-height:1.45}
+.etapes li::before{content:counter(e);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:2px dashed var(--fluo);font:800 15px/1 'Inter Display',Inter,sans-serif}
 .inscription{max-width:600px;margin:30px auto 20px;position:relative}
 .champ{display:flex;flex-direction:column;gap:12px}
-.champ input{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);
+.champ input{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(7,9,12,.6);
   color:var(--texte);font:17px/1.2 Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.champ input::placeholder{color:#8F897D}
-.champ input:focus{border-color:var(--or);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(227,184,106,.18)}
+.champ input::placeholder{color:#9A9488}
+.champ input:focus{border-color:var(--or);background:rgba(7,9,12,.75);box-shadow:0 0 0 4px rgba(227,184,106,.18)}
 .champ .bouton{min-height:58px;border:0;cursor:pointer}
 .champ .bouton:disabled{opacity:.6;cursor:wait;transform:none}
 .piege{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
@@ -210,6 +198,7 @@ section[id]{scroll-margin-top:64px}
 .etat.erreur{color:#FFB4A8}
 .appel .petit a{color:var(--doux)}
 .appel .petit{font-size:14px;color:var(--doux)}
+.appel .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
 
 .credits{font-size:12px;color:var(--doux);text-align:center;padding:0 16px 10px}
 .accueil footer{max-width:1160px;margin:0 auto;padding:18px 16px 34px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
@@ -234,8 +223,9 @@ section[id]{scroll-margin-top:64px}
 }
 @media (min-width:860px){
   .barre{padding:14px 28px}
-  .bloc{padding:96px 0}
-  .appel{padding:110px 0 96px}
+  .bloc{padding:104px 0}
+  .cartes{padding-top:40px}
+  .appel{padding:130px 0 110px}
   .onglets{margin:28px 0 18px;padding:0;flex-wrap:wrap;overflow:visible}
   .barre .liens{display:flex}
   .hero .fond{background-image:url(fond-paysage.jpg);background-position:30% center}
@@ -244,30 +234,34 @@ section[id]{scroll-margin-top:64px}
     linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,#07090C 100%)}
   .hero .dedans{justify-content:center;padding-top:120px;padding-bottom:80px}
   .hero .bas{margin-top:10px}
-  .rangee{grid-template-columns:1fr 1fr;gap:72px}
-  .rangee.inverse .groupe{order:2}
-  .groupe .tel{width:min(25vw,290px)}
-  .groupe .tel.cote{width:min(19vw,220px)}
-  .groupe.trois .tel{width:min(21vw,250px)}
-  .groupe.trois .tel.cote{width:min(16vw,190px)}
-  .vitrine .groupe.trois .tel{width:300px}
-  .vitrine .groupe.trois .tel.cote{width:236px}
-  .vitrine .groupe{padding:40px 0 44px}
-  .chiffres{grid-template-columns:repeat(3,1fr)}
-  .compare{aspect-ratio:16/10;max-height:78vh;margin:0 auto}
-  .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
-  .film-large{margin:30px 0 0;border-radius:28px}
-}
-@media (min-width:1100px){
-  .bande{display:grid;grid-template-columns:repeat(var(--n),1fr);overflow:visible;margin:34px 0 0;padding:6px 0 0}
+  .compare{aspect-ratio:16/9;max-height:80vh}
+  .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;overflow:visible;margin:60px 0 0;padding:0}
+  .temps li{max-width:300px;width:100%;justify-self:center}
+  .temps li:nth-child(2){transform:translateY(-28px)}
   .glisser{display:none}
+  .cases{grid-template-columns:repeat(6,1fr);gap:20px}
+  .case{grid-column:span 2}
+  .case:not(.large) .vue{flex:1 1 auto;min-height:240px;aspect-ratio:auto}
+  .case.large{grid-column:span 4;flex-direction:row-reverse}
+  .case.large.pleine{grid-column:span 6}
+  .case.large .vue{flex:0 0 50%;aspect-ratio:auto;min-height:420px}
+  .case.large .vue img{position:absolute;inset:0}
+  .case.large .vue::after{left:0;top:0;bottom:0;right:auto;width:16%;height:auto;background:linear-gradient(90deg,var(--carte),rgba(16,21,28,0))}
+  .case.large .mots{flex:1;align-self:center;padding:40px 8px 40px 40px}
+  .case.large h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.02em}
+  .case.large p{font-size:17px}
+  .engagements{grid-template-columns:repeat(3,1fr);gap:18px}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+  .etapes li{flex-direction:column;align-items:flex-start;text-align:left}
+  .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
+  .film-large{margin:36px 0 0;border-radius:28px}
 }
 </style>
 </head>
 <body class="accueil">
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
-<div class="liens"><a href="#appli">L’appli</a><a href="#cartes">Les cartes</a><a href="#video">Vidéos</a><a href="#questions">Questions</a></div>
+<div class="liens"><a href="#cartes">Les cartes</a><a href="#appli">L’appli</a><a href="#video">Vidéo</a><a href="#questions">Questions</a></div>
 <a class="bouton dore petit" href="#testeur"><span class="long">Devenir testeur</span><span class="court">Tester</span></a>
 </nav>
 
@@ -286,97 +280,57 @@ section[id]{scroll-margin-top:64px}
 </div>
 <div class="bas">
 <p class="sous">La carte et le carnet du détectoriste : relief LiDAR, cartes anciennes, trace GPS, trouvailles, outils et forum. Dans la poche.</p>
-<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#appli">Voir l’appli</a></div>
+<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#cartes">Voir les cartes</a></div>
 <p class="note">Gratuit pendant le test · sans publicité</p>
 </div>
 </div>
 <p class="mention">Photo d’illustration</p>
 </section>
 
-<section class="vitrine" id="appli"><div class="largeur">
-<div class="groupe trois revele"><div class="tel cote"><img src="ecrans/lidar.jpg" width="600" height="1299" loading="eager" decoding="async" alt="Capture de l’appli : le relief LiDAR sur un bocage du Finistère"></div><div class="tel "><img src="ecrans/sortie.jpg" width="600" height="1299" loading="eager" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><div class="tel cote"><img src="ecrans/trouvaille.jpg" width="600" height="1299" loading="eager" decoding="async" alt="Capture de l’appli : la fiche d’une trouvaille, un liard de Louis XIV"></div></div>
-<p class="legende">Les vrais écrans de Metal Track.</p>
-<ul class="sommaire">
-<li><a href="#sortie">En sortie</a></li><li><a href="#cartes">Les cartes</a></li><li><a href="#trouvailles">Les trouvailles</a></li>
-<li><a href="#patrimoine">Le patrimoine</a></li><li><a href="#outils">Les outils</a></li><li><a href="#ensemble">Entre détectoristes</a></li>
-</ul>
-</div></section>
-
-<section class="bloc" id="sortie"><div class="largeur rangee">
-<div class="groupe deux revele"><div class="tel "><img src="ecrans/sortie.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><div class="tel cote"><img src="ecrans/terrain.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran Terrain, avant de partir"></div></div>
-<div class="texte revele">
-<p class="titre">En sortie</p>
-<h2>Votre trace,<br><span class="or">en direct.</span></h2>
-<p>Démarrez la sortie : votre passage se dessine en pointillé fluo. Vous voyez où vous avez déjà cherché, et chaque trouvaille reste à sa place exacte.</p>
-<ul class="points">
-<li><b>La durée, la distance, les trouvailles</b> de la sortie, et la distance qui vous sépare du départ.</li>
-<li><b>Huit couleurs fluo</b> au choix pour la trace.</li>
-<li><b>Le coucher du soleil</b> rappelé sur la carte.</li>
-<li><b>Avant de partir</b> : le site protégé le plus proche, vos kilomètres, votre saison.</li>
-</ul>
-</div>
-</div></section>
-
-<section class="bloc" id="cartes"><div class="largeur">
+<section class="bloc cartes" id="cartes"><div class="largeur">
 <div class="revele">
 <p class="titre">Les cartes</p>
 <h2>Glissez.<br><span class="or">Le relief apparaît.</span></h2>
-<p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : la photo aérienne d’aujourd’hui, et dessous ce que le terrain garde. Faites glisser le curseur.</p>
+<p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : la photo aérienne d’aujourd’hui, et dessous ce que le terrain garde.</p>
 </div>
 <div class="onglets" role="tablist" aria-label="Choisir la carte"><button type="button" role="tab" data-couche="lidar" aria-selected="true">Relief LiDAR</button><button type="button" role="tab" data-couche="cassini" aria-selected="false">Cassini · vers 1750</button><button type="button" role="tab" data-couche="etatmajor" aria-selected="false">État-major · 1820-1866</button></div>
 <div class="compare revele" id="compare">
-<img class="dessous" src="cartes/photo-lidar.jpg" width="1000" height="800" alt="La photo aérienne de l’IGN" loading="lazy" decoding="async">
-<img class="dessus" src="cartes/lidar.jpg" width="1000" height="800" alt="Relief LiDAR" loading="lazy" decoding="async">
+<img class="dessous" src="cartes/photo-lidar.jpg" width="1000" height="800" alt="La photo aérienne de l’IGN" decoding="async">
+<img class="dessus" src="cartes/lidar.jpg" width="1000" height="800" alt="Relief LiDAR" decoding="async">
 <div class="ligne"></div><div class="poignee"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2EFE8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
 <span class="etiquette g">Photo aérienne</span><span class="etiquette d" id="etiq">Relief LiDAR</span>
 <input type="range" min="0" max="100" value="50" aria-label="Faire glisser entre la photo aérienne et la carte">
 </div>
 <p class="credit">Cartes © IGN — Géoplateforme. Bocage près de Saint-Renan (Finistère).</p>
-<div class="bande" style="--n:4"><article class="fiche revele"><div class="tel "><img src="ecrans/lidar.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le relief LiDAR sur un bocage du Finistère"></div><h3>Relief LiDAR</h3><p>Talus, fossés, anciens chemins : le sol sans les arbres, là où l’IGN l’a publié.</p></article>
-<article class="fiche revele"><div class="tel "><img src="ecrans/etatmajor.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la carte d’état-major sur la photo aérienne"></div><h3>État-major</h3><p>1820-1866, en couleur, posée sur la photo aérienne.</p></article>
-<article class="fiche revele"><div class="tel "><img src="ecrans/planhd.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le Plan IGN HD"></div><h3>Plan IGN HD</h3><p>Chaque haie, chaque talus, là où l’IGN l’a publié.</p></article>
-<article class="fiche revele"><div class="tel "><img src="ecrans/calques.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : les calques de la carte"></div><h3>Les calques</h3><p>Cadastre, noms des lieux, cultures, forêts publiques, bâtiments de 1850 disparus.</p></article></div>
-<p class="glisser">← Faites glisser pour voir les écrans →</p>
+<p class="aussi">Aussi dans l’appli : <b>Plan IGN HD</b>, <b>cadastre</b>, <b>noms des lieux</b>, <b>bâtiments de 1850 disparus</b>, cultures, forêts publiques.</p>
 </div></section>
 
-<section class="bloc" id="trouvailles"><div class="largeur rangee inverse">
-<div class="groupe deux revele"><div class="tel "><img src="ecrans/trouvaille.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la fiche d’une trouvaille, un liard de Louis XIV"></div><div class="tel cote"><img src="ecrans/trouvailles.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des trouvailles"></div></div>
-<div class="texte revele">
-<p class="titre">Les trouvailles</p>
-<h2>Chaque trouvaille<br><span class="or">à sa place.</span></h2>
-<p>Un appui pendant la sortie : la trouvaille est posée sur la carte, là où vous êtes. Vous la complétez sur place ou plus tard.</p>
-<ul class="points">
-<li><b>Photo, métal, profondeur, époque</b> et numéro de sachet.</li>
-<li><b>Numista en un appui</b> pour chercher une monnaie.</li>
-<li><b>Le carnet</b> se fouille par nom ou par catégorie : monnaie, objet, déchet.</li>
-</ul>
+<section class="bloc" id="appli"><div class="largeur">
+<div class="centre revele">
+<p class="titre">En sortie</p>
+<h2>Une sortie,<br><span class="or">du début à la fin.</span></h2>
+<p class="chapeau">Les vrais écrans de Metal Track, avec des données d’exemple.</p>
 </div>
+<ol class="temps">
+<li class="revele"><div class="tel"><img src="ecrans/terrain.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran Terrain, avant de partir : le coucher du soleil, le site protégé le plus proche, les kilomètres"></div><span class="num">1</span><h3>Avant de partir</h3><p>Le coucher du soleil, le site protégé le plus proche, vos kilomètres et votre saison.</p></li>
+<li class="revele"><div class="tel"><img src="ecrans/sortie.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><span class="num">2</span><h3>Votre trace, en direct</h3><p>Votre passage se dessine en pointillé fluo : vous voyez où vous avez déjà cherché. Durée, distance, trouvailles.</p></li>
+<li class="revele"><div class="tel"><img src="ecrans/trouvaille.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la fiche d’une trouvaille, un liard de Louis XIV"></div><span class="num">3</span><h3>La trouvaille, à sa place</h3><p>Un appui, et elle est posée sur la carte, là où vous êtes. Photo, métal, profondeur, époque ; Numista en un appui.</p></li>
+</ol>
+<p class="glisser">← Faites glisser →</p>
 </div></section>
 
-<section class="bloc" id="patrimoine"><div class="largeur rangee">
-<div class="groupe revele"><div class="tel "><img src="ecrans/explore.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le patrimoine autour de soi"></div></div>
-<div class="texte revele">
-<p class="titre">Le patrimoine</p>
-<h2>Savoir où<br><span class="or">ne pas chercher.</span></h2>
-<p>Châteaux, tumulus, menhirs autour de vous, avec la règle à respecter. Ces données sont dans l’appli : elles marchent même sans réseau.</p>
-<ul class="points">
-<li><b>Les voies romaines</b> : touchez-en une pour son nom, sa certitude et, quand elles sont connues, ses étapes avec le village d’aujourd’hui.</li>
-<li><b>La règle du lieu</b> rappelée sur la fiche du site.</li>
-</ul>
+<section class="bloc" id="outils"><div class="largeur">
+<div class="revele">
+<p class="titre">Sur le terrain</p>
+<h2>Tout le terrain,<br><span class="or">dans la poche.</span></h2>
+<p class="chapeau">Les outils, le patrimoine et vos données marchent sans réseau.</p>
 </div>
-</div></section>
-
-<section class="bloc" id="outils"><div class="largeur rangee inverse">
-<div class="groupe trois revele"><div class="tel cote"><img src="ecrans/regle.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la règle à monnaie"></div><div class="tel "><img src="ecrans/outils.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des outils"></div><div class="tel cote"><img src="ecrans/accord.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’accord du propriétaire"></div></div>
-<div class="texte revele">
-<p class="titre">Les outils</p>
-<h2>Sur le terrain,<br><span class="or">sans réseau.</span></h2>
-<p>Boussole, soleil, marées : ce qu’il faut sous la main, dans la même appli.</p>
-<ul class="points">
-<li><b>La règle à monnaie</b> : posez la pièce sur l’écran et lisez son diamètre. Étalonnée avec une pièce en euros, la mesure tient à 0,3 mm environ.</li>
-<li><b>L’accord du propriétaire</b> : un texte prérempli à relire, compléter et faire signer au doigt, en PDF. Ce n’est pas un conseil juridique.</li>
-<li><b>Les marées</b> : basses mers et coefficient.</li>
-</ul>
+<div class="cases">
+<article class="case large revele"><div class="vue"><img src="details/explore.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : le patrimoine autour de soi"></div><div class="mots"><h3>Savoir où ne pas chercher</h3><p>Châteaux, tumulus, menhirs autour de vous, avec la règle à respecter. Touchez une voie romaine : son nom, sa certitude et, quand elles sont connues, ses étapes.</p><div class="chiffres"><div><strong class="or">602 km</strong><span>de Via Domitia, avec les autres voies romaines de France</span></div><div><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui</span></div></div></div></article>
+<article class="case  revele"><div class="vue"><img src="details/regle.jpg" width="760" height="1002" loading="lazy" decoding="async" style="object-position:left center" alt="Détail d’une capture de l’appli : la règle à monnaie"></div><div class="mots"><h3>La règle à monnaie</h3><p>Posez la pièce sur l’écran et lisez son diamètre. Étalonnée avec une pièce en euros, elle tient à 0,3 mm environ.</p></div></article>
+<article class="case  revele"><div class="vue"><img src="details/accord.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : l’accord du propriétaire"></div><div class="mots"><h3>L’accord du propriétaire</h3><p>Un texte prérempli à relire, compléter et faire signer au doigt, en PDF. Ce n’est pas un conseil juridique.</p></div></article>
+<article class="case  revele"><div class="vue"><img src="details/calques.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : les calques de la carte"></div><div class="mots"><h3>Les calques</h3><p>Cadastre, noms des lieux, cultures, forêts publiques, bâtiments de 1850 disparus : un appui chacun.</p></div></article>
+<article class="case  revele"><div class="vue"><img src="details/trouvailles.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : la liste des trouvailles"></div><div class="mots"><h3>Le carnet</h3><p>Toutes vos trouvailles, à fouiller par nom ou par catégorie : monnaie, objet, déchet.</p></div></article>
 </div>
 </div></section>
 
@@ -386,17 +340,12 @@ section[id]{scroll-margin-top:64px}
 <h2>Seul sur le terrain,<br><span class="or">jamais tout seul.</span></h2>
 <p class="chapeau">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
 </div>
-<div class="bande" style="--n:3"><article class="fiche revele"><div class="tel "><img src="ecrans/forum.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le sommaire du forum"></div><h3>Le forum</h3><p>Par rubriques : identification, matériel, sorties, règles. « Demander au forum » depuis une trouvaille ; les photos partent sans leur position GPS.</p></article>
-<article class="fiche revele"><div class="tel "><img src="ecrans/amis.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran des amis"></div><h3>Les amis</h3><p>Un code pour s’ajouter, des messages, et la position de chacun sur la carte pendant la sortie, seulement si vous l’avez allumée.</p></article>
-<article class="fiche revele"><div class="tel "><img src="ecrans/rallye.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de fin, et chacun compte ses pièces.</p></article></div>
-<p class="glisser">← Faites glisser pour voir les écrans →</p>
+<div class="cases">
+<article class="case large revele"><div class="vue"><img src="details/rallye.jpg" width="760" height="1254" loading="lazy" decoding="async" style="object-position:50% 18%" alt="Détail d’une capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><div class="mots"><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de fin, et chacun compte ses pièces. Sortir de la zone est signalé.</p></div></article>
+<article class="case  revele"><div class="vue"><img src="details/amis.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : l’écran des amis"></div><div class="mots"><h3>Les amis</h3><p>Un code pour s’ajouter, des messages, et la position de chacun pendant la sortie, seulement si vous l’avez allumée.</p></div></article>
+<article class="case large pleine revele"><div class="vue"><img src="details/forum.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : le sommaire du forum"></div><div class="mots"><h3>Le forum</h3><p>Par rubriques : identification, matériel, sorties, règles. « Demander au forum » depuis une trouvaille ; les photos partent sans leur position GPS.</p></div></article>
+</div>
 <p class="exemple">Écrans avec des données d’exemple : pseudos, sujets et positions sont inventés pour la démonstration.</p>
-</div></section>
-
-<section class="bloc"><div class="largeur chiffres">
-<div class="revele"><strong class="or">602 km</strong><span>de Via Domitia dans l’appli, avec les autres voies romaines de France.</span></div>
-<div class="revele"><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
-<div class="revele"><strong class="or">0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
 </div></section>
 
 <section class="bloc" id="video"><div class="largeur">
@@ -407,8 +356,6 @@ section[id]{scroll-margin-top:64px}
 </div>
 <div class="film-large revele"><video data-auto src="film-promo.mp4" poster="film-promo.jpg" width="1280" height="720" muted loop playsinline preload="none"
 aria-label="Vidéo d’illustration : un détectoriste dans un champ au lever du jour, la tête du détecteur au ras du sol, une trouvaille déterrée, puis sa trace en ligne fluo dans le champ"></video><button class="son" type="button" aria-pressed="false">Activer le son</button></div>
-<div class="film-large revele"><video data-auto src="film-sortie.mp4" poster="film-sortie.jpg" width="1280" height="720" muted loop playsinline preload="none"
-aria-label="Vidéo d’illustration : une sortie de détection au lever du soleil, une carte ancienne, une pièce trouvée, un rond pointillé et les traces des détectoristes"></video><button class="son" type="button" aria-pressed="false">Activer le son</button></div>
 <div class="avantapres">
 <div class="cadre-video revele"><video data-auto src="film-avant-apres.mp4" poster="film-avant-apres.jpg" width="480" height="854" muted loop playsinline preload="none"
 aria-label="Vidéo d’illustration : un détectoriste perdu dans son champ, puis la même sortie avec sa trace en pointillé et sa trouvaille marquée"></video><button class="son" type="button" aria-pressed="false">Activer le son</button></div>
@@ -425,33 +372,34 @@ aria-label="Vidéo d’illustration : un détectoriste perdu dans son champ, pu
 
 <section class="bloc" id="questions"><div class="largeur">
 <div class="revele">
-<p class="titre">Questions</p>
-<h2>Bon à savoir.</h2>
+<p class="titre">Bon à savoir</p>
+<h2>Vos coins<br><span class="or">restent à vous.</span></h2>
+</div>
+<div class="engagements">
+<div class="revele"><h3>Rien ne sort sans vous</h3><p>Sans compte, tout reste sur votre téléphone. Avec un compte, les autres utilisateurs ne voient que ce que vous publiez au forum ou envoyez à un ami. Votre position n’est partagée qu’avec vos amis, pendant la sortie, et seulement si vous l’allumez.</p></div>
+<div class="revele"><h3>Gratuit pendant le test</h3><p>Et sans publicité. Plus tard, le relief LiDAR et le Plan HD seront dans une version Pro payante ; les cartes anciennes resteront gratuites.</p></div>
+<div class="loi revele"><h3>La loi, rappelée</h3><p>En France, rechercher avec un détecteur des objets qui intéressent l’histoire ou l’archéologie demande une autorisation préalable
+(article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du propriétaire du terrain. L’appli le rappelle et signale les sites archéologiques connus.</p>
+<p class="petit">Metal Track ne donne aucune autorisation.</p></div>
 </div>
 <div class="questions revele">
-<details><summary>C’est gratuit ?</summary><p>Oui pendant le test, et sans publicité. Plus tard, le relief LiDAR et le Plan HD seront dans une version Pro payante ; les cartes anciennes resteront gratuites.</p></details>
 <details><summary>Faut-il un détecteur ?</summary><p>Oui. Metal Track ne détecte rien : elle accompagne votre détecteur de métaux. Elle n’identifie pas les objets à votre place.</p></details>
 <details><summary>Ça marche sans réseau ?</summary><p>Les outils, le patrimoine et vos données, oui. Les cartes se chargent en ligne ; une zone peut se garder pour le hors-ligne, une fonction encore en essai.</p></details>
-<details><summary>Mes coins restent secrets ?</summary><p>Sans compte, tout reste sur votre téléphone. Avec un compte, la sauvegarde va sur le serveur de l’appli, et les autres utilisateurs n’en voient rien : seulement ce que vous publiez au forum ou envoyez à un ami. Votre position n’est partagée qu’avec vos amis, pendant la sortie, et seulement si vous l’allumez.</p></details>
 <details><summary>Et l’iPhone ?</summary><p>Après le Play Store. Pour l’instant, Metal Track est sur Android.</p></details>
 </div>
 </div></section>
 
-<section class="bloc" style="padding-top:0;border-top:0"><div class="largeur">
-<div class="loi revele">
-<h3>La loi, rappelée</h3>
-<p>En France, utiliser un détecteur pour rechercher des objets qui intéressent l’histoire ou l’archéologie demande une autorisation
-préalable (article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du propriétaire du terrain. L’appli le rappelle
-et signale les sites archéologiques connus.</p>
-<p class="petit">Metal Track ne donne aucune autorisation.</p>
-</div>
-</div></section>
-
-<section class="appel" id="testeur"><div class="largeur revele">
+<section class="appel" id="testeur">
+<video class="film-fond" src="film-sortie.mp4" poster="film-sortie.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+<div class="largeur revele">
 <p class="titre">Testeurs</p>
 <h2>Soyez parmi<br><span class="or">les premiers.</span></h2>
-<p>Metal Track se prépare pour le Play Store. Pour l’y publier, Google demande 12 testeurs pendant 14 jours. Vous avez un téléphone
-Android ? Laissez l’adresse Gmail de ce téléphone (celle de son compte Google) : nous vous envoyons le lien du test.</p>
+<p>Metal Track se prépare pour le Play Store. Pour l’y publier, Google demande 12 testeurs pendant 14 jours.</p>
+<ol class="etapes">
+<li>Laissez l’adresse Gmail de votre téléphone Android (celle de son compte Google).</li>
+<li>Nous vous envoyons le lien du test par e-mail.</li>
+<li>Vous installez Metal Track depuis le Play Store et restez testeur 14 jours.</li>
+</ol>
 <form class="inscription" id="inscription" novalidate>
 <label class="cache" for="adresse">Adresse Gmail du téléphone</label>
 <div class="champ"><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
@@ -461,7 +409,9 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
 </form>
 <noscript><p>Sans JavaScript, écrivez-nous : <a href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">contact@metaltrack.fr</a>.</p></noscript>
 <p class="petit">Votre adresse sert seulement au test (<a href="confidentialite.html#site">confidentialité</a>). Gratuit pendant le test. iPhone : après le Play Store.</p>
-</div></section>
+</div>
+<p class="mention">Vidéo d’illustration (IA)</p>
+</section>
 
 <p class="credits">Photos et vidéos d’illustration (IA) · écrans réels de l’application, données d’exemple · cartes © IGN</p>
 <footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
@@ -578,6 +528,16 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
       });
     }, { threshold: 0.35 }).observe(v);
   });
+  // Le fond de l'appel (vidéo muette, décorative) : seulement quand il est à l'écran, jamais si l'on a demandé moins d'animations.
+  var fond = document.querySelector('.film-fond');
+  if (fond && !moins && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) {
+        if (e.isIntersecting) { fond.preload = 'auto'; var p = fond.play(); if (p && p.catch) p.catch(function () {}); }
+        else { fond.pause(); }
+      });
+    }, { threshold: 0.1 }).observe(fond);
+  }
 })();
 </script>
 </body>
