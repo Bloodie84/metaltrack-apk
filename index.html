@@ -39,7 +39,7 @@ body.accueil{--fond:#080A0D;--carte:#11151B;--texte:#ECE8E0;--doux:#A9A397;--or:
 .hero .fond{position:absolute;inset:0;z-index:-2;background:#080A0D url(fond-vertical.jpg) center 62%/cover no-repeat}
 .hero .voile{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,13,.86) 0%,rgba(8,10,13,.42) 27%,
   rgba(8,10,13,0) 40%,rgba(8,10,13,.12) 56%,rgba(8,10,13,.80) 70%,#080A0D 100%)}
-.hero .dedans{width:100%;max-width:1120px;margin:0 auto;padding:104px 16px 44px;display:flex;align-items:stretch}
+.hero .dedans{width:100%;max-width:1120px;margin:0 auto;padding:86px 16px 44px;display:flex;align-items:stretch}
 .hero .texte{max-width:600px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .hero .bas .actions{margin-top:16px}
 .hero .bouton{padding:12px 16px}
@@ -47,15 +47,10 @@ body.accueil{--fond:#080A0D;--carte:#11151B;--texte:#ECE8E0;--doux:#A9A397;--or:
   text-shadow:0 6px 30px rgba(0,0,0,.55)}
 .hero .accroche{font-size:clamp(21px,3vw,30px);color:#fff;margin:0 0 14px;font-weight:700;text-shadow:0 3px 18px rgba(0,0,0,.6)}
 .hero p{color:#EFEBE3;max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
-.hero .ecrans{display:none}
 .hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:12px;color:rgba(244,241,235,.6)}
-.tel{border-radius:30px;overflow:hidden;border:2px solid rgba(255,255,255,.18);background:#000;
-  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(8,10,13,.5)}
-.tel img{display:block;width:100%;height:auto}
 @keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero .texte,.hero .ecrans{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}
-.hero .ecrans{animation-delay:.15s}
-@media (prefers-reduced-motion:reduce){.hero .texte,.hero .ecrans{animation:none}}
+.hero .texte{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.hero .texte{animation:none}}
 @media (min-width:860px){
   .hero .fond{background-image:url(fond-paysage.jpg);background-position:72% center}
   .hero .voile{background:linear-gradient(90deg,rgba(8,10,13,.92) 0%,rgba(8,10,13,.70) 34%,rgba(8,10,13,.15) 58%,rgba(8,10,13,0) 70%),
@@ -65,9 +60,6 @@ body.accueil{--fond:#080A0D;--carte:#11151B;--texte:#ECE8E0;--doux:#A9A397;--or:
   .hero .texte{display:block}
   .hero .bas{margin-top:18px}
   .hero .bouton{padding:12px 20px}
-  .hero .ecrans{display:flex;gap:0;align-items:flex-start;flex:0 0 auto}
-  .hero .ecrans .tel{width:clamp(180px,17vw,250px)}
-  .hero .ecrans .tel+.tel{margin:70px 0 0 -46px}
 }
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
 .plein{background:linear-gradient(180deg,#F1CF8E,#C9963F);color:#241705;border:0}
@@ -128,7 +120,6 @@ voies romaines : tout dans votre poche.</p>
 <p class="note">Application Android, en test avant sa sortie sur le Play Store.</p>
 </div>
 </div>
-<div class="ecrans"><div class="tel"><img src="ecrans/lidar.jpg" width="600" height="1299" alt="L’écran Carte en relief LiDAR"></div><div class="tel"><img src="ecrans/trace.jpg" width="600" height="1299" alt="L’écran Carte avec la trace d’une sortie et les trouvailles"></div></div>
 </div>
 <p class="mention">Photo d’illustration · écrans réels de l’application, données d’exemple</p>
 </section>
