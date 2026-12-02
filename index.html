@@ -52,8 +52,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .hero .voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.45) 26%,
   rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,#07090C 100%)}
 /* le rond en pointillé vert fluo des repères de l'appli, posé au sol autour de la tête du détecteur */
-.repere{position:absolute;z-index:-1;left:var(--x);top:var(--y);width:var(--d);height:calc(var(--d) * .42);transform:translate(-50%,-50%);
-  overflow:visible;pointer-events:none;display:none}
+.repere{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;display:none}
 .repere.place{display:block}
 .repere .ombre{fill:none;stroke:rgba(0,0,0,.45);stroke-width:7}
 .repere .trait{fill:rgba(57,255,20,.07);stroke:var(--fluo);stroke-width:3.5;stroke-dasharray:11 9;animation:avance 1.8s linear infinite}
@@ -275,9 +274,10 @@ section[id]{scroll-margin-top:64px}
 <section class="hero" id="haut">
 <div class="fond" role="img" aria-label="Un détectoriste dans un champ labouré, au coucher du soleil (photo d’illustration)"></div>
 <div class="voile"></div>
-<svg class="repere" id="repere" viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true">
-<ellipse class="ombre" cx="100" cy="42" rx="96" ry="38" vector-effect="non-scaling-stroke"/>
-<ellipse class="trait" cx="100" cy="42" rx="96" ry="38" vector-effect="non-scaling-stroke"/>
+<svg class="repere" id="repere" aria-hidden="true">
+<defs><mask id="devant" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+<rect width="100%" height="100%" fill="#fff"/><polygon id="canne" fill="#000"/><ellipse id="tete" fill="#000"/></mask></defs>
+<g mask="url(#devant)"><ellipse class="ombre"/><ellipse class="trait"/></g>
 </svg>
 <div class="dedans">
 <div class="haut">
@@ -473,17 +473,32 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
   var barre = document.getElementById('barre');
   function barreSuit() { barre.classList.toggle('pleine', window.scrollY > 40); }
   window.addEventListener('scroll', barreSuit, { passive: true }); barreSuit();
-  // Le rond en pointillé autour de la tête du détecteur : sa place dans chaque photo (mesurée), puis
-  // le calcul du « cover » du fond (même cadrage que le CSS : 30 % en paysage, centre 60 % en vertical).
+  // Le rond en pointillé autour de la tête du détecteur, posé AU SOL : mesuré sur chaque photo en pixels
+  // de l'image, avec ce qui est DEVANT lui (la canne, son câble, la tête du détecteur) découpé par le
+  // masque, pour que le rond passe derrière la canne. Puis le calcul du « cover » du fond (même cadrage
+  // que le CSS : 30 % en paysage, centre 60 % en vertical).
   var hero = document.getElementById('haut'), rond = document.getElementById('repere');
+  var PHOTOS = {
+    paysage: { l: 2688, h: 1520, px: 0.30, py: 0.5, rond: [1497.2, 1349.8, 234, 92.6], tete: [1497, 1351.5, 158, 44.5],
+      canne: [[1584, 1222], [1580, 1230], [1573, 1235], [1564, 1240], [1558, 1245], [1554, 1250], [1550, 1255], [1548, 1260],
+        [1546, 1265], [1544, 1270], [1543, 1280], [1540, 1290], [1536, 1295], [1532, 1305], [1500, 1330], [1566, 1330],
+        [1562, 1305], [1566, 1295], [1572, 1290], [1578, 1280], [1584, 1270], [1591, 1260], [1596, 1250], [1605, 1240],
+        [1620, 1230], [1628, 1222]] },
+    vertical: { l: 1520, h: 2688, px: 0.5, py: 0.6, rond: [1159, 1884.3, 164, 64.9], tete: [1159, 1885.5, 111, 28.5],
+      canne: [[1092, 1794], [1096, 1806], [1100, 1814], [1104, 1822], [1103, 1866], [1162, 1866], [1146, 1850], [1144, 1846],
+        [1139, 1842], [1136, 1836], [1133, 1830], [1130, 1826], [1128, 1822], [1121, 1818], [1118, 1814], [1114, 1806],
+        [1110, 1794]] }
+  };
   function placeRond() {
-    var paysage = window.innerWidth >= 860, W = hero.clientWidth, H = hero.clientHeight;
-    var iw = paysage ? 2688 : 1520, ih = paysage ? 1520 : 2688, px = paysage ? 0.30 : 0.5, py = paysage ? 0.5 : 0.6;
-    var cx = paysage ? 0.557 : 0.7625, cy = paysage ? 0.888 : 0.701, largeur = paysage ? 0.117 : 0.145;
-    var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
-    rond.style.setProperty('--x', ((W - dw) * px + cx * dw) + 'px');
-    rond.style.setProperty('--y', ((H - dh) * py + cy * dh) + 'px');
-    rond.style.setProperty('--d', (largeur * dw * 1.55) + 'px');
+    var p = window.innerWidth >= 860 ? PHOTOS.paysage : PHOTOS.vertical, W = hero.clientWidth, H = hero.clientHeight;
+    var s = Math.max(W / p.l, H / p.h), ox = (W - p.l * s) * p.px, oy = (H - p.h * s) * p.py;
+    function ellipse(el, e) {
+      el.setAttribute('cx', ox + e[0] * s); el.setAttribute('cy', oy + e[1] * s);
+      el.setAttribute('rx', e[2] * s); el.setAttribute('ry', e[3] * s);
+    }
+    ellipse(rond.querySelector('.ombre'), p.rond); ellipse(rond.querySelector('.trait'), p.rond);
+    ellipse(document.getElementById('tete'), p.tete);
+    document.getElementById('canne').setAttribute('points', p.canne.map(function (q) { return (ox + q[0] * s) + ',' + (oy + q[1] * s); }).join(' '));
     rond.classList.add('place');
   }
   if (hero && rond) { placeRond(); window.addEventListener('resize', placeRond); }
