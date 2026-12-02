@@ -195,6 +195,21 @@ section[id]{scroll-margin-top:64px}
 .appel p{max-width:640px;margin:0 auto 14px;color:#DCD7CC}
 .appel .titre{justify-content:center}
 .appel .actions{margin:30px 0 18px}
+.inscription{max-width:600px;margin:30px auto 20px;position:relative}
+.champ{display:flex;flex-direction:column;gap:12px}
+.champ input{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);
+  color:var(--texte);font:17px/1.2 Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.champ input::placeholder{color:#8F897D}
+.champ input:focus{border-color:var(--or);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(227,184,106,.18)}
+.champ .bouton{min-height:58px;border:0;cursor:pointer}
+.champ .bouton:disabled{opacity:.6;cursor:wait;transform:none}
+.piege{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.etat{min-height:1.6em;margin:14px 0 0;font-size:16px}
+.etat:empty{margin:0}
+.etat.ok{color:var(--or-vif);font-weight:600}
+.etat.erreur{color:#FFB4A8}
+.appel .petit a{color:var(--doux)}
 .appel .petit{font-size:14px;color:var(--doux)}
 
 .credits{font-size:12px;color:var(--doux);text-align:center;padding:0 16px 10px}
@@ -213,6 +228,10 @@ section[id]{scroll-margin-top:64px}
   .barre .court{display:inline}
   .marque{font-size:17px}
   .marque img{width:34px;height:34px}
+}
+@media (min-width:560px){
+  .champ{flex-direction:row}
+  .champ input{flex:1;min-width:0}
 }
 @media (min-width:860px){
   .barre{padding:14px 28px}
@@ -432,15 +451,23 @@ et signale les sites archéologiques connus.</p>
 <p class="titre">Testeurs</p>
 <h2>Soyez parmi<br><span class="or">les premiers.</span></h2>
 <p>Metal Track se prépare pour le Play Store. Pour l’y publier, Google demande 12 testeurs pendant 14 jours. Vous avez un téléphone
-Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous vous envoyons le lien du test.</p>
-<div class="actions"><a class="bouton dore grand" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Je deviens testeur</a></div>
-<p class="petit">Gratuit pendant le test. iPhone : après le Play Store.</p>
+Android ? Laissez l’adresse Gmail de ce téléphone (celle de son compte Google) : nous vous envoyons le lien du test.</p>
+<form class="inscription" id="inscription" novalidate>
+<label class="cache" for="adresse">Adresse Gmail du téléphone</label>
+<div class="champ"><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
+required maxlength="254" placeholder="Adresse Gmail du téléphone"><button class="bouton dore" type="submit">Je deviens testeur</button></div>
+<input class="piege" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="etat" id="etat" role="status" aria-live="polite"></p>
+</form>
+<noscript><p>Sans JavaScript, écrivez-nous : <a href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">contact@metaltrack.fr</a>.</p></noscript>
+<p class="petit">Votre adresse sert seulement au test (<a href="confidentialite.html#site">confidentialité</a>). Gratuit pendant le test. iPhone : après le Play Store.</p>
 </div></section>
 
 <p class="credits">Photos et vidéos d’illustration (IA) · écrans réels de l’application, données d’exemple · cartes © IGN</p>
 <footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
 <script>
 (function () {
+  var SERVEUR = "https://kbcwxgsktwxkkrrspszc.supabase.co", CLE = "sb_publishable_1OzUVYWXyAZQTavFXFLVgQ_9JB-YQXh";
   var moins = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // La barre se remplit quand on quitte le haut.
   var barre = document.getElementById('barre');
@@ -484,6 +511,32 @@ Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous vous e
       });
     });
   }
+  // « Devenir testeur » : l'adresse part au serveur de l'appli (`demander_test`), sans ouvrir d'appli mail.
+  var form = document.getElementById('inscription');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var champ = document.getElementById('adresse'), etat = document.getElementById('etat'), bouton = form.querySelector('button');
+    if (form.querySelector('.piege').value) return;
+    var adresse = champ.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adresse) || adresse.length > 254) {
+      etat.className = 'etat erreur'; etat.textContent = 'Cette adresse e-mail n’est pas complète.'; champ.focus(); return;
+    }
+    bouton.disabled = true; etat.className = 'etat'; etat.textContent = 'Envoi…';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var minuterie = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch(SERVEUR + '/rest/v1/rpc/demander_test', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ adresse: adresse }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        form.reset(); etat.className = 'etat ok';
+        etat.textContent = 'C’est noté : nous vous enverrons le lien du test à ' + adresse + '. Merci !';
+      })
+      .catch(function () {
+        etat.className = 'etat erreur';
+        etat.innerHTML = 'L’envoi n’a pas marché. Réessayez dans un moment, ou écrivez-nous à <a href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">contact@metaltrack.fr</a>.';
+      })
+      .then(function () { bouton.disabled = false; if (minuterie) clearTimeout(minuterie); });
+  });
   // Les vidéos se lancent, sans le son, quand elles arrivent à l'écran, et s'arrêtent quand on les quitte.
   // « Activer le son » : une seule vidéo parle à la fois.
   var films = Array.prototype.slice.call(document.querySelectorAll('video[data-auto]'));
