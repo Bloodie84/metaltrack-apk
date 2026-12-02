@@ -28,7 +28,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .barre{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;
   transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
 .barre.pleine{background:rgba(7,9,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
-.marque{display:flex;align-items:center;gap:10px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto}
+.marque{display:flex;align-items:center;gap:10px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto;white-space:nowrap}
 .marque img{width:38px;height:38px;border-radius:10px}
 .barre .liens{display:none;gap:22px}
 .barre .liens a{color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
@@ -42,7 +42,8 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .bouton.dore:hover{box-shadow:0 0 0 1px rgba(246,215,154,.9),0 14px 48px rgba(227,184,106,.5);transform:translateY(-2px)}
 .bouton.verre{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .bouton.verre:hover{background:rgba(255,255,255,.14)}
-.bouton.petit{min-height:44px;padding:10px 18px;font-size:15px}
+.bouton.petit{min-height:44px;padding:10px 18px;font-size:15px;white-space:nowrap}
+.court{display:none}
 .bouton.grand{min-height:60px;padding:18px 34px;font-size:20px}
 
 /* le grand visuel */
@@ -62,7 +63,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .puce{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(7,9,12,.55);
   border:1px solid rgba(227,184,106,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .point{width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none;animation:tourne 8s linear infinite}
-.hero h1{font-weight:900;font-size:clamp(46px,11vw,112px);line-height:.95;letter-spacing:-.035em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.hero h1{font-weight:900;font-size:clamp(34px,11.2vw,112px);line-height:.95;letter-spacing:-.035em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 .hero .sous{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:0 0 4px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
 .hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
@@ -73,20 +74,21 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .piste{display:flex;width:max-content;animation:file 38s linear infinite}
 .piste span{font:800 clamp(20px,3vw,30px)/1 'Inter Display',Inter,sans-serif;white-space:nowrap;padding:0 18px;color:var(--texte)}
-.piste span:nth-child(odd){color:transparent;-webkit-text-stroke:1px rgba(242,239,232,.55)}
+.piste span:nth-child(4n+3){color:var(--doux)}
 .piste i{font-style:normal;color:var(--or);padding:0 4px}
 @keyframes file{to{transform:translateX(-50%)}}
 
 /* les sections */
-.bloc{padding:86px 0}
+.bloc{padding:64px 0}
 .titre{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:600;margin:0 0 12px}
 .titre::before{content:"";width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none}
 .bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
 .bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
 
 /* le curseur photo / carte */
-.onglets{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}
-.onglets button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
+.onglets{display:flex;gap:10px;margin:28px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.onglets::-webkit-scrollbar{display:none}
+.onglets button{flex:none;white-space:nowrap;font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
   color:var(--texte);background:rgba(255,255,255,.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
 .onglets button[aria-selected=true]{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;border-color:#E3B86A;box-shadow:0 0 22px rgba(227,184,106,.35)}
 .compare{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
@@ -142,7 +144,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .loi .petit{font-size:14px;color:var(--doux);margin:0}
 
 /* l'appel */
-.appel{position:relative;text-align:center;padding:100px 0 90px;overflow:hidden;isolation:isolate}
+.appel{position:relative;text-align:center;padding:72px 0 64px;overflow:hidden;isolation:isolate}
 .appel::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:90%;z-index:-1;
   background:radial-gradient(ellipse at 50% 100%,rgba(227,184,106,.18),transparent 60%)}
 .appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px}
@@ -162,8 +164,17 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
   .piste,.repere .trait,.point{animation:none}
   .js .revele{opacity:1;transform:none;transition:none}
 }
+@media (max-width:359px){
+  .barre .long{display:none}
+  .barre .court{display:inline}
+  .marque{font-size:17px}
+  .marque img{width:34px;height:34px}
+}
 @media (min-width:860px){
   .barre{padding:14px 28px}
+  .bloc{padding:92px 0}
+  .appel{padding:110px 0 96px}
+  .onglets{margin:28px 0 18px;padding:0;flex-wrap:wrap;overflow:visible}
   .barre .liens{display:flex}
   .hero .fond{background-image:url(fond-paysage.jpg);background-position:30% center}
   .hero h1{font-size:clamp(56px,7.4vw,98px)}
@@ -186,7 +197,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
 <div class="liens"><a href="#cartes">Les cartes</a><a href="#fonctions">L’appli</a><a href="#video">La vidéo</a></div>
-<a class="bouton dore petit" href="#testeur">Devenir testeur</a>
+<a class="bouton dore petit" href="#testeur"><span class="long">Devenir testeur</span><span class="court">Tester</span></a>
 </nav>
 
 <section class="hero" id="haut">
@@ -231,8 +242,8 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 
 <section class="bloc" style="padding-top:0"><div class="largeur chiffres">
 <div class="revele"><strong class="or">602 km</strong><span>de Via Domitia dans l’appli, avec les autres voies romaines de France.</span></div>
-<div class="revele"><strong>1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
-<div class="revele"><strong>0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
+<div class="revele"><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
+<div class="revele"><strong class="or">0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
 </div></section>
 
 <section class="bloc" id="fonctions" style="padding-top:20px"><div class="largeur">
