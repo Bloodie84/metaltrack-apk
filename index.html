@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metal Track</title>
-<meta name="description" content="Metal Track, la carte et le carnet du détectoriste.">
+<title>Metal Track — la carte et le carnet du détectoriste</title>
+<meta name="description" content="Metal Track : relief LiDAR, cartes anciennes, trace GPS, trouvailles, patrimoine et voies romaines. Application Android pour la détection de loisir.">
 <link rel="icon" href="icone.png">
 <style>
 :root{--fond:#F4F1EA;--carte:#FFFFFF;--texte:#23272D;--doux:#5E5A52;--or:#8A5D12;--trait:#E6DFD0}
@@ -27,23 +27,163 @@ li{margin:4px 0}
 .bouton{display:inline-block;margin:6px 8px 6px 0;padding:12px 18px;border-radius:10px;border:1px solid var(--or);text-decoration:none;font-weight:600;min-height:44px}
 footer{color:var(--doux);font-size:14px;margin-top:28px;border-top:1px solid var(--trait);padding-top:14px}
 </style>
+<meta property="og:title" content="Metal Track — la carte et le carnet du détectoriste"><meta property="og:description" content="Relief LiDAR, Cassini, état-major, trace GPS, trouvailles, patrimoine et voies romaines. Application Android."><meta property="og:image" content="https://metaltrack.fr/banniere.png"><meta property="og:url" content="https://metaltrack.fr/"><meta name="theme-color" content="#080A0D"><style>
+body.accueil{--fond:#080A0D;--carte:#11151B;--texte:#ECE8E0;--doux:#A9A397;--or:#E3B86A;--or-vif:#F6D79A;--trait:#222932;background:var(--fond)}
+.accueil main{max-width:1120px}
+.hero{display:grid;gap:28px;align-items:center;padding:18px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:-60px 0 auto;height:520px;z-index:-1;
+  background:radial-gradient(ellipse at 70% 30%,rgba(227,184,106,.16),transparent 60%)}
+.hero h1{font-size:clamp(36px,7vw,60px);line-height:1.05;margin:0 0 12px;letter-spacing:-.5px}
+.hero .accroche{font-size:clamp(19px,2.6vw,23px);color:var(--or-vif);margin:0 0 14px;font-weight:600}
+.hero p{color:var(--texte);max-width:560px}
+.hero .ecrans{display:flex;gap:14px;justify-content:center}
+.hero .ecrans img{width:min(44vw,250px)}
+.hero .ecrans img:nth-child(2){margin-top:44px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.plein{background:linear-gradient(180deg,#F1CF8E,#C9963F);color:#241705;border:0}
+.accueil .bouton{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}
+.accueil .bouton.creux{border:1px solid var(--or);color:var(--or-vif)}
+.note{font-size:14px;color:var(--doux)}
+img.ecran{display:block;width:100%;max-width:270px;height:auto;border-radius:22px;border:1px solid #2A313B;
+  box-shadow:0 18px 50px rgba(0,0,0,.55)}
+section.bloc{padding:44px 0;border-top:1px solid var(--trait)}
+.bloc .titre{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);margin:0 0 6px;font-weight:700}
+.bloc h2{font-size:clamp(26px,4.4vw,36px);line-height:1.15;margin:0 0 14px;color:var(--texte)}
+.bloc .texte{max-width:640px}
+.bloc ul{padding-left:20px}
+.bloc li{margin:8px 0}
+.bloc li b{color:var(--or-vif)}
+.galerie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.galerie figure{margin:0}
+.galerie figcaption{font-size:14px;color:var(--doux);margin-top:8px;text-align:center}
+.cartes{display:grid;gap:14px;margin-top:20px}
+.cartes div{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:18px 20px}
+.cartes h3{margin:0 0 6px;font-size:19px;color:var(--or-vif)}
+.cartes p{margin:0}
+.loi{background:rgba(227,184,106,.08);border:1px solid rgba(227,184,106,.35);border-radius:16px;padding:20px 22px}
+.loi h2{font-size:24px}
+.appel{text-align:center;padding:52px 0 20px}
+.appel h2{font-size:clamp(28px,5vw,40px)}
+.appel p{margin-left:auto;margin-right:auto;max-width:620px}
+.appel .actions{justify-content:center}
+@media (min-width:860px){
+  .hero{grid-template-columns:1.1fr .9fr;padding-top:36px}
+  .rang{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .rang.inverse .texte{order:2}
+  .galerie{grid-template-columns:repeat(2,minmax(0,250px));justify-content:center}
+  .galerie.quatre{grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}
+  .cartes{grid-template-columns:repeat(3,1fr)}
+}
+</style>
 </head>
-<body>
+<body class="accueil">
 <main>
 <header><a href="index.html"><img src="icone.png" alt="" width="56" height="56"></a>
 <div><a href="index.html" class="nom">Metal Track</a><div class="sous">La carte et le carnet du détectoriste</div></div></header>
-<div class="carte">
+<section class="hero">
+<div>
 <h1>Metal Track</h1>
-<p>Une application Android pour la détection de loisir : les cartes de l’IGN dans la poche (relief LiDAR,
-cartes de Cassini et d’état-major), la trace GPS de vos sorties, le carnet de vos trouvailles, le
-patrimoine et les voies romaines autour de vous, et, avec un compte, un forum, des amis et des rallyes.</p>
-<p>Metal Track n’est pas encore sur le Play Store : elle est en test fermé.</p>
-<p>En France, rechercher au détecteur des objets qui intéressent l’histoire ou l’archéologie demande une
-autorisation préalable (article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du
-propriétaire du terrain.</p>
-<p><a class="bouton" href="confidentialite.html">Politique de confidentialité</a>
-<a class="bouton" href="supprimer-mon-compte.html">Supprimer mon compte</a></p>
+<p class="accroche">La carte et le carnet du détectoriste.</p>
+<p>Les cartes de l’IGN dans la poche — relief LiDAR, Cassini, état-major —, la trace GPS de vos sorties, le
+carnet de vos trouvailles, le patrimoine et les voies romaines autour de vous. Une application Android pour
+la détection de loisir, et pour tous ceux qu’intéressent l’histoire d’un lieu et les cartes anciennes.</p>
+<div class="actions"><a class="bouton plein" href="#testeur">Devenir testeur</a><a class="bouton creux" href="#cartes">Voir les fonctions</a></div>
+<p class="note">Android. En test fermé avant sa sortie sur le Play Store.</p>
 </div>
+<div class="ecrans"><img class="ecran" src="captures/01-lidar.jpg" width="540" height="960" alt="Le relief LiDAR de l’IGN : talus, fossés et anciens chemins sous les arbres" loading="eager" decoding="async"><img class="ecran" src="captures/02-trace.jpg" width="540" height="960" alt="La trace d’une sortie et les trouvailles posées à leur place" loading="eager" decoding="async"></div>
+</section>
+
+<section class="bloc" id="cartes">
+<p class="titre">Les cartes</p>
+<h2>Voir ce que le terrain cache</h2>
+<div class="texte">
+<p>Toutes les cartes de France viennent de l’IGN, sans compte ni clé :</p>
+<ul>
+<li><b>Relief LiDAR</b> : talus, fossés, anciens chemins, le sol tel qu’il est, sans les arbres — là où l’IGN l’a publié.</li>
+<li><b>Carte de Cassini</b> (XVIIIe siècle) et <b>carte d’état-major</b> (1820-1866), posées sur la photo d’aujourd’hui, avec un curseur de transparence.</li>
+<li><b>Plan IGN HD</b>, photo satellite et cadastre.</li>
+<li>Hors de France : la photo aérienne et le relief de nombreux pays d’Europe, quand un service public ouvert existe.</li>
+</ul>
+</div>
+<div class="galerie quatre">
+<figure><img class="ecran" src="captures/01-lidar.jpg" width="540" height="960" alt="Le relief LiDAR de l’IGN : talus, fossés et anciens chemins sous les arbres" loading="lazy" decoding="async"><figcaption>Relief LiDAR</figcaption></figure>
+<figure><img class="ecran" src="captures/03-cassini.jpg" width="540" height="960" alt="La carte de Cassini (XVIIIe siècle) posée sur la photo d’aujourd’hui" loading="lazy" decoding="async"><figcaption>Carte de Cassini</figcaption></figure>
+<figure><img class="ecran" src="captures/05-etat-major.jpg" width="540" height="960" alt="La carte d’état-major (1820-1866) en couleur" loading="lazy" decoding="async"><figcaption>Carte d’état-major</figcaption></figure>
+<figure><img class="ecran" src="captures/08-plan-hd.jpg" width="540" height="960" alt="Le Plan IGN HD : chaque haie, chaque talus" loading="lazy" decoding="async"><figcaption>Plan IGN HD</figcaption></figure>
+</div>
+</section>
+
+<section class="bloc">
+<div class="rang">
+<div class="texte">
+<p class="titre">Sur le terrain</p>
+<h2>Votre trace, vos trouvailles</h2>
+<ul>
+<li><b>La trace GPS</b> de la sortie montre où vous êtes déjà passé : on ne balaie pas deux fois le même coin. Elle marche sans réseau.</li>
+<li><b>Chaque trouvaille</b> est posée à sa place exacte, avec photo, numéro de sachet, métal, profondeur, époque et notes.</li>
+<li><b>Identifier</b> : recherche d’image et recherche sur Numista en un appui.</li>
+<li><b>Les outils</b> : règle à monnaie, boussole, soleil, marées, lampe, loupe, et l’accord du propriétaire à faire signer sur l’écran (PDF).</li>
+<li><b>Vos données</b> restent sur le téléphone ; export GPX, KML, tableur et sauvegarde complète qui se relit.</li>
+</ul>
+</div>
+<div class="galerie">
+<figure><img class="ecran" src="captures/02-trace.jpg" width="540" height="960" alt="La trace d’une sortie et les trouvailles posées à leur place" loading="lazy" decoding="async"><figcaption>La trace et les trouvailles</figcaption></figure>
+<figure><img class="ecran" src="captures/04-trouvaille.jpg" width="540" height="960" alt="La fiche d’une trouvaille : photo, métal, profondeur, époque" loading="lazy" decoding="async"><figcaption>La fiche d’une trouvaille</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="bloc">
+<div class="rang inverse">
+<div class="texte">
+<p class="titre">Avant de partir</p>
+<h2>L’histoire du lieu, et ses règles</h2>
+<ul>
+<li><b>Le patrimoine autour de vous</b> : châteaux, tumulus, menhirs, oppida, avec la règle à respecter, même sans réseau. Chaque point dit d’où il vient.</li>
+<li><b>Les voies romaines</b> : touchez une voie, l’appli dit son nom (la Via Domitia, par exemple), ses étapes antiques et le village d’aujourd’hui, et jusqu’où son tracé est sûr.</li>
+<li><b>Le cadastre</b> : touchez une parcelle, l’appli prépare un courriel à la mairie de la commune, que vous relisez et envoyez vous-même.</li>
+<li><b>Votre saison</b> : le site protégé le plus proche, vos kilomètres et vos heures, la terre remuée.</li>
+</ul>
+</div>
+<div class="galerie">
+<figure><img class="ecran" src="captures/06-explore.jpg" width="540" height="960" alt="Le patrimoine autour de vous, avec la règle à respecter" loading="lazy" decoding="async"><figcaption>Le patrimoine autour de vous</figcaption></figure>
+<figure><img class="ecran" src="captures/07-terrain.jpg" width="540" height="960" alt="Avant de partir : le site protégé le plus proche, vos kilomètres" loading="lazy" decoding="async"><figcaption>Avant de partir</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="bloc">
+<p class="titre">Entre détectoristes</p>
+<h2>Le forum, les amis, les rallyes</h2>
+<p class="texte">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
+<div class="cartes">
+<div><h3>Le forum</h3><p>« Demander au forum » depuis la fiche d’une trouvaille. Les photos partent sans leur position GPS.</p></div>
+<div><h3>Les amis</h3><p>Des messages, et la position de chacun sur la carte pendant la sortie, seulement si vous l’avez choisi.</p></div>
+<div><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure, et chacun compte ses pièces.</p></div>
+</div>
+</section>
+
+<section class="bloc">
+<div class="loi">
+<h2>La loi, rappelée</h2>
+<p>En France, utiliser un détecteur pour rechercher des objets qui intéressent l’histoire ou l’archéologie demande
+une autorisation préalable (article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du propriétaire
+du terrain. L’appli le rappelle, signale les sites archéologiques connus, et donne la règle de plusieurs pays d’Europe.</p>
+<p class="note">Metal Track ne détecte rien : il faut un vrai détecteur de métaux. Elle n’identifie pas les objets à votre
+place, et ne donne aucune autorisation.</p>
+</div>
+</section>
+
+<section class="appel" id="testeur">
+<h2>Devenez testeur</h2>
+<p>Metal Track n’est pas encore sur le Play Store. Pour l’y publier, Google demande qu’au moins 12 personnes la testent
+pendant 14 jours de suite. Vous avez un téléphone Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous
+vous envoyons le lien du test.</p>
+<div class="actions"><a class="bouton plein" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Écrire à contact@metaltrack.fr</a></div>
+<p class="note">Pendant le test, toutes les fonctions sont ouvertes, sans rien payer. Plus tard, le relief LiDAR et le Plan
+HD seront dans une version Pro payante ; les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
+<p class="note">Les captures montrent l’application réelle sur les cartes de l’IGN, avec une sortie et des trouvailles d’exemple.</p>
+</section>
 <footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> ·
 <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
 </main>
