@@ -90,6 +90,9 @@ section.bloc{padding:44px 0;border-top:1px solid var(--trait)}
 .cartes div{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:18px 20px}
 .cartes h3{margin:0 0 6px;font-size:19px;color:var(--or-vif)}
 .cartes p{margin:0}
+.cadre-video{width:min(78vw,340px);margin:22px auto 0;border-radius:30px;overflow:hidden;background:#000;
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(227,184,106,.10)}
+.cadre-video video{display:block;width:100%;height:auto}
 .loi{background:rgba(227,184,106,.08);border:1px solid rgba(227,184,106,.35);border-radius:16px;padding:20px 22px}
 .loi h2{font-size:24px}
 .appel{text-align:center;padding:52px 0 20px}
@@ -128,6 +131,34 @@ voies romaines : tout dans votre poche.</p>
 <div class="ecrans"><div class="tel"><img src="ecrans/lidar.jpg" width="600" height="1299" alt="L’écran Carte en relief LiDAR"></div><div class="tel"><img src="ecrans/trace.jpg" width="600" height="1299" alt="L’écran Carte avec la trace d’une sortie et les trouvailles"></div></div>
 </div>
 <p class="mention">Photo d’illustration · écrans réels de l’application, données d’exemple</p>
+</section>
+
+<section class="bloc" id="video">
+<div class="rang">
+<div class="texte">
+<p class="titre">En vidéo</p>
+<h2>Metal Track en 19 secondes</h2>
+<p>Le relief LiDAR, la carte de Cassini, la trace d’une sortie, le carnet de trouvailles : les vrais écrans de
+l’application, l’un après l’autre.</p>
+<p class="note">Vidéo sans son. Photo d’illustration, écrans réels de l’application, données d’exemple.</p>
+</div>
+<div class="cadre-video"><video id="film" src="video.mp4" poster="video-affiche.jpg" width="720" height="1280" muted loop playsinline preload="none"
+aria-label="Vidéo de présentation de Metal Track : le relief LiDAR, la carte de Cassini, la trace d’une sortie et le carnet de trouvailles"></video></div>
+</div>
+<script>
+(function () {
+  var v = document.getElementById('film');
+  if (!v) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+  if (!('IntersectionObserver' in window)) { v.controls = true; return; }
+  new IntersectionObserver(function (vus) {
+    vus.forEach(function (e) {
+      if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.35 }).observe(v);
+})();
+</script>
 </section>
 
 <section class="bloc" id="cartes">
