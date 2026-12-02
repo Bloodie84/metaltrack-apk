@@ -2,249 +2,345 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metal Track — la carte et le carnet du détectoriste</title>
-<meta name="description" content="Metal Track : relief LiDAR, cartes anciennes, trace GPS, trouvailles, patrimoine et voies romaines. Application Android pour la détection de loisir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metal Track — voyez ce que le terrain cache</title>
+<meta name="description" content="Metal Track, l’appli Android du détectoriste : relief LiDAR, cartes de Cassini et d’état-major, trace GPS, carnet de trouvailles, patrimoine et voies romaines.">
 <link rel="icon" href="icone.png">
+<link rel="canonical" href="https://metaltrack.fr/"><meta property="og:title" content="Metal Track — voyez ce que le terrain cache"><meta property="og:description" content="Relief LiDAR, cartes anciennes, trace GPS, trouvailles, voies romaines. L’appli du détectoriste, sur Android."><meta property="og:image" content="https://metaltrack.fr/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="679"><meta property="og:url" content="https://metaltrack.fr/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#07090C"><link rel="preload" href="polices/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--fond:#F4F1EA;--carte:#FFFFFF;--texte:#23272D;--doux:#5E5A52;--or:#8A5D12;--trait:#E6DFD0}
-@media (prefers-color-scheme:dark){:root{--fond:#0B0E12;--carte:#141920;--texte:#E9E6DF;--doux:#A9A397;--or:#E3B86A;--trait:#262D36}}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(polices/Inter-Regular.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(polices/Inter-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:800;font-display:swap;src:url(polices/InterDisplay-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:900;font-display:swap;src:url(polices/InterDisplay-Black.woff2) format('woff2')}
+
+:root{--noir:#07090C;--noir2:#0C1015;--carte:#10151C;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;
+  --or:#E3B86A;--or-vif:#F6D79A;--fluo:#39FF14;--fluo-doux:rgba(57,255,20,.16)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
-header{display:flex;align-items:center;gap:14px;margin:8px 0 20px}
-header img{width:56px;height:56px;border-radius:12px}
-header a{color:inherit;text-decoration:none}
-header .nom{font-size:22px;font-weight:700}
-header .sous{color:var(--doux);font-size:14px}
-.carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:20px 22px;margin:0 0 16px}
-h1{font-size:28px;line-height:1.25;margin:4px 0 14px}
-h2{font-size:21px;line-height:1.3;margin:28px 0 10px;color:var(--or)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--texte);font:17px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--or)}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:15px}
-th,td{border:1px solid var(--trait);padding:8px 10px;text-align:left;vertical-align:top}
-li{margin:4px 0}
-.bouton{display:inline-block;margin:6px 8px 6px 0;padding:12px 18px;border-radius:10px;border:1px solid var(--or);text-decoration:none;font-weight:600;min-height:44px}
-footer{color:var(--doux);font-size:14px;margin-top:28px;border-top:1px solid var(--trait);padding-top:14px}
-</style>
-<link rel="canonical" href="https://metaltrack.fr/"><meta property="og:title" content="Metal Track — la carte et le carnet du détectoriste"><meta property="og:description" content="Relief LiDAR, Cassini, état-major, trace GPS, trouvailles, patrimoine et voies romaines. Application Android."><meta property="og:image" content="https://metaltrack.fr/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="679"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://metaltrack.fr/"><meta name="theme-color" content="#080A0D"><style>
-body.accueil{--fond:#080A0D;--carte:#11151B;--texte:#ECE8E0;--doux:#A9A397;--or:#E3B86A;--or-vif:#F6D79A;--trait:#222932;background:var(--fond)}
-.accueil main{max-width:1120px}
-.accueil{overflow-x:clip}
-.accueil main{padding-top:0}
-.accueil header{position:relative;z-index:2;margin-bottom:0;padding-top:12px}
-.accueil header div{display:none}
-.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-84px;min-height:max(100svh,600px);
-  display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
-.hero .fond{position:absolute;inset:0;z-index:-2;background:#080A0D url(fond-vertical.jpg) center 62%/cover no-repeat}
-.hero .voile{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,13,.86) 0%,rgba(8,10,13,.42) 27%,
-  rgba(8,10,13,0) 40%,rgba(8,10,13,.12) 56%,rgba(8,10,13,.80) 70%,#080A0D 100%)}
-.hero .dedans{width:100%;max-width:1120px;margin:0 auto;padding:86px 16px 44px;display:flex;align-items:stretch}
-.hero .texte{max-width:600px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.hero .bas .actions{margin-top:16px}
-.hero .bouton{padding:12px 16px}
-.hero h1{font-size:clamp(46px,9vw,92px);line-height:1;margin:0 0 14px;letter-spacing:-1.5px;color:var(--or-vif);
-  text-shadow:0 6px 30px rgba(0,0,0,.55)}
-.hero .accroche{font-size:clamp(21px,3vw,30px);color:#fff;margin:0 0 14px;font-weight:700;text-shadow:0 3px 18px rgba(0,0,0,.6)}
-.hero p{color:#EFEBE3;max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
-.hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:12px;color:rgba(244,241,235,.6)}
-@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero .texte{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion:reduce){.hero .texte{animation:none}}
-@media (min-width:860px){
-  .hero .fond{background-image:url(fond-paysage.jpg);background-position:72% center}
-  .hero .voile{background:linear-gradient(90deg,rgba(8,10,13,.92) 0%,rgba(8,10,13,.70) 34%,rgba(8,10,13,.15) 58%,rgba(8,10,13,0) 70%),
-    linear-gradient(180deg,rgba(8,10,13,.55) 0%,rgba(8,10,13,0) 22%,rgba(8,10,13,0) 80%,#080A0D 100%)}
-  .hero{min-height:min(92svh,980px)}
-  .hero .dedans{align-items:center;gap:36px;padding-top:120px;padding-bottom:72px}
-  .hero .texte{display:block}
-  .hero .bas{margin-top:18px}
-  .hero .bouton{padding:12px 20px}
-}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
-.plein{background:linear-gradient(180deg,#F1CF8E,#C9963F);color:#241705;border:0}
-.accueil .bouton{display:inline-flex;align-items:center;min-height:48px;margin:0;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}
-.accueil .bouton.creux{border:1px solid var(--or);color:var(--or-vif)}
-.note{font-size:14px;color:var(--doux)}
-img.ecran{display:block;width:100%;max-width:270px;height:auto;border-radius:22px;border:1px solid #2A313B;
-  box-shadow:0 18px 50px rgba(0,0,0,.55)}
-section.bloc{padding:44px 0;border-top:1px solid var(--trait)}
-.bloc .titre{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);margin:0 0 6px;font-weight:700}
-.bloc h2{font-size:clamp(26px,4.4vw,36px);line-height:1.15;margin:0 0 14px;color:var(--texte)}
-.bloc .texte{max-width:640px}
-.bloc ul{padding-left:20px}
-.bloc li{margin:8px 0}
-.bloc li b{color:var(--or-vif)}
-.galerie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.galerie figure{margin:0}
-.galerie figcaption{font-size:14px;color:var(--doux);margin-top:8px;text-align:center}
-.cartes{display:grid;gap:14px;margin-top:20px}
-.cartes div{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:18px 20px}
-.cartes h3{margin:0 0 6px;font-size:19px;color:var(--or-vif)}
-.cartes p{margin:0}
-.cadre-video{width:min(78vw,340px);margin:22px auto 0;border-radius:30px;overflow:hidden;background:#000;
-  border:2px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(227,184,106,.10)}
+img{max-width:100%}
+.largeur{max-width:1160px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
+.fluo{color:var(--fluo);text-shadow:0 0 28px rgba(57,255,20,.45)}
+.or{background:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* la barre du haut */
+.barre{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;
+  transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.barre.pleine{background:rgba(7,9,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
+.marque{display:flex;align-items:center;gap:10px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto}
+.marque img{width:38px;height:38px;border-radius:10px}
+.barre .liens{display:none;gap:22px}
+.barre .liens a{color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
+.barre .liens a:hover{opacity:1;color:var(--fluo)}
+
+/* les boutons */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:999px;
+  font:800 17px/1 'Inter Display',Inter,sans-serif;text-decoration:none;letter-spacing:.2px;transition:transform .2s,box-shadow .2s,background .2s}
+.bouton:active{transform:scale(.97)}
+.bouton.vert{background:var(--fluo);color:#041004;box-shadow:0 0 0 1px rgba(57,255,20,.6),0 10px 36px rgba(57,255,20,.35)}
+.bouton.vert:hover{box-shadow:0 0 0 1px rgba(57,255,20,.9),0 14px 50px rgba(57,255,20,.55);transform:translateY(-2px)}
+.bouton.verre{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bouton.verre:hover{background:rgba(255,255,255,.14)}
+.bouton.petit{min-height:44px;padding:10px 18px;font-size:15px}
+.bouton.grand{min-height:60px;padding:18px 34px;font-size:20px}
+
+/* le grand visuel */
+.hero{position:relative;min-height:max(100svh,620px);display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-3;background:#07090C url(fond-vertical.jpg) center 60%/cover no-repeat;
+  animation:respire 18s ease-in-out infinite alternate}
+@keyframes respire{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero .voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.45) 26%,
+  rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,#07090C 100%)}
+.hero .trace{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.trace path{fill:none;stroke:var(--fluo);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 14;
+  filter:drop-shadow(0 0 6px rgba(57,255,20,.9));animation:avance 2.2s linear infinite;opacity:.9}
+@keyframes avance{to{stroke-dashoffset:-32}}
+.trace .tete{fill:var(--fluo);filter:drop-shadow(0 0 10px #39FF14) drop-shadow(0 0 22px rgba(57,255,20,.7))}
+.hero .dedans{width:100%;max-width:1160px;margin:0 auto;padding:92px 16px 46px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.puce{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(7,9,12,.55);
+  border:1px solid rgba(57,255,20,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.point{width:9px;height:9px;border-radius:50%;background:var(--fluo);box-shadow:0 0 0 0 rgba(57,255,20,.7);animation:pouls 2s infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 rgba(57,255,20,.7)}70%{box-shadow:0 0 0 12px rgba(57,255,20,0)}100%{box-shadow:0 0 0 0 rgba(57,255,20,0)}}
+.hero h1{font-weight:900;font-size:clamp(46px,11vw,112px);line-height:.95;letter-spacing:-.035em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.hero .sous{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:0 0 4px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
+.hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
+.hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
+
+/* le bandeau qui défile */
+.defile{overflow:hidden;border-block:1px solid var(--trait);background:var(--noir2);padding:16px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.piste{display:flex;width:max-content;animation:file 38s linear infinite}
+.piste span{font:800 clamp(20px,3vw,30px)/1 'Inter Display',Inter,sans-serif;white-space:nowrap;padding:0 18px;color:var(--texte)}
+.piste span:nth-child(odd){color:transparent;-webkit-text-stroke:1px rgba(242,239,232,.55)}
+.piste i{font-style:normal;color:var(--fluo);padding:0 4px}
+@keyframes file{to{transform:translateX(-50%)}}
+
+/* les sections */
+.bloc{padding:86px 0}
+.titre{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--fluo);font-weight:600;margin:0 0 12px}
+.bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
+.bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
+
+/* le curseur photo / carte */
+.onglets{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}
+.onglets button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
+  color:var(--texte);background:rgba(255,255,255,.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
+.onglets button[aria-selected=true]{background:var(--fluo);color:#041004;border-color:var(--fluo);box-shadow:0 0 24px rgba(57,255,20,.4)}
+.compare{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(57,255,20,.08);touch-action:pan-y;--pos:50%}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.compare .dessus{clip-path:inset(0 0 0 var(--pos))}
+.compare .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--fluo);
+  box-shadow:0 0 16px var(--fluo),0 0 40px rgba(57,255,20,.6);pointer-events:none}
+.compare .poignee{position:absolute;top:50%;left:var(--pos);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  background:var(--fluo);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(57,255,20,.25),0 10px 30px rgba(0,0,0,.5);pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--fluo)}
+.credit{font-size:13px;color:var(--doux);margin:12px 0 0}
+
+/* les chiffres */
+.chiffres{display:grid;gap:14px}
+.chiffres div{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--trait);border-radius:24px;padding:26px 24px}
+.chiffres strong{display:block;font:900 clamp(46px,7vw,76px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em}
+.chiffres span{display:block;margin-top:10px;color:var(--doux)}
+
+/* les écrans */
+.ecrans{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 26px;margin:28px -16px 0;scrollbar-width:none}
+.ecrans::-webkit-scrollbar{display:none}
+.fiche{flex:0 0 min(74vw,290px);scroll-snap-align:start;background:var(--carte);border:1px solid var(--trait);border-radius:28px;
+  padding:14px 14px 20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fiche:hover{transform:translateY(-6px);border-color:rgba(57,255,20,.45);box-shadow:0 20px 60px rgba(57,255,20,.12)}
+.fiche .ecran{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;aspect-ratio:1236/2676}
+.fiche .ecran img{display:block;width:100%;height:100%;object-fit:cover}
+.fiche h3{font-weight:800;font-size:22px;margin:16px 4px 6px}
+.fiche p{margin:0 4px;color:var(--doux);font-size:15px;line-height:1.5}
+.glisser{font-size:13px;color:var(--doux);margin:0}
+
+/* la vidéo */
+.video{display:grid;gap:34px;align-items:center}
+.cadre-video{width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;border:2px solid rgba(255,255,255,.16);
+  box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(57,255,20,.25),0 40px 100px rgba(0,0,0,.7)}
 .cadre-video video{display:block;width:100%;height:auto}
-.loi{background:rgba(227,184,106,.08);border:1px solid rgba(227,184,106,.35);border-radius:16px;padding:20px 22px}
-.loi h2{font-size:24px}
-.appel{text-align:center;padding:52px 0 20px}
-.appel h2{font-size:clamp(28px,5vw,40px)}
-.appel p{margin-left:auto;margin-right:auto;max-width:620px}
-.appel .actions{justify-content:center}
+
+/* entre détectoristes */
+.trio{display:grid;gap:14px;margin-top:30px}
+.trio div{background:var(--carte);border:1px solid var(--trait);border-radius:24px;padding:24px}
+.trio svg{width:42px;height:42px;color:var(--fluo);filter:drop-shadow(0 0 10px rgba(57,255,20,.5))}
+.trio h3{font-weight:800;font-size:22px;margin:14px 0 6px}
+.trio p{margin:0;color:var(--doux)}
+
+/* la loi */
+.loi{border:1px solid rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02));border-radius:24px;padding:24px}
+.loi h3{font-weight:800;font-size:22px;color:var(--or-vif);margin:0 0 8px}
+.loi p{margin:0 0 8px}
+.loi .petit{font-size:14px;color:var(--doux);margin:0}
+
+/* l'appel */
+.appel{position:relative;text-align:center;padding:100px 0 90px;overflow:hidden;isolation:isolate}
+.appel::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:90%;z-index:-1;
+  background:radial-gradient(ellipse at 50% 100%,rgba(57,255,20,.22),transparent 60%)}
+.appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px}
+.appel p{max-width:640px;margin:0 auto 14px;color:#DCD7CC}
+.appel .actions{margin:30px 0 18px}
+.appel .petit{font-size:14px;color:var(--doux)}
+
+.credits{font-size:12px;color:var(--doux);text-align:center;padding:0 16px 10px}
+.accueil footer{max-width:1160px;margin:0 auto;padding:18px 16px 34px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+
+/* l'apparition au défilement */
+.js .revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .revele.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .fond,.piste,.trace path,.point{animation:none}
+  .js .revele{opacity:1;transform:none;transition:none}
+}
 @media (min-width:860px){
-  .hero{grid-template-columns:1.1fr .9fr;padding-top:36px}
-  .rang{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-  .rang.inverse .texte{order:2}
-  .galerie{grid-template-columns:repeat(2,minmax(0,250px));justify-content:center}
-  .galerie.quatre{grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}
-  .cartes{grid-template-columns:repeat(3,1fr)}
+  .barre{padding:14px 28px}
+  .barre .liens{display:flex}
+  .hero .fond{background-image:url(fond-paysage.jpg);background-position:30% center}
+  .hero h1{font-size:clamp(56px,7.4vw,98px)}
+  .hero .voile{background:linear-gradient(90deg,rgba(7,9,12,.94) 0%,rgba(7,9,12,.72) 36%,rgba(7,9,12,.1) 60%,rgba(7,9,12,0) 72%),
+    linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,#07090C 100%)}
+  .hero .dedans{justify-content:center;padding-top:120px;padding-bottom:80px}
+  .hero .bas{margin-top:10px}
+  .chiffres{grid-template-columns:repeat(3,1fr)}
+  .compare{aspect-ratio:16/10;max-height:78vh;margin:0 auto}
+  .video{grid-template-columns:1.1fr .9fr}
+  .trio{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1180px){
+  .ecrans{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:28px 0 0;padding:6px 0 0}
+  .glisser{display:none}
 }
 </style>
 </head>
 <body class="accueil">
-<main>
-<header><a href="index.html"><img src="icone.png" alt="" width="56" height="56"></a>
-<div><a href="index.html" class="nom">Metal Track</a><div class="sous">La carte et le carnet du détectoriste</div></div></header>
-<section class="hero">
-<div class="fond" role="img" aria-label="Un détectoriste dans un bocage, à l’aube (photo d’illustration)"></div><div class="voile"></div>
+<nav class="barre" id="barre" aria-label="Navigation">
+<a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
+<div class="liens"><a href="#cartes">Les cartes</a><a href="#fonctions">L’appli</a><a href="#video">La vidéo</a></div>
+<a class="bouton vert petit" href="#testeur">Devenir testeur</a>
+</nav>
+
+<section class="hero" id="haut">
+<div class="fond" role="img" aria-label="Un détectoriste dans un champ labouré, au coucher du soleil (photo d’illustration)"></div>
+<div class="voile"></div>
+<svg class="trace" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path id="chemin" d="M-60 820 C 120 760, 240 860, 420 800 S 700 690, 880 760 S 1160 850, 1300 760 S 1460 700, 1520 720"/>
+<circle class="tete" r="8"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#chemin"/></animateMotion></circle>
+</svg>
 <div class="dedans">
-<div class="texte">
 <div class="haut">
-<h1>Metal Track</h1>
-<p class="accroche">La carte et le carnet du détectoriste.</p>
+<p class="puce"><span class="point"></span>Application Android · en test</p>
+<h1>Voyez ce que<br>le terrain <span class="fluo">cache</span>.</h1>
 </div>
 <div class="bas">
-<p>Relief LiDAR, cartes de Cassini et d’état-major, trace GPS de vos sorties, carnet de trouvailles, patrimoine et
-voies romaines : tout dans votre poche.</p>
-<div class="actions"><a class="bouton plein" href="#testeur">Devenir testeur</a><a class="bouton creux" href="#cartes">Voir les fonctions</a></div>
-<p class="note">Application Android, en test avant sa sortie sur le Play Store.</p>
+<p class="sous">Relief LiDAR, cartes anciennes, trace GPS, carnet de trouvailles, voies romaines : tout ce qu’il faut au détectoriste, dans la poche.</p>
+<div class="actions"><a class="bouton vert" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#video">▶ Voir la vidéo</a></div>
+<p class="note">Gratuit pendant le test · sans publicité</p>
 </div>
 </div>
-</div>
-<p class="mention">Photo d’illustration · écrans réels de l’application, données d’exemple</p>
+<p class="mention">Photo d’illustration</p>
 </section>
 
-<section class="bloc" id="video">
-<div class="rang">
-<div class="texte">
+<div class="defile" aria-hidden="true"><div class="piste"><span>Relief LiDAR</span><i>✦</i><span>Carte de Cassini</span><i>✦</i><span>État-major</span><i>✦</i><span>Trace GPS</span><i>✦</i><span>Carnet de trouvailles</span><i>✦</i><span>Voies romaines</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Cadastre</span><i>✦</i><span>Forum</span><i>✦</i><span>Rallyes</span><i>✦</i><span>Relief LiDAR</span><i>✦</i><span>Carte de Cassini</span><i>✦</i><span>État-major</span><i>✦</i><span>Trace GPS</span><i>✦</i><span>Carnet de trouvailles</span><i>✦</i><span>Voies romaines</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Cadastre</span><i>✦</i><span>Forum</span><i>✦</i><span>Rallyes</span><i>✦</i></div></div>
+
+<section class="bloc" id="cartes"><div class="largeur">
+<div class="revele">
+<p class="titre">Les cartes</p>
+<h2>Glissez.<br><span class="fluo">Le relief apparaît.</span></h2>
+<p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : la photo aérienne d’aujourd’hui, et dessous ce que le terrain garde. Faites glisser le curseur.</p>
+</div>
+<div class="onglets" role="tablist" aria-label="Choisir la carte"><button type="button" role="tab" data-couche="lidar" aria-selected="true">Relief LiDAR</button><button type="button" role="tab" data-couche="cassini" aria-selected="false">Cassini · vers 1750</button><button type="button" role="tab" data-couche="etatmajor" aria-selected="false">État-major · 1820-1866</button></div>
+<div class="compare revele" id="compare">
+<img class="dessous" src="cartes/photo-lidar.jpg" width="1000" height="800" alt="La photo aérienne de l’IGN" loading="lazy" decoding="async">
+<img class="dessus" src="cartes/lidar.jpg" width="1000" height="800" alt="Relief LiDAR" loading="lazy" decoding="async">
+<div class="ligne"></div><div class="poignee"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#041004" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+<span class="etiquette g">Photo aérienne</span><span class="etiquette d" id="etiq">Relief LiDAR</span>
+<input type="range" min="0" max="100" value="50" aria-label="Faire glisser entre la photo aérienne et la carte">
+</div>
+<p class="credit">Cartes © IGN — Géoplateforme. Bocage près de Saint-Renan (Finistère).</p>
+</div></section>
+
+<section class="bloc" style="padding-top:0"><div class="largeur chiffres">
+<div class="revele"><strong class="or">602 km</strong><span>de Via Domitia dans l’appli, avec les autres voies romaines de France.</span></div>
+<div class="revele"><strong class="fluo">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
+<div class="revele"><strong>0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
+</div></section>
+
+<section class="bloc" id="fonctions" style="padding-top:20px"><div class="largeur">
+<div class="revele">
+<p class="titre">Dans l’appli</p>
+<h2>Tout le terrain,<br><span class="or">dans la poche.</span></h2>
+<p class="chapeau">Les vrais écrans de Metal Track.</p>
+</div>
+<div class="ecrans"><article class="fiche revele"><div class="ecran"><img src="ecrans/lidar.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Relief LiDAR » de l’application"></div><h3>Relief LiDAR</h3><p>Talus, fossés, anciens chemins : le sol sans les arbres, là où l’IGN l’a publié.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/trace.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Votre trace » de l’application"></div><h3>Votre trace</h3><p>La trace GPS de la sortie : vous voyez où vous êtes déjà passé.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/cassini.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Carte de Cassini » de l’application"></div><h3>Carte de Cassini</h3><p>La France du XVIII<sup>e</sup> siècle, posée sur la photo d’aujourd’hui.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/etatmajor.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « État-major » de l’application"></div><h3>État-major</h3><p>1820-1866, en couleur, sur la photo aérienne.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/trouvaille.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Vos trouvailles » de l’application"></div><h3>Vos trouvailles</h3><p>Photo, métal, profondeur, époque, numéro de sachet. Numista en un appui.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/explore.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Le patrimoine » de l’application"></div><h3>Le patrimoine</h3><p>Châteaux, tumulus, menhirs autour de vous, avec la règle à respecter. Même sans réseau.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/planhd.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Plan IGN HD » de l’application"></div><h3>Plan IGN HD</h3><p>Chaque haie, chaque talus, là où l’IGN l’a publié.</p></article>
+<article class="fiche revele"><div class="ecran"><img src="ecrans/terrain.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Avant de partir » de l’application"></div><h3>Avant de partir</h3><p>Le site protégé le plus proche, vos kilomètres, votre saison.</p></article></div>
+<p class="glisser">← Faites glisser pour voir tous les écrans →</p>
+</div></section>
+
+<section class="bloc" id="video"><div class="largeur video">
+<div class="revele">
 <p class="titre">En vidéo</p>
-<h2>Metal Track en 19 secondes</h2>
-<p>Le relief LiDAR, la carte de Cassini, la trace d’une sortie, le carnet de trouvailles : les vrais écrans de
-l’application, l’un après l’autre.</p>
-<p class="note">Vidéo sans son. Photo d’illustration, écrans réels de l’application, données d’exemple.</p>
+<h2>19 secondes<br>pour <span class="fluo">tout voir.</span></h2>
+<p class="chapeau">Le relief LiDAR, la carte de Cassini, la trace d’une sortie, le carnet de trouvailles : l’un après l’autre, en vrai.</p>
 </div>
-<div class="cadre-video"><video id="film" src="video.mp4" poster="video-affiche.jpg" width="720" height="1280" muted loop playsinline preload="none"
+<div class="cadre-video revele"><video id="film" src="video.mp4" poster="video-affiche.jpg" width="720" height="1280" muted loop playsinline preload="none"
 aria-label="Vidéo de présentation de Metal Track : le relief LiDAR, la carte de Cassini, la trace d’une sortie et le carnet de trouvailles"></video></div>
+</div></section>
+
+<section class="bloc"><div class="largeur">
+<div class="revele">
+<p class="titre">Entre détectoristes</p>
+<h2>Seul sur le terrain,<br><span class="or">jamais tout seul.</span></h2>
+<p class="chapeau">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
 </div>
+<div class="trio">
+<div class="revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><h3>Le forum</h3><p>« Demander au forum » depuis la fiche d’une trouvaille. Les photos partent sans leur position GPS.</p></div>
+<div class="revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.8-3.4 3.2-5.2 6-5.2s5.2 1.8 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.3.2 3.9 1.8 4.5 4.6"/></svg><h3>Les amis</h3><p>Des messages, et la position de chacun sur la carte pendant la sortie, seulement si vous l’avez choisi.</p></div>
+<div class="revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5c3-1.6 5.5 1.6 8.5 0S18 3 19 4v8c-1 1-3 1.5-5.5 0s-5.5-1.6-8.5 0"/></svg><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure, et chacun compte ses pièces.</p></div>
+</div>
+</div></section>
+
+<section class="bloc" style="padding-top:0"><div class="largeur">
+<div class="loi revele">
+<h3>La loi, rappelée</h3>
+<p>En France, utiliser un détecteur pour rechercher des objets qui intéressent l’histoire ou l’archéologie demande une autorisation
+préalable (article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du propriétaire du terrain. L’appli le rappelle
+et signale les sites archéologiques connus.</p>
+<p class="petit">Metal Track ne détecte rien : il faut un vrai détecteur de métaux. Elle n’identifie pas les objets à votre place
+et ne donne aucune autorisation.</p>
+</div>
+</div></section>
+
+<section class="appel" id="testeur"><div class="largeur revele">
+<p class="titre">Testeurs</p>
+<h2>Soyez parmi<br><span class="fluo">les premiers.</span></h2>
+<p>Metal Track se prépare pour le Play Store. Pour l’y publier, Google demande 12 testeurs pendant 14 jours. Vous avez un téléphone
+Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous vous envoyons le lien du test.</p>
+<div class="actions"><a class="bouton vert grand" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Je deviens testeur</a></div>
+<p class="petit">Gratuit pendant le test. Plus tard, le relief LiDAR et le Plan HD seront dans une version Pro payante ;
+les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
+</div></section>
+
+<p class="credits">Photos d’illustration · écrans réels de l’application, données d’exemple · cartes © IGN</p>
+<footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
 <script>
 (function () {
-  var v = document.getElementById('film');
-  if (!v) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
-  if (!('IntersectionObserver' in window)) { v.controls = true; return; }
-  new IntersectionObserver(function (vus) {
-    vus.forEach(function (e) {
-      if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
-      else { v.pause(); }
+  var moins = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // La barre se remplit quand on quitte le haut.
+  var barre = document.getElementById('barre');
+  function barreSuit() { barre.classList.toggle('pleine', window.scrollY > 40); }
+  window.addEventListener('scroll', barreSuit, { passive: true }); barreSuit();
+  // L'apparition au défilement.
+  var reveles = document.querySelectorAll('.revele');
+  if (moins || !('IntersectionObserver' in window)) { reveles.forEach(function (e) { e.classList.add('vu'); }); }
+  else {
+    var obs = new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveles.forEach(function (e) { obs.observe(e); });
+  }
+  // Le curseur photo aérienne / carte, et ses onglets.
+  var cmp = document.getElementById('compare');
+  if (cmp) {
+    var curseur = cmp.querySelector('input');
+    var dessous = cmp.querySelector('.dessous'), dessus = cmp.querySelector('.dessus'), etiq = document.getElementById('etiq');
+    curseur.addEventListener('input', function () { cmp.style.setProperty('--pos', curseur.value + '%'); });
+    document.querySelectorAll('.onglets button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.onglets button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        dessous.src = 'cartes/photo-' + b.dataset.couche + '.jpg';
+        dessus.src = 'cartes/' + b.dataset.couche + '.jpg';
+        dessus.alt = b.textContent; etiq.textContent = b.textContent;
+      });
     });
-  }, { threshold: 0.35 }).observe(v);
+  }
+  // La vidéo se lance, sans le son, quand elle arrive à l'écran ; elle s'arrête quand on la quitte.
+  var v = document.getElementById('film');
+  if (v) {
+    if (moins || !('IntersectionObserver' in window)) { v.controls = true; }
+    else {
+      new IntersectionObserver(function (vus) {
+        vus.forEach(function (e) {
+          if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+          else { v.pause(); }
+        });
+      }, { threshold: 0.35 }).observe(v);
+    }
+  }
 })();
 </script>
-</section>
-
-<section class="bloc" id="cartes">
-<p class="titre">Les cartes</p>
-<h2>Voir ce que le terrain cache</h2>
-<div class="texte">
-<p>Toutes les cartes de France viennent de l’IGN, sans compte ni clé :</p>
-<ul>
-<li><b>Relief LiDAR</b> : talus, fossés, anciens chemins, le sol tel qu’il est, sans les arbres — là où l’IGN l’a publié.</li>
-<li><b>Carte de Cassini</b> (XVIIIe siècle) et <b>carte d’état-major</b> (1820-1866), posées sur la photo d’aujourd’hui, avec un curseur de transparence.</li>
-<li><b>Plan IGN HD</b>, photo satellite et cadastre.</li>
-<li>Hors de France : la photo aérienne et le relief de nombreux pays d’Europe, quand un service public ouvert existe.</li>
-</ul>
-</div>
-<div class="galerie quatre">
-<figure><img class="ecran" src="captures/01-lidar.jpg" width="540" height="960" alt="Le relief LiDAR de l’IGN : talus, fossés et anciens chemins sous les arbres" loading="lazy" decoding="async"><figcaption>Relief LiDAR</figcaption></figure>
-<figure><img class="ecran" src="captures/03-cassini.jpg" width="540" height="960" alt="La carte de Cassini (XVIIIe siècle) posée sur la photo d’aujourd’hui" loading="lazy" decoding="async"><figcaption>Carte de Cassini</figcaption></figure>
-<figure><img class="ecran" src="captures/05-etat-major.jpg" width="540" height="960" alt="La carte d’état-major (1820-1866) en couleur" loading="lazy" decoding="async"><figcaption>Carte d’état-major</figcaption></figure>
-<figure><img class="ecran" src="captures/08-plan-hd.jpg" width="540" height="960" alt="Le Plan IGN HD : chaque haie, chaque talus" loading="lazy" decoding="async"><figcaption>Plan IGN HD</figcaption></figure>
-</div>
-</section>
-
-<section class="bloc">
-<div class="rang">
-<div class="texte">
-<p class="titre">Sur le terrain</p>
-<h2>Votre trace, vos trouvailles</h2>
-<ul>
-<li><b>La trace GPS</b> de la sortie montre où vous êtes déjà passé : on ne balaie pas deux fois le même coin. Elle marche sans réseau.</li>
-<li><b>Chaque trouvaille</b> est posée à sa place exacte, avec photo, numéro de sachet, métal, profondeur, époque et notes.</li>
-<li><b>Identifier</b> : recherche d’image et recherche sur Numista en un appui.</li>
-<li><b>Les outils</b> : règle à monnaie, boussole, soleil, marées, lampe, loupe, et l’accord du propriétaire à faire signer sur l’écran (PDF).</li>
-<li><b>Vos données</b> restent sur le téléphone ; export GPX, KML, tableur et sauvegarde complète qui se relit.</li>
-</ul>
-</div>
-<div class="galerie">
-<figure><img class="ecran" src="captures/02-trace.jpg" width="540" height="960" alt="La trace d’une sortie et les trouvailles posées à leur place" loading="lazy" decoding="async"><figcaption>La trace et les trouvailles</figcaption></figure>
-<figure><img class="ecran" src="captures/04-trouvaille.jpg" width="540" height="960" alt="La fiche d’une trouvaille : photo, métal, profondeur, époque" loading="lazy" decoding="async"><figcaption>La fiche d’une trouvaille</figcaption></figure>
-</div>
-</div>
-</section>
-
-<section class="bloc">
-<div class="rang inverse">
-<div class="texte">
-<p class="titre">Avant de partir</p>
-<h2>L’histoire du lieu, et ses règles</h2>
-<ul>
-<li><b>Le patrimoine autour de vous</b> : châteaux, tumulus, menhirs, oppida, avec la règle à respecter, même sans réseau. Chaque point dit d’où il vient.</li>
-<li><b>Les voies romaines</b> : touchez une voie, l’appli dit son nom (la Via Domitia, par exemple), ses étapes antiques et le village d’aujourd’hui, et jusqu’où son tracé est sûr.</li>
-<li><b>Le cadastre</b> : touchez une parcelle, l’appli prépare un courriel à la mairie de la commune, que vous relisez et envoyez vous-même.</li>
-<li><b>Votre saison</b> : le site protégé le plus proche, vos kilomètres et vos heures, la terre remuée.</li>
-</ul>
-</div>
-<div class="galerie">
-<figure><img class="ecran" src="captures/06-explore.jpg" width="540" height="960" alt="Le patrimoine autour de vous, avec la règle à respecter" loading="lazy" decoding="async"><figcaption>Le patrimoine autour de vous</figcaption></figure>
-<figure><img class="ecran" src="captures/07-terrain.jpg" width="540" height="960" alt="Avant de partir : le site protégé le plus proche, vos kilomètres" loading="lazy" decoding="async"><figcaption>Avant de partir</figcaption></figure>
-</div>
-</div>
-</section>
-
-<section class="bloc">
-<p class="titre">Entre détectoristes</p>
-<h2>Le forum, les amis, les rallyes</h2>
-<p class="texte">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
-<div class="cartes">
-<div><h3>Le forum</h3><p>« Demander au forum » depuis la fiche d’une trouvaille. Les photos partent sans leur position GPS.</p></div>
-<div><h3>Les amis</h3><p>Des messages, et la position de chacun sur la carte pendant la sortie, seulement si vous l’avez choisi.</p></div>
-<div><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure, et chacun compte ses pièces.</p></div>
-</div>
-</section>
-
-<section class="bloc">
-<div class="loi">
-<h2>La loi, rappelée</h2>
-<p>En France, utiliser un détecteur pour rechercher des objets qui intéressent l’histoire ou l’archéologie demande
-une autorisation préalable (article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du propriétaire
-du terrain. L’appli le rappelle, signale les sites archéologiques connus, et donne la règle de plusieurs pays d’Europe.</p>
-<p class="note">Metal Track ne détecte rien : il faut un vrai détecteur de métaux. Elle n’identifie pas les objets à votre
-place, et ne donne aucune autorisation.</p>
-</div>
-</section>
-
-<section class="appel" id="testeur">
-<h2>Devenez testeur</h2>
-<p>Metal Track n’est pas encore sur le Play Store. Pour l’y publier, Google demande qu’au moins 12 personnes la testent
-pendant 14 jours de suite. Vous avez un téléphone Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous
-vous envoyons le lien du test.</p>
-<div class="actions"><a class="bouton plein" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Écrire à contact@metaltrack.fr</a></div>
-<p class="note">Pendant le test, toutes les fonctions sont ouvertes, sans rien payer. Plus tard, le relief LiDAR et le Plan
-HD seront dans une version Pro payante ; les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
-<p class="note">Les captures montrent l’application réelle sur les cartes de l’IGN, avec une sortie et des trouvailles d’exemple.</p>
-</section>
-<footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> ·
-<a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer>
-</main>
 </body>
 </html>
