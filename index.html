@@ -27,21 +27,51 @@ li{margin:4px 0}
 .bouton{display:inline-block;margin:6px 8px 6px 0;padding:12px 18px;border-radius:10px;border:1px solid var(--or);text-decoration:none;font-weight:600;min-height:44px}
 footer{color:var(--doux);font-size:14px;margin-top:28px;border-top:1px solid var(--trait);padding-top:14px}
 </style>
-<meta property="og:title" content="Metal Track — la carte et le carnet du détectoriste"><meta property="og:description" content="Relief LiDAR, Cassini, état-major, trace GPS, trouvailles, patrimoine et voies romaines. Application Android."><meta property="og:image" content="https://metaltrack.fr/banniere.png"><meta property="og:url" content="https://metaltrack.fr/"><meta name="theme-color" content="#080A0D"><style>
+<meta property="og:title" content="Metal Track — la carte et le carnet du détectoriste"><meta property="og:description" content="Relief LiDAR, Cassini, état-major, trace GPS, trouvailles, patrimoine et voies romaines. Application Android."><meta property="og:image" content="https://metaltrack.fr/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="679"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://metaltrack.fr/"><meta name="theme-color" content="#080A0D"><style>
 body.accueil{--fond:#080A0D;--carte:#11151B;--texte:#ECE8E0;--doux:#A9A397;--or:#E3B86A;--or-vif:#F6D79A;--trait:#222932;background:var(--fond)}
 .accueil main{max-width:1120px}
-.hero{display:grid;gap:28px;align-items:center;padding:18px 0 40px;position:relative}
-.hero::before{content:"";position:absolute;inset:-60px 0 auto;height:520px;z-index:-1;
-  background:radial-gradient(ellipse at 70% 30%,rgba(227,184,106,.16),transparent 60%)}
-.hero h1{font-size:clamp(36px,7vw,60px);line-height:1.05;margin:0 0 12px;letter-spacing:-.5px}
-.hero .accroche{font-size:clamp(19px,2.6vw,23px);color:var(--or-vif);margin:0 0 14px;font-weight:600}
-.hero p{color:var(--texte);max-width:560px}
-.hero .ecrans{display:flex;gap:14px;justify-content:center}
-.hero .ecrans img{width:min(44vw,250px)}
-.hero .ecrans img:nth-child(2){margin-top:44px}
+.accueil{overflow-x:clip}
+.accueil main{padding-top:0}
+.accueil header{position:relative;z-index:2;margin-bottom:0;padding-top:12px}
+.accueil header div{display:none}
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-84px;min-height:max(100svh,600px);
+  display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-2;background:#080A0D url(fond-vertical.jpg) center 62%/cover no-repeat}
+.hero .voile{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,13,.86) 0%,rgba(8,10,13,.42) 27%,
+  rgba(8,10,13,0) 40%,rgba(8,10,13,.12) 56%,rgba(8,10,13,.80) 70%,#080A0D 100%)}
+.hero .dedans{width:100%;max-width:1120px;margin:0 auto;padding:104px 16px 44px;display:flex;align-items:stretch}
+.hero .texte{max-width:600px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hero .bas .actions{margin-top:16px}
+.hero .bouton{padding:12px 16px}
+.hero h1{font-size:clamp(46px,9vw,92px);line-height:1;margin:0 0 14px;letter-spacing:-1.5px;color:var(--or-vif);
+  text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.hero .accroche{font-size:clamp(21px,3vw,30px);color:#fff;margin:0 0 14px;font-weight:700;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.hero p{color:#EFEBE3;max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.hero .ecrans{display:none}
+.hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:12px;color:rgba(244,241,235,.6)}
+.tel{border-radius:30px;overflow:hidden;border:2px solid rgba(255,255,255,.18);background:#000;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(8,10,13,.5)}
+.tel img{display:block;width:100%;height:auto}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .texte,.hero .ecrans{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .ecrans{animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){.hero .texte,.hero .ecrans{animation:none}}
+@media (min-width:860px){
+  .hero .fond{background-image:url(fond-paysage.jpg);background-position:72% center}
+  .hero .voile{background:linear-gradient(90deg,rgba(8,10,13,.92) 0%,rgba(8,10,13,.70) 34%,rgba(8,10,13,.15) 58%,rgba(8,10,13,0) 70%),
+    linear-gradient(180deg,rgba(8,10,13,.55) 0%,rgba(8,10,13,0) 22%,rgba(8,10,13,0) 80%,#080A0D 100%)}
+  .hero{min-height:min(92svh,980px)}
+  .hero .dedans{align-items:center;gap:36px;padding-top:120px;padding-bottom:72px}
+  .hero .texte{display:block}
+  .hero .bas{margin-top:18px}
+  .hero .bouton{padding:12px 20px}
+  .hero .ecrans{display:flex;gap:0;align-items:flex-start;flex:0 0 auto}
+  .hero .ecrans .tel{width:clamp(180px,17vw,250px)}
+  .hero .ecrans .tel+.tel{margin:70px 0 0 -46px}
+}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
 .plein{background:linear-gradient(180deg,#F1CF8E,#C9963F);color:#241705;border:0}
-.accueil .bouton{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}
+.accueil .bouton{display:inline-flex;align-items:center;min-height:48px;margin:0;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}
 .accueil .bouton.creux{border:1px solid var(--or);color:var(--or-vif)}
 .note{font-size:14px;color:var(--doux)}
 img.ecran{display:block;width:100%;max-width:270px;height:auto;border-radius:22px;border:1px solid #2A313B;
@@ -81,16 +111,23 @@ section.bloc{padding:44px 0;border-top:1px solid var(--trait)}
 <header><a href="index.html"><img src="icone.png" alt="" width="56" height="56"></a>
 <div><a href="index.html" class="nom">Metal Track</a><div class="sous">La carte et le carnet du détectoriste</div></div></header>
 <section class="hero">
-<div>
+<div class="fond" role="img" aria-label="Un détectoriste dans un bocage, à l’aube (photo d’illustration)"></div><div class="voile"></div>
+<div class="dedans">
+<div class="texte">
+<div class="haut">
 <h1>Metal Track</h1>
 <p class="accroche">La carte et le carnet du détectoriste.</p>
-<p>Les cartes de l’IGN dans la poche — relief LiDAR, Cassini, état-major —, la trace GPS de vos sorties, le
-carnet de vos trouvailles, le patrimoine et les voies romaines autour de vous. Une application Android pour
-la détection de loisir, et pour tous ceux qu’intéressent l’histoire d’un lieu et les cartes anciennes.</p>
-<div class="actions"><a class="bouton plein" href="#testeur">Devenir testeur</a><a class="bouton creux" href="#cartes">Voir les fonctions</a></div>
-<p class="note">Android. En test fermé avant sa sortie sur le Play Store.</p>
 </div>
-<div class="ecrans"><img class="ecran" src="captures/01-lidar.jpg" width="540" height="960" alt="Le relief LiDAR de l’IGN : talus, fossés et anciens chemins sous les arbres" loading="eager" decoding="async"><img class="ecran" src="captures/02-trace.jpg" width="540" height="960" alt="La trace d’une sortie et les trouvailles posées à leur place" loading="eager" decoding="async"></div>
+<div class="bas">
+<p>Relief LiDAR, cartes de Cassini et d’état-major, trace GPS de vos sorties, carnet de trouvailles, patrimoine et
+voies romaines : tout dans votre poche.</p>
+<div class="actions"><a class="bouton plein" href="#testeur">Devenir testeur</a><a class="bouton creux" href="#cartes">Voir les fonctions</a></div>
+<p class="note">Application Android, en test avant sa sortie sur le Play Store.</p>
+</div>
+</div>
+<div class="ecrans"><div class="tel"><img src="ecrans/lidar.jpg" width="600" height="1299" alt="L’écran Carte en relief LiDAR"></div><div class="tel"><img src="ecrans/trace.jpg" width="600" height="1299" alt="L’écran Carte avec la trace d’une sortie et les trouvailles"></div></div>
+</div>
+<p class="mention">Photo d’illustration · écrans réels de l’application, données d’exemple</p>
 </section>
 
 <section class="bloc" id="cartes">
