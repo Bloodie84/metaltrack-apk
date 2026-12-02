@@ -27,7 +27,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 /* la barre du haut */
 .barre{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;
   transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-.barre.pleine{background:rgba(7,9,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
+.barre.pleine{background:rgba(7,9,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
 .marque{display:flex;align-items:center;gap:10px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto;white-space:nowrap}
 .marque img{width:38px;height:38px;border-radius:10px}
 .barre .liens{display:none;gap:22px}
@@ -69,21 +69,48 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
 .hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
 
-/* le bandeau qui défile */
-.defile{overflow:hidden;border-block:1px solid var(--trait);background:var(--noir2);padding:16px 0;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.piste{display:flex;width:max-content;animation:file 38s linear infinite}
-.piste span{font:800 clamp(20px,3vw,30px)/1 'Inter Display',Inter,sans-serif;white-space:nowrap;padding:0 18px;color:var(--texte)}
-.piste span:nth-child(4n+3){color:var(--doux)}
-.piste i{font-style:normal;color:var(--or);padding:0 4px}
-@keyframes file{to{transform:translateX(-50%)}}
+/* les téléphones : les vrais écrans de l'appli */
+.tel{position:relative;flex:none;border-radius:clamp(20px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
+  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
+.tel img{display:block;width:100%;height:100%;object-fit:cover}
+.groupe{display:flex;justify-content:center;align-items:center}
+.groupe .tel{width:min(54vw,290px);z-index:2}
+.groupe .tel.cote{width:min(40vw,220px);z-index:1;opacity:.94}
+.groupe.deux .tel.cote{margin-left:-12%;transform:translateY(8%)}
+.groupe.trois .tel{width:min(46vw,290px)}
+.groupe.trois .tel.cote{width:min(32vw,210px)}
+.groupe.trois .tel.cote:first-child{margin-right:-12%;transform:translateY(7%)}
+.groupe.trois .tel.cote:last-child{margin-left:-12%;transform:translateY(7%)}
+
+/* l'appli en vrai, sous le grand visuel */
+.vitrine{padding:8px 0 40px;overflow:hidden}
+.vitrine .groupe{padding:20px 0 34px}
+.vitrine .groupe .tel{width:min(46vw,300px)}
+.vitrine .groupe .tel.cote{width:min(32vw,232px)}
+.vitrine .legende{text-align:center;color:var(--doux);font-size:15px;margin:0}
+.sommaire{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.sommaire a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;text-decoration:none;
+  color:var(--texte);font-weight:600;font-size:15px;background:rgba(255,255,255,.05);border:1px solid var(--trait);transition:border-color .2s,color .2s}
+.sommaire a:hover{border-color:rgba(227,184,106,.6);color:var(--or-vif)}
 
 /* les sections */
 .bloc{padding:64px 0}
+section[id]{scroll-margin-top:64px}
 .titre{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:600;margin:0 0 12px}
 .titre::before{content:"";width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none}
-.bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
+.bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,64px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
 .bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
+.bloc + .bloc{border-top:1px solid var(--trait)}
+
+/* une fonction : ses écrans et son texte */
+.rangee{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.rangee > *{min-width:0}
+.rangee .texte p{margin:0 0 14px;color:#DCD7CC}
+.points{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.points li{position:relative;padding:0 0 0 32px;color:var(--doux);font-size:16px;line-height:1.5}
+.points li::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle,#E3B86A 0 3px,transparent 3.5px);border:1.5px solid rgba(227,184,106,.7)}
+.points b{color:var(--texte);font-weight:600}
 
 /* le curseur photo / carte */
 .onglets{display:flex;gap:10px;margin:28px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
@@ -106,23 +133,23 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
 
+/* des écrans côte à côte, avec leur légende */
+.bande{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;margin:34px -16px 0;scrollbar-width:none}
+.bande::-webkit-scrollbar{display:none}
+.fiche{flex:0 0 min(64vw,270px);scroll-snap-align:start;background:var(--carte);border:1px solid var(--trait);border-radius:28px;
+  padding:14px 14px 20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fiche:hover{transform:translateY(-6px);border-color:rgba(227,184,106,.5);box-shadow:0 20px 60px rgba(227,184,106,.12)}
+.fiche .tel{width:100%;border-radius:20px;box-shadow:none;border-width:1px}
+.fiche h3{font-weight:800;font-size:21px;margin:16px 4px 6px}
+.fiche p{margin:0 4px;color:var(--doux);font-size:15px;line-height:1.5}
+.glisser{font-size:13px;color:var(--doux);margin:0}
+.exemple{font-size:13px;color:var(--doux);margin:14px 0 0}
+
 /* les chiffres */
 .chiffres{display:grid;gap:14px}
 .chiffres div{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--trait);border-radius:24px;padding:26px 24px}
 .chiffres strong{display:block;font:900 clamp(46px,7vw,76px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.14em}
 .chiffres span{display:block;margin-top:10px;color:var(--doux)}
-
-/* les écrans */
-.ecrans{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 26px;margin:28px -16px 0;scrollbar-width:none}
-.ecrans::-webkit-scrollbar{display:none}
-.fiche{flex:0 0 min(74vw,290px);scroll-snap-align:start;background:var(--carte);border:1px solid var(--trait);border-radius:28px;
-  padding:14px 14px 20px;transition:transform .3s,border-color .3s,box-shadow .3s}
-.fiche:hover{transform:translateY(-6px);border-color:rgba(227,184,106,.5);box-shadow:0 20px 60px rgba(227,184,106,.12)}
-.fiche .ecran{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;aspect-ratio:1236/2676}
-.fiche .ecran img{display:block;width:100%;height:100%;object-fit:cover}
-.fiche h3{font-weight:800;font-size:22px;margin:16px 4px 6px}
-.fiche p{margin:0 4px;color:var(--doux);font-size:15px;line-height:1.5}
-.glisser{font-size:13px;color:var(--doux);margin:0}
 
 /* les vidéos */
 .film-large{position:relative;margin:30px -16px 0;border-radius:0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
@@ -143,21 +170,25 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .duo p{margin:0;color:var(--doux)}
 .mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
 
-/* entre détectoristes */
-.trio{display:grid;gap:14px;margin-top:30px}
-.trio div{background:var(--carte);border:1px solid var(--trait);border-radius:24px;padding:24px}
-.trio svg{width:42px;height:42px;color:var(--or)}
-.trio h3{font-weight:800;font-size:22px;margin:14px 0 6px}
-.trio p{margin:0;color:var(--doux)}
-
 /* la loi */
 .loi{border:1px solid rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02));border-radius:24px;padding:24px}
 .loi h3{font-weight:800;font-size:22px;color:var(--or-vif);margin:0 0 8px}
 .loi p{margin:0 0 8px}
 .loi .petit{font-size:14px;color:var(--doux);margin:0}
 
+/* les questions */
+.questions{margin-top:26px;border-top:1px solid var(--trait)}
+.questions details{border-bottom:1px solid var(--trait)}
+.questions summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;
+  font:700 18px/1.35 'Inter Display',Inter,sans-serif}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(227,184,106,.5);color:var(--or);font:400 22px/1 Inter,sans-serif}
+.questions details[open] summary::after{content:"−"}
+.questions p{margin:0 0 18px;color:var(--doux);max-width:760px}
+
 /* l'appel */
-.appel{position:relative;text-align:center;padding:72px 0 64px;overflow:hidden;isolation:isolate}
+.appel{position:relative;text-align:center;padding:72px 0 64px;overflow:hidden;isolation:isolate;border-top:1px solid var(--trait)}
 .appel::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:90%;z-index:-1;
   background:radial-gradient(ellipse at 50% 100%,rgba(227,184,106,.18),transparent 60%)}
 .appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px}
@@ -174,7 +205,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .js .revele.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .piste,.repere .trait,.point{animation:none}
+  .repere .trait,.point{animation:none}
   .js .revele{opacity:1;transform:none;transition:none}
 }
 @media (max-width:359px){
@@ -185,7 +216,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 }
 @media (min-width:860px){
   .barre{padding:14px 28px}
-  .bloc{padding:92px 0}
+  .bloc{padding:96px 0}
   .appel{padding:110px 0 96px}
   .onglets{margin:28px 0 18px;padding:0;flex-wrap:wrap;overflow:visible}
   .barre .liens{display:flex}
@@ -195,14 +226,22 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
     linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,#07090C 100%)}
   .hero .dedans{justify-content:center;padding-top:120px;padding-bottom:80px}
   .hero .bas{margin-top:10px}
+  .rangee{grid-template-columns:1fr 1fr;gap:72px}
+  .rangee.inverse .groupe{order:2}
+  .groupe .tel{width:min(25vw,290px)}
+  .groupe .tel.cote{width:min(19vw,220px)}
+  .groupe.trois .tel{width:min(21vw,250px)}
+  .groupe.trois .tel.cote{width:min(16vw,190px)}
+  .vitrine .groupe.trois .tel{width:300px}
+  .vitrine .groupe.trois .tel.cote{width:236px}
+  .vitrine .groupe{padding:40px 0 44px}
   .chiffres{grid-template-columns:repeat(3,1fr)}
   .compare{aspect-ratio:16/10;max-height:78vh;margin:0 auto}
   .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
   .film-large{margin:30px 0 0;border-radius:28px}
-  .trio{grid-template-columns:repeat(3,1fr)}
 }
-@media (min-width:1180px){
-  .ecrans{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:28px 0 0;padding:6px 0 0}
+@media (min-width:1100px){
+  .bande{display:grid;grid-template-columns:repeat(var(--n),1fr);overflow:visible;margin:34px 0 0;padding:6px 0 0}
   .glisser{display:none}
 }
 </style>
@@ -210,7 +249,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <body class="accueil">
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
-<div class="liens"><a href="#cartes">Les cartes</a><a href="#fonctions">L’appli</a><a href="#video">Vidéos</a></div>
+<div class="liens"><a href="#appli">L’appli</a><a href="#cartes">Les cartes</a><a href="#video">Vidéos</a><a href="#questions">Questions</a></div>
 <a class="bouton dore petit" href="#testeur"><span class="long">Devenir testeur</span><span class="court">Tester</span></a>
 </nav>
 
@@ -227,15 +266,37 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <h1>Voyez ce que<br>le terrain <span class="or">cache</span>.</h1>
 </div>
 <div class="bas">
-<p class="sous">Relief LiDAR, cartes anciennes, trace GPS, carnet de trouvailles, voies romaines : tout ce qu’il faut au détectoriste, dans la poche.</p>
-<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#video">▶ Voir les vidéos</a></div>
+<p class="sous">La carte et le carnet du détectoriste : relief LiDAR, cartes anciennes, trace GPS, trouvailles, outils et forum. Dans la poche.</p>
+<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#appli">Voir l’appli</a></div>
 <p class="note">Gratuit pendant le test · sans publicité</p>
 </div>
 </div>
 <p class="mention">Photo d’illustration</p>
 </section>
 
-<div class="defile" aria-hidden="true"><div class="piste"><span>Relief LiDAR</span><i>✦</i><span>Carte de Cassini</span><i>✦</i><span>État-major</span><i>✦</i><span>Trace GPS</span><i>✦</i><span>Carnet de trouvailles</span><i>✦</i><span>Voies romaines</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Cadastre</span><i>✦</i><span>Forum</span><i>✦</i><span>Rallyes</span><i>✦</i><span>Relief LiDAR</span><i>✦</i><span>Carte de Cassini</span><i>✦</i><span>État-major</span><i>✦</i><span>Trace GPS</span><i>✦</i><span>Carnet de trouvailles</span><i>✦</i><span>Voies romaines</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Cadastre</span><i>✦</i><span>Forum</span><i>✦</i><span>Rallyes</span><i>✦</i></div></div>
+<section class="vitrine" id="appli"><div class="largeur">
+<div class="groupe trois revele"><div class="tel cote"><img src="ecrans/lidar.jpg" width="600" height="1299" loading="eager" decoding="async" alt="Capture de l’appli : le relief LiDAR sur un bocage du Finistère"></div><div class="tel "><img src="ecrans/sortie.jpg" width="600" height="1299" loading="eager" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><div class="tel cote"><img src="ecrans/trouvaille.jpg" width="600" height="1299" loading="eager" decoding="async" alt="Capture de l’appli : la fiche d’une trouvaille, un liard de Louis XIV"></div></div>
+<p class="legende">Les vrais écrans de Metal Track.</p>
+<ul class="sommaire">
+<li><a href="#sortie">En sortie</a></li><li><a href="#cartes">Les cartes</a></li><li><a href="#trouvailles">Les trouvailles</a></li>
+<li><a href="#patrimoine">Le patrimoine</a></li><li><a href="#outils">Les outils</a></li><li><a href="#ensemble">Entre détectoristes</a></li>
+</ul>
+</div></section>
+
+<section class="bloc" id="sortie"><div class="largeur rangee">
+<div class="groupe deux revele"><div class="tel "><img src="ecrans/sortie.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><div class="tel cote"><img src="ecrans/terrain.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran Terrain, avant de partir"></div></div>
+<div class="texte revele">
+<p class="titre">En sortie</p>
+<h2>Votre trace,<br><span class="or">en direct.</span></h2>
+<p>Démarrez la sortie : votre passage se dessine en pointillé fluo. Vous voyez où vous avez déjà cherché, et chaque trouvaille reste à sa place exacte.</p>
+<ul class="points">
+<li><b>La durée, la distance, les trouvailles</b> de la sortie, et la distance qui vous sépare du départ.</li>
+<li><b>Huit couleurs fluo</b> au choix pour la trace.</li>
+<li><b>Le coucher du soleil</b> rappelé sur la carte.</li>
+<li><b>Avant de partir</b> : le site protégé le plus proche, vos kilomètres, votre saison.</li>
+</ul>
+</div>
+</div></section>
 
 <section class="bloc" id="cartes"><div class="largeur">
 <div class="revele">
@@ -252,29 +313,71 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <input type="range" min="0" max="100" value="50" aria-label="Faire glisser entre la photo aérienne et la carte">
 </div>
 <p class="credit">Cartes © IGN — Géoplateforme. Bocage près de Saint-Renan (Finistère).</p>
+<div class="bande" style="--n:4"><article class="fiche revele"><div class="tel "><img src="ecrans/lidar.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le relief LiDAR sur un bocage du Finistère"></div><h3>Relief LiDAR</h3><p>Talus, fossés, anciens chemins : le sol sans les arbres, là où l’IGN l’a publié.</p></article>
+<article class="fiche revele"><div class="tel "><img src="ecrans/etatmajor.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la carte d’état-major sur la photo aérienne"></div><h3>État-major</h3><p>1820-1866, en couleur, posée sur la photo aérienne.</p></article>
+<article class="fiche revele"><div class="tel "><img src="ecrans/planhd.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le Plan IGN HD"></div><h3>Plan IGN HD</h3><p>Chaque haie, chaque talus, là où l’IGN l’a publié.</p></article>
+<article class="fiche revele"><div class="tel "><img src="ecrans/calques.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : les calques de la carte"></div><h3>Les calques</h3><p>Cadastre, noms des lieux, cultures, forêts publiques, bâtiments de 1850 disparus.</p></article></div>
+<p class="glisser">← Faites glisser pour voir les écrans →</p>
 </div></section>
 
-<section class="bloc" style="padding-top:0"><div class="largeur chiffres">
-<div class="revele"><strong class="or">602 km</strong><span>de Via Domitia dans l’appli, avec les autres voies romaines de France.</span></div>
-<div class="revele"><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
-<div class="revele"><strong class="or">0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
-</div></section>
-
-<section class="bloc" id="fonctions" style="padding-top:20px"><div class="largeur">
-<div class="revele">
-<p class="titre">Dans l’appli</p>
-<h2>Tout le terrain,<br><span class="or">dans la poche.</span></h2>
-<p class="chapeau">Les vrais écrans de Metal Track.</p>
+<section class="bloc" id="trouvailles"><div class="largeur rangee inverse">
+<div class="groupe deux revele"><div class="tel "><img src="ecrans/trouvaille.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la fiche d’une trouvaille, un liard de Louis XIV"></div><div class="tel cote"><img src="ecrans/trouvailles.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des trouvailles"></div></div>
+<div class="texte revele">
+<p class="titre">Les trouvailles</p>
+<h2>Chaque trouvaille<br><span class="or">à sa place.</span></h2>
+<p>Un appui pendant la sortie : la trouvaille est posée sur la carte, là où vous êtes. Vous la complétez sur place ou plus tard.</p>
+<ul class="points">
+<li><b>Photo, métal, profondeur, époque</b> et numéro de sachet.</li>
+<li><b>Numista en un appui</b> pour chercher une monnaie.</li>
+<li><b>Le carnet</b> se fouille par nom ou par catégorie : monnaie, objet, déchet.</li>
+</ul>
 </div>
-<div class="ecrans"><article class="fiche revele"><div class="ecran"><img src="ecrans/lidar.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Relief LiDAR » de l’application"></div><h3>Relief LiDAR</h3><p>Talus, fossés, anciens chemins : le sol sans les arbres, là où l’IGN l’a publié.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/trace.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Votre trace » de l’application"></div><h3>Votre trace</h3><p>La trace GPS de la sortie : vous voyez où vous êtes déjà passé.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/cassini.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Carte de Cassini » de l’application"></div><h3>Carte de Cassini</h3><p>La France du XVIII<sup>e</sup> siècle, posée sur la photo d’aujourd’hui.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/etatmajor.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « État-major » de l’application"></div><h3>État-major</h3><p>1820-1866, en couleur, sur la photo aérienne.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/trouvaille.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Vos trouvailles » de l’application"></div><h3>Vos trouvailles</h3><p>Photo, métal, profondeur, époque, numéro de sachet. Numista en un appui.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/explore.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Le patrimoine » de l’application"></div><h3>Le patrimoine</h3><p>Châteaux, tumulus, menhirs autour de vous, avec la règle à respecter. Même sans réseau.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/planhd.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Plan IGN HD » de l’application"></div><h3>Plan IGN HD</h3><p>Chaque haie, chaque talus, là où l’IGN l’a publié.</p></article>
-<article class="fiche revele"><div class="ecran"><img src="ecrans/terrain.jpg" width="412" height="892" loading="lazy" decoding="async" alt="L’écran « Avant de partir » de l’application"></div><h3>Avant de partir</h3><p>Le site protégé le plus proche, vos kilomètres, votre saison.</p></article></div>
-<p class="glisser">← Faites glisser pour voir tous les écrans →</p>
+</div></section>
+
+<section class="bloc" id="patrimoine"><div class="largeur rangee">
+<div class="groupe revele"><div class="tel "><img src="ecrans/explore.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le patrimoine autour de soi"></div></div>
+<div class="texte revele">
+<p class="titre">Le patrimoine</p>
+<h2>Savoir où<br><span class="or">ne pas chercher.</span></h2>
+<p>Châteaux, tumulus, menhirs autour de vous, avec la règle à respecter. Ces données sont dans l’appli : elles marchent même sans réseau.</p>
+<ul class="points">
+<li><b>Les voies romaines</b> : touchez-en une pour son nom, sa certitude et, quand elles sont connues, ses étapes avec le village d’aujourd’hui.</li>
+<li><b>La règle du lieu</b> rappelée sur la fiche du site.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="bloc" id="outils"><div class="largeur rangee inverse">
+<div class="groupe trois revele"><div class="tel cote"><img src="ecrans/regle.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la règle à monnaie"></div><div class="tel "><img src="ecrans/outils.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des outils"></div><div class="tel cote"><img src="ecrans/accord.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’accord du propriétaire"></div></div>
+<div class="texte revele">
+<p class="titre">Les outils</p>
+<h2>Sur le terrain,<br><span class="or">sans réseau.</span></h2>
+<p>Boussole, soleil, marées : ce qu’il faut sous la main, dans la même appli.</p>
+<ul class="points">
+<li><b>La règle à monnaie</b> : posez la pièce sur l’écran et lisez son diamètre. Étalonnée avec une pièce en euros, la mesure tient à 0,3 mm environ.</li>
+<li><b>L’accord du propriétaire</b> : un texte prérempli à relire, compléter et faire signer au doigt, en PDF. Ce n’est pas un conseil juridique.</li>
+<li><b>Les marées</b> : basses mers et coefficient.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="bloc" id="ensemble"><div class="largeur">
+<div class="revele">
+<p class="titre">Entre détectoristes</p>
+<h2>Seul sur le terrain,<br><span class="or">jamais tout seul.</span></h2>
+<p class="chapeau">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
+</div>
+<div class="bande" style="--n:3"><article class="fiche revele"><div class="tel "><img src="ecrans/forum.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le sommaire du forum"></div><h3>Le forum</h3><p>Par rubriques : identification, matériel, sorties, règles. « Demander au forum » depuis une trouvaille ; les photos partent sans leur position GPS.</p></article>
+<article class="fiche revele"><div class="tel "><img src="ecrans/amis.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran des amis"></div><h3>Les amis</h3><p>Un code pour s’ajouter, des messages, et la position de chacun sur la carte pendant la sortie, seulement si vous l’avez allumée.</p></article>
+<article class="fiche revele"><div class="tel "><img src="ecrans/rallye.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de fin, et chacun compte ses pièces.</p></article></div>
+<p class="glisser">← Faites glisser pour voir les écrans →</p>
+<p class="exemple">Écrans avec des données d’exemple : pseudos, sujets et positions sont inventés pour la démonstration.</p>
+</div></section>
+
+<section class="bloc"><div class="largeur chiffres">
+<div class="revele"><strong class="or">602 km</strong><span>de Via Domitia dans l’appli, avec les autres voies romaines de France.</span></div>
+<div class="revele"><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
+<div class="revele"><strong class="or">0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
 </div></section>
 
 <section class="bloc" id="video"><div class="largeur">
@@ -299,27 +402,27 @@ aria-label="Vidéo d’illustration : un détectoriste perdu dans son champ, pu
 <p class="mention-ia">Vidéos d’illustration, créées par IA. Dans l’appli, la trace, les ronds et les cartes s’affichent sur l’écran du téléphone, pas sur le sol.</p>
 </div></section>
 
-<section class="bloc"><div class="largeur">
+<section class="bloc" id="questions"><div class="largeur">
 <div class="revele">
-<p class="titre">Entre détectoristes</p>
-<h2>Seul sur le terrain,<br><span class="or">jamais tout seul.</span></h2>
-<p class="chapeau">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
+<p class="titre">Questions</p>
+<h2>Bon à savoir.</h2>
 </div>
-<div class="trio">
-<div class="revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><h3>Le forum</h3><p>« Demander au forum » depuis la fiche d’une trouvaille. Les photos partent sans leur position GPS.</p></div>
-<div class="revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.8-3.4 3.2-5.2 6-5.2s5.2 1.8 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.3.2 3.9 1.8 4.5 4.6"/></svg><h3>Les amis</h3><p>Des messages, et la position de chacun sur la carte pendant la sortie, seulement si vous l’avez choisi.</p></div>
-<div class="revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5c3-1.6 5.5 1.6 8.5 0S18 3 19 4v8c-1 1-3 1.5-5.5 0s-5.5-1.6-8.5 0"/></svg><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure, et chacun compte ses pièces.</p></div>
+<div class="questions revele">
+<details><summary>C’est gratuit ?</summary><p>Oui pendant le test, et sans publicité. Plus tard, le relief LiDAR et le Plan HD seront dans une version Pro payante ; les cartes anciennes resteront gratuites.</p></details>
+<details><summary>Faut-il un détecteur ?</summary><p>Oui. Metal Track ne détecte rien : elle accompagne votre détecteur de métaux. Elle n’identifie pas les objets à votre place.</p></details>
+<details><summary>Ça marche sans réseau ?</summary><p>Les outils, le patrimoine et vos données, oui. Les cartes se chargent en ligne ; une zone peut se garder pour le hors-ligne, une fonction encore en essai.</p></details>
+<details><summary>Mes coins restent secrets ?</summary><p>Sans compte, tout reste sur votre téléphone. Avec un compte, la sauvegarde va sur le serveur de l’appli, et les autres utilisateurs n’en voient rien : seulement ce que vous publiez au forum ou envoyez à un ami. Votre position n’est partagée qu’avec vos amis, pendant la sortie, et seulement si vous l’allumez.</p></details>
+<details><summary>Et l’iPhone ?</summary><p>Après le Play Store. Pour l’instant, Metal Track est sur Android.</p></details>
 </div>
 </div></section>
 
-<section class="bloc" style="padding-top:0"><div class="largeur">
+<section class="bloc" style="padding-top:0;border-top:0"><div class="largeur">
 <div class="loi revele">
 <h3>La loi, rappelée</h3>
 <p>En France, utiliser un détecteur pour rechercher des objets qui intéressent l’histoire ou l’archéologie demande une autorisation
 préalable (article L542&#8209;1 du Code du patrimoine), et il faut toujours l’accord du propriétaire du terrain. L’appli le rappelle
 et signale les sites archéologiques connus.</p>
-<p class="petit">Metal Track ne détecte rien : il faut un vrai détecteur de métaux. Elle n’identifie pas les objets à votre place
-et ne donne aucune autorisation.</p>
+<p class="petit">Metal Track ne donne aucune autorisation.</p>
 </div>
 </div></section>
 
@@ -329,8 +432,7 @@ et ne donne aucune autorisation.</p>
 <p>Metal Track se prépare pour le Play Store. Pour l’y publier, Google demande 12 testeurs pendant 14 jours. Vous avez un téléphone
 Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous vous envoyons le lien du test.</p>
 <div class="actions"><a class="bouton dore grand" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Je deviens testeur</a></div>
-<p class="petit">Gratuit pendant le test. Plus tard, le relief LiDAR et le Plan HD seront dans une version Pro payante ;
-les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
+<p class="petit">Gratuit pendant le test. iPhone : après le Play Store.</p>
 </div></section>
 
 <p class="credits">Photos et vidéos d’illustration (IA) · écrans réels de l’application, données d’exemple · cartes © IGN</p>
