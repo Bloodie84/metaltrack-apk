@@ -14,7 +14,7 @@
 @font-face{font-family:'Inter Display';font-weight:900;font-display:swap;src:url(polices/InterDisplay-Black.woff2) format('woff2')}
 
 :root{--noir:#07090C;--noir2:#0C1015;--carte:#10151C;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;
-  --or:#E3B86A;--or-vif:#F6D79A;--fluo:#39FF14;--fluo-doux:rgba(57,255,20,.16)}
+  --or:#E3B86A;--or-vif:#F6D79A;--fluo:#39FF14}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--noir);color:var(--texte);font:17px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -22,7 +22,6 @@ a{color:var(--or)}
 img{max-width:100%}
 .largeur{max-width:1160px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
-.fluo{color:var(--fluo);text-shadow:0 0 28px rgba(57,255,20,.45)}
 .or{background:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* la barre du haut */
@@ -33,14 +32,14 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .marque img{width:38px;height:38px;border-radius:10px}
 .barre .liens{display:none;gap:22px}
 .barre .liens a{color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
-.barre .liens a:hover{opacity:1;color:var(--fluo)}
+.barre .liens a:hover{opacity:1;color:var(--or-vif)}
 
 /* les boutons */
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:999px;
   font:800 17px/1 'Inter Display',Inter,sans-serif;text-decoration:none;letter-spacing:.2px;transition:transform .2s,box-shadow .2s,background .2s}
 .bouton:active{transform:scale(.97)}
-.bouton.vert{background:var(--fluo);color:#041004;box-shadow:0 0 0 1px rgba(57,255,20,.6),0 10px 36px rgba(57,255,20,.35)}
-.bouton.vert:hover{box-shadow:0 0 0 1px rgba(57,255,20,.9),0 14px 50px rgba(57,255,20,.55);transform:translateY(-2px)}
+.bouton.dore{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;box-shadow:0 0 0 1px rgba(246,215,154,.6),0 10px 34px rgba(227,184,106,.32)}
+.bouton.dore:hover{box-shadow:0 0 0 1px rgba(246,215,154,.9),0 14px 48px rgba(227,184,106,.5);transform:translateY(-2px)}
 .bouton.verre{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .bouton.verre:hover{background:rgba(255,255,255,.14)}
 .bouton.petit{min-height:44px;padding:10px 18px;font-size:15px}
@@ -48,21 +47,21 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 
 /* le grand visuel */
 .hero{position:relative;min-height:max(100svh,620px);display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
-.hero .fond{position:absolute;inset:0;z-index:-3;background:#07090C url(fond-vertical.jpg) center 60%/cover no-repeat;
-  animation:respire 18s ease-in-out infinite alternate}
-@keyframes respire{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero .fond{position:absolute;inset:0;z-index:-3;background:#07090C url(fond-vertical.jpg) center 60%/cover no-repeat}
 .hero .voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.45) 26%,
   rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,#07090C 100%)}
-.hero .trace{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
-.trace path{fill:none;stroke:var(--fluo);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 14;
-  filter:drop-shadow(0 0 6px rgba(57,255,20,.9));animation:avance 2.2s linear infinite;opacity:.9}
-@keyframes avance{to{stroke-dashoffset:-32}}
-.trace .tete{fill:var(--fluo);filter:drop-shadow(0 0 10px #39FF14) drop-shadow(0 0 22px rgba(57,255,20,.7))}
+/* le rond en pointillé vert fluo des repères de l'appli, posé au sol autour de la tête du détecteur */
+.repere{position:absolute;z-index:-1;left:var(--x);top:var(--y);width:var(--d);height:calc(var(--d) * .42);transform:translate(-50%,-50%);
+  overflow:visible;pointer-events:none;display:none}
+.repere.place{display:block}
+.repere .ombre{fill:none;stroke:rgba(0,0,0,.45);stroke-width:7}
+.repere .trait{fill:rgba(57,255,20,.07);stroke:var(--fluo);stroke-width:3.5;stroke-dasharray:11 9;animation:avance 1.8s linear infinite}
+@keyframes avance{to{stroke-dashoffset:-40}}
+@keyframes tourne{to{transform:rotate(360deg)}}
 .hero .dedans{width:100%;max-width:1160px;margin:0 auto;padding:92px 16px 46px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .puce{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(7,9,12,.55);
-  border:1px solid rgba(57,255,20,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.point{width:9px;height:9px;border-radius:50%;background:var(--fluo);box-shadow:0 0 0 0 rgba(57,255,20,.7);animation:pouls 2s infinite}
-@keyframes pouls{0%{box-shadow:0 0 0 0 rgba(57,255,20,.7)}70%{box-shadow:0 0 0 12px rgba(57,255,20,0)}100%{box-shadow:0 0 0 0 rgba(57,255,20,0)}}
+  border:1px solid rgba(227,184,106,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.point{width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none;animation:tourne 8s linear infinite}
 .hero h1{font-weight:900;font-size:clamp(46px,11vw,112px);line-height:.95;letter-spacing:-.035em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 .hero .sous{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:0 0 4px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
@@ -75,12 +74,13 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .piste{display:flex;width:max-content;animation:file 38s linear infinite}
 .piste span{font:800 clamp(20px,3vw,30px)/1 'Inter Display',Inter,sans-serif;white-space:nowrap;padding:0 18px;color:var(--texte)}
 .piste span:nth-child(odd){color:transparent;-webkit-text-stroke:1px rgba(242,239,232,.55)}
-.piste i{font-style:normal;color:var(--fluo);padding:0 4px}
+.piste i{font-style:normal;color:var(--or);padding:0 4px}
 @keyframes file{to{transform:translateX(-50%)}}
 
 /* les sections */
 .bloc{padding:86px 0}
-.titre{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--fluo);font-weight:600;margin:0 0 12px}
+.titre{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:600;margin:0 0 12px}
+.titre::before{content:"";width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none}
 .bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
 .bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
 
@@ -88,19 +88,20 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .onglets{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}
 .onglets button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
   color:var(--texte);background:rgba(255,255,255,.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
-.onglets button[aria-selected=true]{background:var(--fluo);color:#041004;border-color:var(--fluo);box-shadow:0 0 24px rgba(57,255,20,.4)}
+.onglets button[aria-selected=true]{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;border-color:#E3B86A;box-shadow:0 0 22px rgba(227,184,106,.35)}
 .compare{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
-  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(57,255,20,.08);touch-action:pan-y;--pos:50%}
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1);touch-action:pan-y;--pos:50%}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .compare .dessus{clip-path:inset(0 0 0 var(--pos))}
-.compare .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--fluo);
-  box-shadow:0 0 16px var(--fluo),0 0 40px rgba(57,255,20,.6);pointer-events:none}
-.compare .poignee{position:absolute;top:50%;left:var(--pos);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
-  background:var(--fluo);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(57,255,20,.25),0 10px 30px rgba(0,0,0,.5);pointer-events:none}
+.compare .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--or);
+  box-shadow:0 0 14px rgba(227,184,106,.7);pointer-events:none}
+.compare .poignee{position:absolute;top:50%;left:var(--pos);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
+  background:rgba(7,9,12,.6);border:3px dashed var(--fluo);display:grid;place-items:center;
+  box-shadow:0 0 0 3px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
 .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
-.etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--fluo)}
+.etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
 
 /* les chiffres */
@@ -114,7 +115,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .ecrans::-webkit-scrollbar{display:none}
 .fiche{flex:0 0 min(74vw,290px);scroll-snap-align:start;background:var(--carte);border:1px solid var(--trait);border-radius:28px;
   padding:14px 14px 20px;transition:transform .3s,border-color .3s,box-shadow .3s}
-.fiche:hover{transform:translateY(-6px);border-color:rgba(57,255,20,.45);box-shadow:0 20px 60px rgba(57,255,20,.12)}
+.fiche:hover{transform:translateY(-6px);border-color:rgba(227,184,106,.5);box-shadow:0 20px 60px rgba(227,184,106,.12)}
 .fiche .ecran{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;aspect-ratio:1236/2676}
 .fiche .ecran img{display:block;width:100%;height:100%;object-fit:cover}
 .fiche h3{font-weight:800;font-size:22px;margin:16px 4px 6px}
@@ -124,13 +125,13 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 /* la vidéo */
 .video{display:grid;gap:34px;align-items:center}
 .cadre-video{width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;border:2px solid rgba(255,255,255,.16);
-  box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(57,255,20,.25),0 40px 100px rgba(0,0,0,.7)}
+  box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
 .cadre-video video{display:block;width:100%;height:auto}
 
 /* entre détectoristes */
 .trio{display:grid;gap:14px;margin-top:30px}
 .trio div{background:var(--carte);border:1px solid var(--trait);border-radius:24px;padding:24px}
-.trio svg{width:42px;height:42px;color:var(--fluo);filter:drop-shadow(0 0 10px rgba(57,255,20,.5))}
+.trio svg{width:42px;height:42px;color:var(--or)}
 .trio h3{font-weight:800;font-size:22px;margin:14px 0 6px}
 .trio p{margin:0;color:var(--doux)}
 
@@ -143,9 +144,10 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 /* l'appel */
 .appel{position:relative;text-align:center;padding:100px 0 90px;overflow:hidden;isolation:isolate}
 .appel::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:90%;z-index:-1;
-  background:radial-gradient(ellipse at 50% 100%,rgba(57,255,20,.22),transparent 60%)}
+  background:radial-gradient(ellipse at 50% 100%,rgba(227,184,106,.18),transparent 60%)}
 .appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px}
 .appel p{max-width:640px;margin:0 auto 14px;color:#DCD7CC}
+.appel .titre{justify-content:center}
 .appel .actions{margin:30px 0 18px}
 .appel .petit{font-size:14px;color:var(--doux)}
 
@@ -157,7 +159,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .js .revele.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero .fond,.piste,.trace path,.point{animation:none}
+  .piste,.repere .trait,.point{animation:none}
   .js .revele{opacity:1;transform:none;transition:none}
 }
 @media (min-width:860px){
@@ -184,24 +186,24 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
 <div class="liens"><a href="#cartes">Les cartes</a><a href="#fonctions">L’appli</a><a href="#video">La vidéo</a></div>
-<a class="bouton vert petit" href="#testeur">Devenir testeur</a>
+<a class="bouton dore petit" href="#testeur">Devenir testeur</a>
 </nav>
 
 <section class="hero" id="haut">
 <div class="fond" role="img" aria-label="Un détectoriste dans un champ labouré, au coucher du soleil (photo d’illustration)"></div>
 <div class="voile"></div>
-<svg class="trace" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<path id="chemin" d="M-60 820 C 120 760, 240 860, 420 800 S 700 690, 880 760 S 1160 850, 1300 760 S 1460 700, 1520 720"/>
-<circle class="tete" r="8"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#chemin"/></animateMotion></circle>
+<svg class="repere" id="repere" viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true">
+<ellipse class="ombre" cx="100" cy="42" rx="96" ry="38" vector-effect="non-scaling-stroke"/>
+<ellipse class="trait" cx="100" cy="42" rx="96" ry="38" vector-effect="non-scaling-stroke"/>
 </svg>
 <div class="dedans">
 <div class="haut">
 <p class="puce"><span class="point"></span>Application Android · en test</p>
-<h1>Voyez ce que<br>le terrain <span class="fluo">cache</span>.</h1>
+<h1>Voyez ce que<br>le terrain <span class="or">cache</span>.</h1>
 </div>
 <div class="bas">
 <p class="sous">Relief LiDAR, cartes anciennes, trace GPS, carnet de trouvailles, voies romaines : tout ce qu’il faut au détectoriste, dans la poche.</p>
-<div class="actions"><a class="bouton vert" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#video">▶ Voir la vidéo</a></div>
+<div class="actions"><a class="bouton dore" href="#testeur">Devenir testeur</a><a class="bouton verre" href="#video">▶ Voir la vidéo</a></div>
 <p class="note">Gratuit pendant le test · sans publicité</p>
 </div>
 </div>
@@ -213,14 +215,14 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <section class="bloc" id="cartes"><div class="largeur">
 <div class="revele">
 <p class="titre">Les cartes</p>
-<h2>Glissez.<br><span class="fluo">Le relief apparaît.</span></h2>
+<h2>Glissez.<br><span class="or">Le relief apparaît.</span></h2>
 <p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : la photo aérienne d’aujourd’hui, et dessous ce que le terrain garde. Faites glisser le curseur.</p>
 </div>
 <div class="onglets" role="tablist" aria-label="Choisir la carte"><button type="button" role="tab" data-couche="lidar" aria-selected="true">Relief LiDAR</button><button type="button" role="tab" data-couche="cassini" aria-selected="false">Cassini · vers 1750</button><button type="button" role="tab" data-couche="etatmajor" aria-selected="false">État-major · 1820-1866</button></div>
 <div class="compare revele" id="compare">
 <img class="dessous" src="cartes/photo-lidar.jpg" width="1000" height="800" alt="La photo aérienne de l’IGN" loading="lazy" decoding="async">
 <img class="dessus" src="cartes/lidar.jpg" width="1000" height="800" alt="Relief LiDAR" loading="lazy" decoding="async">
-<div class="ligne"></div><div class="poignee"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#041004" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+<div class="ligne"></div><div class="poignee"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2EFE8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
 <span class="etiquette g">Photo aérienne</span><span class="etiquette d" id="etiq">Relief LiDAR</span>
 <input type="range" min="0" max="100" value="50" aria-label="Faire glisser entre la photo aérienne et la carte">
 </div>
@@ -229,7 +231,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 
 <section class="bloc" style="padding-top:0"><div class="largeur chiffres">
 <div class="revele"><strong class="or">602 km</strong><span>de Via Domitia dans l’appli, avec les autres voies romaines de France.</span></div>
-<div class="revele"><strong class="fluo">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
+<div class="revele"><strong>1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui.</span></div>
 <div class="revele"><strong>0</strong><span>publicité. Sans compte, vos sorties et vos coins restent sur votre téléphone.</span></div>
 </div></section>
 
@@ -253,7 +255,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 <section class="bloc" id="video"><div class="largeur video">
 <div class="revele">
 <p class="titre">En vidéo</p>
-<h2>19 secondes<br>pour <span class="fluo">tout voir.</span></h2>
+<h2>19 secondes<br>pour <span class="or">tout voir.</span></h2>
 <p class="chapeau">Le relief LiDAR, la carte de Cassini, la trace d’une sortie, le carnet de trouvailles : l’un après l’autre, en vrai.</p>
 </div>
 <div class="cadre-video revele"><video id="film" src="video.mp4" poster="video-affiche.jpg" width="720" height="1280" muted loop playsinline preload="none"
@@ -286,10 +288,10 @@ et ne donne aucune autorisation.</p>
 
 <section class="appel" id="testeur"><div class="largeur revele">
 <p class="titre">Testeurs</p>
-<h2>Soyez parmi<br><span class="fluo">les premiers.</span></h2>
+<h2>Soyez parmi<br><span class="or">les premiers.</span></h2>
 <p>Metal Track se prépare pour le Play Store. Pour l’y publier, Google demande 12 testeurs pendant 14 jours. Vous avez un téléphone
 Android ? Écrivez-nous avec l’adresse Gmail de ce téléphone : nous vous envoyons le lien du test.</p>
-<div class="actions"><a class="bouton vert grand" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Je deviens testeur</a></div>
+<div class="actions"><a class="bouton dore grand" href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">Je deviens testeur</a></div>
 <p class="petit">Gratuit pendant le test. Plus tard, le relief LiDAR et le Plan HD seront dans une version Pro payante ;
 les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
 </div></section>
@@ -303,6 +305,20 @@ les cartes anciennes resteront gratuites. iPhone : après le Play Store.</p>
   var barre = document.getElementById('barre');
   function barreSuit() { barre.classList.toggle('pleine', window.scrollY > 40); }
   window.addEventListener('scroll', barreSuit, { passive: true }); barreSuit();
+  // Le rond en pointillé autour de la tête du détecteur : sa place dans chaque photo (mesurée), puis
+  // le calcul du « cover » du fond (même cadrage que le CSS : 30 % en paysage, centre 60 % en vertical).
+  var hero = document.getElementById('haut'), rond = document.getElementById('repere');
+  function placeRond() {
+    var paysage = window.innerWidth >= 860, W = hero.clientWidth, H = hero.clientHeight;
+    var iw = paysage ? 2688 : 1520, ih = paysage ? 1520 : 2688, px = paysage ? 0.30 : 0.5, py = paysage ? 0.5 : 0.6;
+    var cx = paysage ? 0.557 : 0.7625, cy = paysage ? 0.888 : 0.701, largeur = paysage ? 0.117 : 0.145;
+    var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
+    rond.style.setProperty('--x', ((W - dw) * px + cx * dw) + 'px');
+    rond.style.setProperty('--y', ((H - dh) * py + cy * dh) + 'px');
+    rond.style.setProperty('--d', (largeur * dw * 1.55) + 'px');
+    rond.classList.add('place');
+  }
+  if (hero && rond) { placeRond(); window.addEventListener('resize', placeRond); }
   // L'apparition au défilement.
   var reveles = document.querySelectorAll('.revele');
   if (moins || !('IntersectionObserver' in window)) { reveles.forEach(function (e) { e.classList.add('vu'); }); }
