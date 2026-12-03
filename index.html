@@ -106,7 +106,7 @@ section[id]{scroll-margin-top:64px}
 .etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
 .etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
-.explique{margin:16px 0 0;color:#DCD7CC;font-size:16px;line-height:1.6;max-width:760px;min-height:6.4em}
+.explique{margin:0 0 18px;padding:14px 18px;border:1px solid rgba(227,184,106,.35);border-left:4px solid var(--or);border-radius:14px;background:rgba(227,184,106,.06);color:var(--texte);font-size:16.5px;line-height:1.6;max-width:860px}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
 .aussi{margin:22px 0 0;color:#DCD7CC;font-size:16px}
 .aussi b{color:var(--or-vif);font-weight:600}
@@ -289,6 +289,7 @@ section[id]{scroll-margin-top:64px}
 <p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : comparez la photo aérienne, le relief du sol, l’infrarouge et les cartes anciennes pour préparer votre sortie.</p>
 </div>
 <div class="onglets" role="tablist" aria-label="Choisir la carte"><button type="button" role="tab" data-couche="lidar" data-explique="Le relief LiDAR : le sol mesuré au laser depuis un avion par l’IGN, arbres et cultures retirés, puis éclairé de biais. Il montre les bosses et les creux que la photo ne voit pas, même sous les bois : talus, fossés, anciens chemins, mottes." aria-selected="true">Relief LiDAR</button><button type="button" role="tab" data-couche="cassini" data-explique="La carte de Cassini, levée au XVIIIe siècle : les villages, hameaux, moulins, chapelles et grands chemins d’alors. Un lieu qui y figure et qui a disparu depuis se repère en la comparant à la photo." aria-selected="false">Cassini · vers 1750</button><button type="button" role="tab" data-couche="etatmajor" data-explique="La carte d’état-major, levée de 1820 à 1866, bien plus précise : fermes, chemins, bois et prés du XIXe siècle, pour voir ce qui a changé ou disparu depuis." aria-selected="false">État-major · 1820-1866</button><button type="button" role="tab" data-couche="irc" data-explique="La photo infrarouge de l’IGN : la végétation vigoureuse ressort en rouge, celle qui souffre plus pâle. Au-dessus d’un mur enfoui, la culture pousse moins bien ; au-dessus d’un fossé comblé, mieux : des lignes qu’on voit mal sur la photo normale. Seulement sur une culture sur pied, à la bonne saison. La date de prise de vue change selon le lieu." aria-selected="false">Infrarouge</button></div>
+<p class="explique" id="explique" aria-live="polite">Le relief LiDAR : le sol mesuré au laser depuis un avion par l’IGN, arbres et cultures retirés, puis éclairé de biais. Il montre les bosses et les creux que la photo ne voit pas, même sous les bois : talus, fossés, anciens chemins, mottes.</p>
 <div class="compare revele" id="compare">
 <img class="dessous" src="cartes/photo-lidar.jpg" width="1000" height="800" alt="La photo aérienne de l’IGN" decoding="async">
 <img class="dessus" src="cartes/lidar.jpg" width="1000" height="800" alt="Relief LiDAR" decoding="async">
@@ -296,7 +297,6 @@ section[id]{scroll-margin-top:64px}
 <span class="etiquette g">Photo aérienne</span><span class="etiquette d" id="etiq">Relief LiDAR</span>
 <input type="range" min="0" max="100" value="50" aria-label="Faire glisser entre la photo aérienne et la carte">
 </div>
-<p class="explique" id="explique">Le relief LiDAR : le sol mesuré au laser depuis un avion par l’IGN, arbres et cultures retirés, puis éclairé de biais. Il montre les bosses et les creux que la photo ne voit pas, même sous les bois : talus, fossés, anciens chemins, mottes.</p>
 <p class="credit">Cartes © IGN — Géoplateforme. Bocage près de Saint-Renan (Finistère). Une trace de mur ou de fossé peut signaler un site archéologique : y détecter est interdit sans autorisation.</p>
 <p class="aussi">Aussi dans l’appli : <b>Plan IGN HD</b>, <b>cadastre</b>, <b>noms des lieux</b>, <b>bâtiments de 1850 disparus</b>, cultures, forêts publiques.</p>
 </div></section>
