@@ -349,15 +349,21 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
     if (s > s0 * 1.6 || 2 * c[2] * s > x1 - x0) return null;
     return { s: s, ox: tx - c[0] * s, oy: ty - c[1] * s };
   }
+  // Sur grand écran, la photo garde son cadrage, mais remonte (sans jamais laisser de vide) si la tête du
+  // détecteur tomberait sous le bas du grand visuel.
+  function surOrdinateur(p, W, H, s0) {
+    var c = p.rond, oy = Math.min((H - p.h * s0) * p.py, H - 16 - (c[1] + c[3]) * s0);
+    return { s: s0, ox: (W - p.l * s0) * p.px, oy: Math.max(oy, H - p.h * s0) };
+  }
   function placeRond() {
     var large = window.innerWidth >= 860, p = large ? PHOTOS.paysage : PHOTOS.vertical, W = hero.clientWidth, H = hero.clientHeight;
     var fond = hero.querySelector('.fond'), s0 = Math.max(W / p.l, H / p.h);
-    var cadre = large ? { s: s0, ox: (W - p.l * s0) * p.px, oy: (H - p.h * s0) * p.py } : surTelephone(p, W, H, s0);
+    var cadre = large ? surOrdinateur(p, W, H, s0) : surTelephone(p, W, H, s0);
     fond.style.backgroundSize = ''; fond.style.backgroundPosition = '';
     rond.classList.remove('place');
     if (!cadre) return;
     var s = cadre.s, ox = cadre.ox, oy = cadre.oy;
-    if (!large) { fond.style.backgroundSize = (p.l * s) + 'px ' + (p.h * s) + 'px'; fond.style.backgroundPosition = ox + 'px ' + oy + 'px'; }
+    fond.style.backgroundSize = (p.l * s) + 'px ' + (p.h * s) + 'px'; fond.style.backgroundPosition = ox + 'px ' + oy + 'px';
     function ellipse(el, e) {
       el.setAttribute('cx', ox + e[0] * s); el.setAttribute('cy', oy + e[1] * s);
       el.setAttribute('rx', e[2] * s); el.setAttribute('ry', e[3] * s);
