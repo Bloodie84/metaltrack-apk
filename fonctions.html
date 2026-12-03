@@ -1,0 +1,421 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toutes les fonctions — Metal Track</title><meta name="description" content="Les cartes, le carnet, les outils et les fonctions de Metal Track en détail."><link rel="canonical" href="https://metaltrack.fr/fonctions.html"><style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(polices/Inter-Regular.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(polices/Inter-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:800;font-display:swap;src:url(polices/InterDisplay-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:900;font-display:swap;src:url(polices/InterDisplay-Black.woff2) format('woff2')}
+
+:root{--noir:#07090C;--noir2:#0C1015;--carte:#10151C;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;
+  --or:#E3B86A;--or-vif:#F6D79A;--fluo:#39FF14}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--texte);font:17px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--or)}
+img{max-width:100%}
+.largeur{max-width:1160px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
+.or{background:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* la barre du haut */
+.barre{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;
+  transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.barre.pleine{background:rgba(7,9,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
+.marque{display:flex;align-items:center;gap:10px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto;white-space:nowrap}
+.marque img{width:38px;height:38px;border-radius:10px}
+.barre .liens{display:none;gap:22px}
+.barre .liens a{color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
+.barre .liens a:hover{opacity:1;color:var(--or-vif)}
+
+/* les boutons */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:999px;
+  font:800 17px/1 'Inter Display',Inter,sans-serif;text-decoration:none;letter-spacing:.2px;transition:transform .2s,box-shadow .2s,background .2s}
+.bouton:active{transform:scale(.97)}
+.bouton.dore{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;box-shadow:0 0 0 1px rgba(246,215,154,.6),0 10px 34px rgba(227,184,106,.32)}
+.bouton.dore:hover{box-shadow:0 0 0 1px rgba(246,215,154,.9),0 14px 48px rgba(227,184,106,.5);transform:translateY(-2px)}
+.bouton.verre{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bouton.verre:hover{background:rgba(255,255,255,.14)}
+.bouton.petit{min-height:44px;padding:10px 18px;font-size:15px;white-space:nowrap}
+.court{display:none}
+.bouton.grand{min-height:60px;padding:18px 34px;font-size:20px}
+
+/* le grand visuel */
+.hero{position:relative;min-height:max(100svh,620px);display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-3;background:#07090C url(fond-vertical.jpg) center 60%/cover no-repeat}
+.hero .voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.45) 26%,
+  rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,#07090C 100%)}
+/* le rond en pointillé vert fluo des repères de l'appli, posé au sol autour de la tête du détecteur */
+.repere{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.repere.place{display:block}
+.repere .ombre{fill:none;stroke:rgba(0,0,0,.45);stroke-width:7}
+.repere .trait{fill:rgba(57,255,20,.07);stroke:var(--fluo);stroke-width:3.5;stroke-dasharray:11 9;animation:avance 1.8s linear infinite}
+@keyframes avance{to{stroke-dashoffset:-40}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero .dedans{width:100%;max-width:1160px;margin:0 auto;padding:92px 16px 46px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.puce{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(7,9,12,.55);
+  border:1px solid rgba(227,184,106,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.point{width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none;animation:tourne 8s linear infinite}
+.hero h1{font-weight:900;font-size:clamp(34px,11.2vw,112px);line-height:.95;letter-spacing:-.035em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.hero .sous{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:0 0 4px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
+.hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
+.hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
+
+/* les sections */
+.bloc{padding:72px 0}
+section[id]{scroll-margin-top:64px}
+.titre{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:600;margin:0 0 12px}
+.titre::before{content:"";width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none}
+.bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,64px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
+.bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
+.centre{text-align:center}.centre .titre{justify-content:center}.centre .chapeau{margin:0 auto}
+.bloc + .bloc{border-top:1px solid var(--trait)}
+.exemple{font-size:13px;color:var(--doux);margin:18px 0 0}
+
+/* les téléphones : les vrais écrans de l'appli */
+.tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
+  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
+.tel img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* le curseur photo / carte, tout de suite sous le grand visuel */
+.cartes{padding-top:24px}
+.onglets{display:flex;gap:10px;margin:28px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.onglets::-webkit-scrollbar{display:none}
+.onglets button{flex:none;white-space:nowrap;font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
+  color:var(--texte);background:rgba(255,255,255,.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
+.onglets button[aria-selected=true]{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;border-color:#E3B86A;box-shadow:0 0 22px rgba(227,184,106,.35)}
+.compare{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1);touch-action:pan-y;--pos:50%}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.compare .dessus{clip-path:inset(0 0 0 var(--pos))}
+.compare .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--or);
+  box-shadow:0 0 14px rgba(227,184,106,.7);pointer-events:none}
+.compare .poignee{position:absolute;top:50%;left:var(--pos);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
+  background:rgba(7,9,12,.6);border:3px dashed var(--fluo);display:grid;place-items:center;
+  box-shadow:0 0 0 3px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
+.credit{font-size:13px;color:var(--doux);margin:12px 0 0}
+.aussi{margin:22px 0 0;color:#DCD7CC;font-size:16px}
+.aussi b{color:var(--or-vif);font-weight:600}
+
+/* une sortie, en trois temps */
+.temps{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -16px 0;padding:4px 16px 10px;list-style:none;scrollbar-width:none}
+.temps::-webkit-scrollbar{display:none}
+.temps li{flex:0 0 min(72vw,300px);scroll-snap-align:center}
+.temps .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px dashed var(--fluo);
+  font:800 16px/1 'Inter Display',Inter,sans-serif;margin:28px 0 12px}
+.temps h3{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 8px}
+.temps p{margin:0;color:var(--doux);font-size:16px;line-height:1.55}
+.glisser{font-size:13px;color:var(--doux);margin:12px 0 0;text-align:center}
+
+/* les cases : un détail agrandi de l'écran, son titre, une phrase */
+.fonctions{display:grid;gap:18px;margin:40px 0 0}
+.fonction{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;background:var(--carte);border:1px solid var(--trait);
+  border-radius:28px;padding:18px;transition:border-color .3s}
+.fonction:hover{border-color:rgba(227,184,106,.45)}
+.fonction .tel{width:min(66vw,270px);justify-self:center;border-radius:22px;box-shadow:0 0 0 3px #0B0F14,0 0 0 4px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.55)}
+.fonction h3{font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;margin:4px 0 8px}
+.fonction p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
+.points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.points li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--texte,#F2EFE8)}
+.points li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;border:2px dashed var(--fluo)}
+.fonction .chiffres{gap:12px 22px;margin-top:16px}
+.fonction .chiffres strong{font-size:clamp(28px,3.4vw,40px)}
+.chiffres{display:flex;flex-wrap:wrap;gap:16px 32px;margin:22px 0 0}
+.chiffres strong{display:block;font:900 clamp(38px,4.6vw,52px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.12em}
+.chiffres span{display:block;color:var(--doux);font-size:14px;line-height:1.4;margin-top:6px;max-width:190px}
+
+/* les vidéos */
+.film-large{position:relative;margin:36px -16px 0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1)}
+.cadre-video{position:relative;width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:480/854;
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
+.film-large video,.cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
+.son{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(7,9,12,.62);color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.son[aria-pressed=true]{border-color:var(--or);color:var(--or-vif)}
+.avantapres{display:grid;gap:30px;align-items:center;margin-top:56px}
+.avantapres h3.grand{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+.duo{display:grid;gap:12px}
+.duo div{border-radius:20px;padding:18px 20px;border:1px solid var(--trait);background:var(--carte)}
+.duo .avec{border-color:rgba(227,184,106,.45);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
+.duo h4{font:800 18px/1.2 'Inter Display',Inter,sans-serif;margin:0 0 6px}
+.duo .sans h4{color:var(--doux)}.duo .avec h4{color:var(--or-vif)}
+.duo p{margin:0;color:var(--doux)}
+.mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
+
+/* bon à savoir : trois engagements, puis les questions */
+.engagements{display:grid;gap:14px;margin:36px 0 0}
+.engagements div{border:1px solid var(--trait);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-radius:24px;padding:24px}
+.engagements .loi{border-color:rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
+.engagements h3{font-weight:800;font-size:21px;color:var(--or-vif);margin:0 0 8px}
+.engagements p{margin:0 0 8px;color:#DCD7CC;font-size:16px;line-height:1.55}
+.engagements .petit{font-size:14px;color:var(--doux);margin:0}
+.questions{margin-top:36px;border-top:1px solid var(--trait)}
+.questions details{border-bottom:1px solid var(--trait)}
+.questions summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;
+  font:700 18px/1.35 'Inter Display',Inter,sans-serif}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(227,184,106,.5);color:var(--or);font:400 22px/1 Inter,sans-serif}
+.questions details[open] summary::after{content:"−"}
+.questions p{margin:0 0 18px;color:var(--doux);max-width:760px}
+.toutes .points{margin:0 0 20px}
+.toutes .nb{margin-left:auto;margin-right:4px;font:600 14px/1 Inter,sans-serif;color:var(--doux)}
+
+/* l'appel, sur la vidéo du lever du soleil */
+.appel{position:relative;text-align:center;padding:84px 0 72px;overflow:hidden;isolation:isolate;border-top:1px solid var(--trait)}
+.appel .film-fond{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.5}
+.appel::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,#07090C 0%,rgba(7,9,12,.55) 30%,rgba(7,9,12,.7) 70%,#07090C 100%)}
+.appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.appel p{max-width:640px;margin:0 auto 14px;color:#E6E1D7}
+.appel .titre{justify-content:center}
+.etapes{list-style:none;margin:30px auto 0;padding:0;max-width:820px;display:grid;gap:10px;text-align:left;counter-reset:e}
+.etapes li{counter-increment:e;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
+  background:rgba(7,9,12,.55);border:1px solid var(--trait);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:16px;line-height:1.45}
+.etapes li::before{content:counter(e);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:2px dashed var(--fluo);font:800 15px/1 'Inter Display',Inter,sans-serif}
+.inscription{max-width:600px;margin:30px auto 20px;position:relative}
+.champ{display:flex;flex-direction:column;gap:12px}
+.champ input{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(7,9,12,.6);
+  color:var(--texte);font:17px/1.2 Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.champ input::placeholder{color:#9A9488}
+.champ input:focus{border-color:var(--or);background:rgba(7,9,12,.75);box-shadow:0 0 0 4px rgba(227,184,106,.18)}
+.champ .bouton{min-height:58px;border:0;cursor:pointer}
+.champ .bouton:disabled{opacity:.6;cursor:wait;transform:none}
+.piege{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.etat{min-height:1.6em;margin:14px 0 0;font-size:16px}
+.etat:empty{margin:0}
+.etat.ok{color:var(--or-vif);font-weight:600}
+.etat.erreur{color:#FFB4A8}
+.appel .petit a{color:var(--doux)}
+.appel .petit{font-size:14px;color:var(--doux)}
+.appel .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
+
+.credits{font-size:12px;color:var(--doux);text-align:center;padding:0 16px 10px}
+.accueil footer{max-width:1160px;margin:0 auto;padding:18px 16px 34px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+
+/* l'apparition au défilement */
+.js .revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .revele.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .repere .trait,.point{animation:none}
+  .js .revele{opacity:1;transform:none;transition:none}
+}
+@media (max-width:359px){
+  .barre .long{display:none}
+  .barre .court{display:inline}
+  .marque{font-size:17px}
+  .marque img{width:34px;height:34px}
+}
+@media (min-width:560px){
+  .champ{flex-direction:row}
+  .champ input{flex:1;min-width:0}
+}
+@media (min-width:860px){
+  .barre{padding:14px 28px}
+  .bloc{padding:104px 0}
+  .cartes{padding-top:40px}
+  .appel{padding:130px 0 110px}
+  .onglets{margin:28px 0 18px;padding:0;flex-wrap:wrap;overflow:visible}
+  .barre .liens{display:flex}
+  .hero .fond{background-image:url(fond-paysage.jpg);background-position:30% center}
+  .hero h1{font-size:clamp(56px,7.4vw,98px)}
+  .hero .voile{background:linear-gradient(90deg,rgba(7,9,12,.94) 0%,rgba(7,9,12,.72) 36%,rgba(7,9,12,.1) 60%,rgba(7,9,12,0) 72%),
+    linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,#07090C 100%)}
+  .hero .dedans{justify-content:center;padding-top:120px;padding-bottom:80px}
+  .hero .bas{margin-top:10px}
+  .compare{aspect-ratio:16/9;max-height:80vh}
+  .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;overflow:visible;margin:60px 0 0;padding:0}
+  .temps li{max-width:300px;width:100%;justify-self:center}
+  .temps li:nth-child(2){transform:translateY(-28px)}
+  .glisser{display:none}
+  .fonctions{grid-template-columns:repeat(2,1fr);gap:22px}
+  .fonction{grid-template-columns:minmax(0,42%) 1fr;gap:26px;padding:24px}
+  .fonction .tel{width:100%;border-radius:18px}
+  .fonction:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,calc(21% - 13px)) 1fr}
+  .fonction p{font-size:16px}
+  .points li{font-size:15.5px}
+  .engagements{grid-template-columns:repeat(3,1fr);gap:18px}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+  .etapes li{flex-direction:column;align-items:flex-start;text-align:left}
+  .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
+  .film-large{margin:36px 0 0;border-radius:28px}
+}
+.intro-details{padding:100px 16px 30px;max-width:1160px;margin:auto}.collection-apercu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:460px;width:100%}.collection-apercu img{display:block;width:100%;height:auto;border-radius:16px}</style></head><body><nav class="barre pleine" id="barre"><a class="marque" href="/">Metal Track</a><a class="bouton dore petit" href="/#testeur">Rejoindre le test</a></nav><header class="intro-details"><a href="/">Retour à l’accueil</a><h1>Toutes les fonctions</h1><p>Les usages en détail, avec les vrais écrans de l’application.</p></header><section class="bloc" id="outils"><div class="largeur">
+<div class="revele">
+<p class="titre">Sur le terrain</p>
+<h2>Tout le terrain,<br><span class="or">dans la poche.</span></h2>
+<p class="chapeau">Les outils, le patrimoine et vos données marchent sans réseau.</p>
+</div>
+<div class="fonctions">
+<article class="fonction revele"><div class="tel"><img src="ecrans/explore.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le patrimoine autour de soi"></div><div class="mots"><h3>Savoir où ne pas chercher</h3><p>Les sites archéologiques et protégés autour de vous, du plus proche au plus loin, avec la règle à respecter.</p><ul class="points"><li>Châteaux, mottes, tumulus, menhirs, oppida : la distance de chacun</li><li>Recherche d’un village, d’un lieu-dit ou d’une adresse</li><li>Touchez une voie romaine sur la carte : son nom, sa certitude, sa longueur et, quand elles sont connues, ses étapes avec le village d’aujourd’hui</li></ul><div class="chiffres"><div><strong class="or">602 km</strong><span>de Via Domitia, avec les autres voies romaines de France</span></div><div><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui</span></div></div></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/calques.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : les calques de la carte"></div><div class="mots"><h3>Les calques de la carte</h3><p>Sous les cartes, tout ce qui aide à choisir un champ : un appui pour afficher, un pour masquer.</p><ul class="points"><li>Cadastre : touchez une parcelle, puis « Écrire à la mairie »</li><li>Noms des lieux, cultures, forêts publiques, bâtiments de 1850 disparus</li><li>Vos zones déjà balayées et vos coins à trouvailles</li><li>Coupe du terrain : bosse ou creux, le long d’une ligne</li><li>La couleur de votre trace, en huit teintes fluo</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/trouvailles.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des trouvailles"></div><div class="mots"><h3>Le carnet de trouvailles</h3><p>Chaque trouvaille garde sa place exacte sur la carte, sa date et sa sortie.</p><ul class="points"><li>Recherche par nom, métal, lieu ou année ; tri Monnaie, Objet, Déchet</li><li>Photo, métal, profondeur, époque ; Numista en un appui</li><li>« Où sortent vos trouvailles » : vos coins, d’après votre carnet</li><li>Sauvegarde complète dans un fichier, à garder où vous voulez</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/outils.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des outils : boussole, soleil, marée, règle à monnaie, lampe, loupe, accord du propriétaire, bouton sur la canne"></div><div class="mots"><h3>Les outils, sans réseau</h3><p>Ce qu’il faut sur le terrain, même sans une barre de réseau.</p><ul class="points"><li>Boussole, lever et coucher du soleil, marée</li><li>Règle à monnaie et accord du propriétaire</li><li>Bouton sur la canne : une télécommande Bluetooth note le trou (en essai)</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/regle.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la règle à monnaie"></div><div class="mots"><h3>La règle à monnaie</h3><p>Posez la pièce sur l’écran, réglez le cercle sur son bord : le diamètre s’affiche.</p><ul class="points"><li>Au dixième de millimètre</li><li>Étalonnée une fois avec une pièce en euros, elle tient à 0,3 mm environ</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/accord.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’accord du propriétaire"></div><div class="mots"><h3>L’accord du propriétaire</h3><p>Un texte prérempli à relire et compléter, à faire signer au doigt sur l’écran.</p><ul class="points"><li>La commune, le lieu-dit et la parcelle où vous êtes</li><li>Les dates et le partage des trouvailles : à convenir, moitié-moitié…</li><li>En PDF ou en texte, envoyé par vous : l’appli ne garde ni n’envoie rien</li><li>Ce n’est pas un conseil juridique ni une autorisation de fouille</li></ul></div></article>
+</div>
+</div></section>
+
+<section class="bloc" id="ensemble"><div class="largeur">
+<div class="revele">
+<p class="titre">Entre détectoristes</p>
+<h2>Seul sur le terrain,<br><span class="or">jamais tout seul.</span></h2>
+<p class="chapeau">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
+</div>
+<div class="fonctions">
+<article class="fonction revele"><div class="tel"><img src="ecrans/rallye.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><div class="mots"><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de début et de fin : chacun compte ses pièces.</p><ul class="points"><li>La zone tracée coin par coin, ou un cercle autour de vous</li><li>Les monnaies trouvées dans la zone, pendant la sortie, comptées seules ; « − / + Pièce » pour corriger</li><li>Sortir de la zone est signalé</li><li>Le classement en direct, les amis invités par message</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/amis.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran des amis"></div><div class="mots"><h3>Les amis</h3><p>Un code à six signes pour s’ajouter, puis on s’écrit.</p><ul class="points"><li>Messages, et envoi d’un repère, d’une trouvaille ou d’une trace</li><li>La position de chacun pendant la sortie, seulement si vous l’avez allumée, effacée à la fin</li><li>Le pseudo et la tête choisie : jamais votre nom</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/forum.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le sommaire du forum"></div><div class="mots"><h3>Le forum</h3><p>Entre détectoristes, par rubriques, avec une recherche dans tout le forum.</p><ul class="points"><li>Identification, Mes plus belles trouvailles, matériel, sorties et rallyes, règles</li><li>« Demander au forum » depuis une trouvaille, photos comprises</li><li>Les photos partent sans leur position GPS ; jamais de coordonnées de coin</li><li>Bonne réponse, sujet résolu, sujets suivis, message signalé</li></ul></div></article>
+<article class="fonction revele"><div class="collection-apercu" aria-label="Aperçu des nouveaux avatars">
+<a href="collection/#avatars"><img src="collection/avatars/legionnaire.jpg" width="768" height="768" loading="lazy" alt="Marcus Bipus, légionnaire"></a>
+<a href="collection/#avatars"><img src="collection/avatars/reine.jpg" width="768" height="768" loading="lazy" alt="Reine Fouinette"></a>
+<a href="collection/#avatars"><img src="collection/avatars/ecuyer.jpg" width="768" height="768" loading="lazy" alt="Hugo du Casque, écuyer"></a>
+<a href="collection/#avatars"><img src="collection/avatars/det-papy.jpg" width="768" height="768" loading="lazy" alt="Papy Pépite, détectoriste"></a>
+</div><div class="mots"><h3>Des têtes de caractère</h3><p>Découvrez la nouvelle collection de 42 portraits : Marcus Bipus, Reine Fouinette, Papy Pépite…</p><ul class="points"><li>Des personnages de toutes les époques et des origines variées</li><li>Des visages adultes, tournés vers la gauche, sur fond noir</li><li>70 objets, bijoux et monnaies inspirés de l’Antiquité à découvrir aussi</li></ul><a class="bouton verre" href="collection/">Voir toute la collection</a></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/plus.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le menu Plus : compte, amis, rallyes, forum, trouvailles, sorties, galerie, sauvegarde, outils"></div><div class="mots"><h3>Et tout le reste</h3><p>Le menu Plus range tout par usage.</p><ul class="points"><li>Compte, sorties, galerie de photos, sauvegarde et export</li><li>Votre détecteur, les packs des autres pays</li><li>Aide, quoi de neuf, signaler un problème</li></ul></div></article>
+</div>
+<p class="exemple">Écrans avec des données d’exemple : pseudos, sujets et positions sont inventés pour la démonstration.</p>
+</div></section>
+
+<section class="bloc" id="toutes"><div class="largeur">
+<div class="revele">
+<p class="titre">Toutes les fonctions</p>
+<h2>65 fonctions,<br><span class="or">la liste complète.</span></h2>
+<p class="chapeau">Touchez une famille pour la déplier.</p>
+</div>
+<div class="questions toutes revele">
+<details open><summary>La carte <span class="nb">14</span></summary><ul class="points"><li>Satellite, Plan IGN, Plan HD et relief LiDAR</li><li>Cartes anciennes : Cassini (vers 1750), état-major (1820-1866), carte de 1950, front de 1914 et Verdun 1916 dans leur zone</li><li>Photos aériennes anciennes de l’IGN, de 1950-1965 à 2021-2023, et en infrarouge</li><li>Satellite récent : un passage des 45 derniers jours, avec sa date et ses nuages</li><li>Hors de France : carte du monde, photo aérienne et relief du pays quand il en publie un</li><li>Comparer deux cartes, carte orientée dans votre direction</li><li>Patrimoine : châteaux, oppida, mégalithes, sites celtes</li><li>Voies romaines : nom, certitude du tracé, longueur, étapes antiques et village d’aujourd’hui</li><li>Calques : cadastre, noms des lieux, cultures déclarées, forêts publiques, bâtiments de 1850 disparus</li><li>Touchez une parcelle du cadastre : son numéro, sa commune, et « Écrire à la mairie »</li><li>Coupe du terrain : bosse ou creux, le long d’une ligne</li><li>Repères en cercle pointillé, avec catégorie et rayon</li><li>Trois raccourcis à choisir sous le bouton des calques</li><li>Cartes hors ligne : garder une zone (en essai)</li></ul></details><details><summary>La sortie <span class="nb">9</span></summary><ul class="points"><li>Une trace GPS qui continue écran éteint, téléphone dans la poche</li><li>La trace en direct en pointillé fluo, huit couleurs au choix ; vos zones déjà balayées</li><li>Avant de partir : le soleil, le site protégé le plus proche, vos kilomètres</li><li>Prévenir un proche : où vous détectez et quand vous rentrez</li><li>Secours en forêt : le point de rencontre le plus proche, gardé sans réseau</li><li>La règle du lieu, là où elle diffère de la règle nationale</li><li>Le sol de la sortie : labour, chaume, prairie</li><li>Ma saison : le bilan de l’année à partager, sans aucune position</li><li>Un avertissement si l’économie d’énergie risque de couper le GPS</li></ul></details><details><summary>La trouvaille <span class="nb">9</span></summary><ul class="points"><li>Posée sur la carte, là où vous êtes, d’un appui</li><li>Photo et revers, catégorie, métal, profondeur, VDI, diamètre, poids, époque, état</li><li>Dictée : « monnaie, bronze, à 15 cm » remplit la fiche</li><li>Google Lens sur la photo, Numista pour une monnaie</li><li>Indice : tuile, poterie ou scorie notée et laissée en place</li><li>Munition : la fiche réflexe (ne pas toucher, appeler le 17)</li><li>Déclarer la découverte au maire, numéro de parcelle, coordonnées Lambert 93</li><li>Trouvailles d’avant l’appli : date et lieu à la main</li><li>Bouton sur la canne : une télécommande Bluetooth note le trou (en essai)</li></ul></details><details><summary>Explore <span class="nb">3</span></summary><ul class="points"><li>Chercher un village, un lieu-dit, un château, un dolmen ou une adresse, sans réseau</li><li>Autour de moi : le patrimoine proche, avec la distance</li><li>Coller un point reçu : coordonnées, Lambert 93, lien Google Maps ou OpenStreetMap</li></ul></details><details><summary>Vos données <span class="nb">8</span></summary><ul class="points"><li>Le carnet : recherche, tri Monnaie, Objet, Déchet</li><li>Mes VDI et « Ce VDI chez moi » : ce que vos signaux ont donné, selon le sol</li><li>Vos sorties et leurs traces (GPX), la galerie de photos, votre détecteur</li><li>Sauvegarde complète dans un fichier, relue sur ce téléphone ou un autre</li><li>Export : Google Earth et My Maps (KML), tableur, QGIS (GeoPackage)</li><li>Import de repères préparés à la maison (KML, KMZ, Google My Maps)</li><li>Traces reçues d’un ami, dessinées à part</li><li>Autres pays : villes, châteaux et voies à télécharger, et leurs règles</li></ul></details><details><summary>Les outils, sans réseau <span class="nb">6</span></summary><ul class="points"><li>Boussole</li><li>Soleil : lever, coucher, tombée de la nuit</li><li>Marée : basses mers et coefficient</li><li>Règle à monnaie, étalonnée avec une pièce en euros</li><li>Accord du propriétaire : texte prérempli, parcelle où vous êtes, signature au doigt, PDF</li><li>Rapport de vos trouvailles pour le propriétaire, en PDF</li></ul></details><details><summary>Entre détectoristes <span class="nb">11</span></summary><ul class="points"><li>Compte facultatif : Google, Facebook ou e-mail, un pseudo, jamais votre nom</li><li>Amis : un code à six signes, des messages</li><li>Envoyer à un ami une trouvaille, un repère ou une sortie</li><li>Position des amis pendant la sortie, seulement si vous l’allumez</li><li>Rallyes : zone tracée, heure, invitations, pièces comptées seules, classement en direct, sortie de zone signalée</li><li>Forum par rubriques, dont « Mes plus belles trouvailles », avec recherche</li><li>« Demander au forum » depuis une trouvaille ; photos envoyées sans position GPS</li><li>Bonne réponse, sujet résolu, sujets suivis, rangs et profils</li><li>38 têtes à choisir, de toutes les époques</li><li>Notifications : du neuf dans vos sujets, rappel avant un rallye</li><li>Supprimer son compte, depuis l’appli</li></ul></details><details><summary>L’appli <span class="nb">5</span></summary><ul class="points"><li>Un guide pas à pas au premier lancement</li><li>L’aide, un lexique, et ce qu’elle ne fait pas</li><li>Mises à jour automatiques, « Quoi de neuf »</li><li>Signaler un problème depuis l’appli</li><li>Sans publicité ; vos données ne sont pas vendues</li></ul></details>
+</div>
+</div></section>
+
+<footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer><script>
+(function () {
+  var SERVEUR = "https://kbcwxgsktwxkkrrspszc.supabase.co", CLE = "sb_publishable_1OzUVYWXyAZQTavFXFLVgQ_9JB-YQXh";
+  var moins = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // La barre se remplit quand on quitte le haut.
+  var barre = document.getElementById('barre');
+  function barreSuit() { barre.classList.toggle('pleine', window.scrollY > 40); }
+  window.addEventListener('scroll', barreSuit, { passive: true }); barreSuit();
+  // Le rond en pointillé autour de la tête du détecteur, posé AU SOL : mesuré sur chaque photo en pixels
+  // de l'image, avec ce qui est DEVANT lui (la canne, son câble, la tête du détecteur) découpé par le
+  // masque, pour que le rond passe derrière la canne. Puis le calcul du « cover » du fond (même cadrage
+  // que le CSS : 30 % en paysage, centre 60 % en vertical).
+  var hero = document.getElementById('haut'), rond = document.getElementById('repere');
+  var PHOTOS = {
+    paysage: { l: 2688, h: 1520, px: 0.30, py: 0.5, rond: [1497.2, 1349.8, 234, 92.6], tete: [1497, 1351.5, 158, 44.5],
+      canne: [[1584, 1222], [1580, 1230], [1573, 1235], [1564, 1240], [1558, 1245], [1554, 1250], [1550, 1255], [1548, 1260],
+        [1546, 1265], [1544, 1270], [1543, 1280], [1540, 1290], [1536, 1295], [1532, 1305], [1500, 1330], [1566, 1330],
+        [1562, 1305], [1566, 1295], [1572, 1290], [1578, 1280], [1584, 1270], [1591, 1260], [1596, 1250], [1605, 1240],
+        [1620, 1230], [1628, 1222]] },
+    vertical: { l: 1520, h: 2688, px: 0.5, py: 0.6, rond: [1159, 1884.3, 164, 64.9], tete: [1159, 1885.5, 111, 28.5],
+      canne: [[1092, 1794], [1096, 1806], [1100, 1814], [1104, 1822], [1103, 1866], [1162, 1866], [1146, 1850], [1144, 1846],
+        [1139, 1842], [1136, 1836], [1133, 1830], [1130, 1826], [1128, 1822], [1121, 1818], [1118, 1814], [1114, 1806],
+        [1110, 1794]] }
+  };
+  function placeRond() {
+    var p = window.innerWidth >= 860 ? PHOTOS.paysage : PHOTOS.vertical, W = hero.clientWidth, H = hero.clientHeight;
+    var s = Math.max(W / p.l, H / p.h), ox = (W - p.l * s) * p.px, oy = (H - p.h * s) * p.py;
+    function ellipse(el, e) {
+      el.setAttribute('cx', ox + e[0] * s); el.setAttribute('cy', oy + e[1] * s);
+      el.setAttribute('rx', e[2] * s); el.setAttribute('ry', e[3] * s);
+    }
+    ellipse(rond.querySelector('.ombre'), p.rond); ellipse(rond.querySelector('.trait'), p.rond);
+    ellipse(document.getElementById('tete'), p.tete);
+    document.getElementById('canne').setAttribute('points', p.canne.map(function (q) { return (ox + q[0] * s) + ',' + (oy + q[1] * s); }).join(' '));
+    rond.classList.add('place');
+  }
+  if (hero && rond) { placeRond(); window.addEventListener('resize', placeRond); }
+  // L'apparition au défilement.
+  var reveles = document.querySelectorAll('.revele');
+  if (moins || !('IntersectionObserver' in window)) { reveles.forEach(function (e) { e.classList.add('vu'); }); }
+  else {
+    var obs = new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveles.forEach(function (e) { obs.observe(e); });
+  }
+  // Le curseur photo aérienne / carte, et ses onglets.
+  var cmp = document.getElementById('compare');
+  if (cmp) {
+    var curseur = cmp.querySelector('input');
+    var dessous = cmp.querySelector('.dessous'), dessus = cmp.querySelector('.dessus'), etiq = document.getElementById('etiq');
+    curseur.addEventListener('input', function () { cmp.style.setProperty('--pos', curseur.value + '%'); });
+    document.querySelectorAll('.onglets button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.onglets button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        dessous.src = 'cartes/photo-' + b.dataset.couche + '.jpg';
+        dessus.src = 'cartes/' + b.dataset.couche + '.jpg';
+        dessus.alt = b.textContent; etiq.textContent = b.textContent;
+      });
+    });
+  }
+  // « Devenir testeur » : l'adresse part au serveur de l'appli (`demander_test`), sans ouvrir d'appli mail.
+  var form = document.getElementById('inscription');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var champ = document.getElementById('adresse'), etat = document.getElementById('etat'), bouton = form.querySelector('button');
+    if (form.querySelector('.piege').value) return;
+    var adresse = champ.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adresse) || adresse.length > 254) {
+      etat.className = 'etat erreur'; etat.textContent = 'Cette adresse e-mail n’est pas complète.'; champ.focus(); return;
+    }
+    bouton.disabled = true; etat.className = 'etat'; etat.textContent = 'Envoi…';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var minuterie = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch(SERVEUR + '/rest/v1/rpc/demander_test', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ adresse: adresse }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        form.reset(); etat.className = 'etat ok';
+        etat.textContent = 'C’est noté : nous vous enverrons le lien du test à ' + adresse + '. Merci !';
+      })
+      .catch(function () {
+        etat.className = 'etat erreur';
+        etat.innerHTML = 'L’envoi n’a pas marché. Réessayez dans un moment, ou écrivez-nous à <a href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">contact@metaltrack.fr</a>.';
+      })
+      .then(function () { bouton.disabled = false; if (minuterie) clearTimeout(minuterie); });
+  });
+  // Les vidéos se lancent, sans le son, quand elles arrivent à l'écran, et s'arrêtent quand on les quitte.
+  // « Activer le son » : une seule vidéo parle à la fois.
+  var films = Array.prototype.slice.call(document.querySelectorAll('video[data-auto]'));
+  function sonCoupe(x) {
+    x.muted = true;
+    var b = x.parentNode.querySelector('.son');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Activer le son'; }
+  }
+  films.forEach(function (v) {
+    var b = v.parentNode.querySelector('.son');
+    if (b) b.addEventListener('click', function () {
+      var allumer = v.muted;
+      films.forEach(sonCoupe);
+      if (allumer) {
+        v.muted = false; b.setAttribute('aria-pressed', 'true'); b.textContent = 'Couper le son';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+    });
+    if (moins || !('IntersectionObserver' in window)) { v.controls = true; if (b) b.hidden = true; return; }
+    new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) {
+        if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; if (b) b.hidden = true; }); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.35 }).observe(v);
+  });
+  // Le fond de l'appel (vidéo muette, décorative) : seulement quand il est à l'écran, jamais si l'on a demandé moins d'animations.
+  var fond = document.querySelector('.film-fond');
+  if (fond && !moins && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) {
+        if (e.isIntersecting) { fond.preload = 'auto'; var p = fond.play(); if (p && p.catch) p.catch(function () {}); }
+        else { fond.pause(); }
+      });
+    }, { threshold: 0.1 }).observe(fond);
+  }
+})();
+</script></body></html>
