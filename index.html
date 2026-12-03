@@ -119,16 +119,18 @@ section[id]{scroll-margin-top:64px}
 .glisser{font-size:13px;color:var(--doux);margin:12px 0 0;text-align:center}
 
 /* les cases : un détail agrandi de l'écran, son titre, une phrase */
-.cases{display:grid;gap:16px;margin:40px 0 0}
-.case{position:relative;display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-radius:28px;overflow:hidden;
-  transition:transform .3s,border-color .3s,box-shadow .3s}
-.case:hover{transform:translateY(-4px);border-color:rgba(227,184,106,.45);box-shadow:0 24px 70px rgba(0,0,0,.45)}
-.case .vue{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
-.case .vue img{display:block;width:100%;height:100%;object-fit:cover}
-.case .vue::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(16,21,28,0),var(--carte));pointer-events:none}
-.case .mots{padding:6px 24px 26px}
-.case h3{font-weight:800;font-size:23px;line-height:1.15;margin:0 0 8px}
-.case p{margin:0;color:var(--doux);font-size:16px;line-height:1.55}
+.fonctions{display:grid;gap:18px;margin:40px 0 0}
+.fonction{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;background:var(--carte);border:1px solid var(--trait);
+  border-radius:28px;padding:18px;transition:border-color .3s}
+.fonction:hover{border-color:rgba(227,184,106,.45)}
+.fonction .tel{width:min(66vw,270px);justify-self:center;border-radius:22px;box-shadow:0 0 0 3px #0B0F14,0 0 0 4px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.55)}
+.fonction h3{font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;margin:4px 0 8px}
+.fonction p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
+.points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.points li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--texte,#F2EFE8)}
+.points li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;border:2px dashed var(--fluo)}
+.fonction .chiffres{gap:12px 22px;margin-top:16px}
+.fonction .chiffres strong{font-size:clamp(28px,3.4vw,40px)}
 .chiffres{display:flex;flex-wrap:wrap;gap:16px 32px;margin:22px 0 0}
 .chiffres strong{display:block;font:900 clamp(38px,4.6vw,52px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.12em}
 .chiffres span{display:block;color:var(--doux);font-size:14px;line-height:1.4;margin-top:6px;max-width:190px}
@@ -239,17 +241,12 @@ section[id]{scroll-margin-top:64px}
   .temps li{max-width:300px;width:100%;justify-self:center}
   .temps li:nth-child(2){transform:translateY(-28px)}
   .glisser{display:none}
-  .cases{grid-template-columns:repeat(6,1fr);gap:20px}
-  .case{grid-column:span 2}
-  .case:not(.large) .vue{flex:1 1 auto;min-height:240px;aspect-ratio:auto}
-  .case.large{grid-column:span 4;flex-direction:row-reverse}
-  .case.large.pleine{grid-column:span 6}
-  .case.large .vue{flex:0 0 50%;aspect-ratio:auto;min-height:420px}
-  .case.large .vue img{position:absolute;inset:0}
-  .case.large .vue::after{left:0;top:0;bottom:0;right:auto;width:16%;height:auto;background:linear-gradient(90deg,var(--carte),rgba(16,21,28,0))}
-  .case.large .mots{flex:1;align-self:center;padding:40px 8px 40px 40px}
-  .case.large h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.02em}
-  .case.large p{font-size:17px}
+  .fonctions{grid-template-columns:repeat(2,1fr);gap:22px}
+  .fonction{grid-template-columns:minmax(0,42%) 1fr;gap:26px;padding:24px}
+  .fonction .tel{width:100%;border-radius:18px}
+  .fonction:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,calc(21% - 13px)) 1fr}
+  .fonction p{font-size:16px}
+  .points li{font-size:15.5px}
   .engagements{grid-template-columns:repeat(3,1fr);gap:18px}
   .etapes{grid-template-columns:repeat(3,1fr)}
   .etapes li{flex-direction:column;align-items:flex-start;text-align:left}
@@ -261,7 +258,7 @@ section[id]{scroll-margin-top:64px}
 <body class="accueil">
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
-<div class="liens"><a href="#cartes">Les cartes</a><a href="#appli">L’appli</a><a href="#video">Vidéo</a><a href="#questions">Questions</a></div>
+<div class="liens"><a href="#cartes">Les cartes</a><a href="#appli">L’appli</a><a href="#outils">Fonctions</a><a href="#video">Vidéo</a><a href="#questions">Questions</a></div>
 <a class="bouton dore petit" href="#testeur"><span class="long">Devenir testeur</span><span class="court">Tester</span></a>
 </nav>
 
@@ -325,12 +322,13 @@ section[id]{scroll-margin-top:64px}
 <h2>Tout le terrain,<br><span class="or">dans la poche.</span></h2>
 <p class="chapeau">Les outils, le patrimoine et vos données marchent sans réseau.</p>
 </div>
-<div class="cases">
-<article class="case large revele"><div class="vue"><img src="details/explore.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : le patrimoine autour de soi"></div><div class="mots"><h3>Savoir où ne pas chercher</h3><p>Châteaux, tumulus, menhirs autour de vous, avec la règle à respecter. Touchez une voie romaine : son nom, sa certitude et, quand elles sont connues, ses étapes.</p><div class="chiffres"><div><strong class="or">602 km</strong><span>de Via Domitia, avec les autres voies romaines de France</span></div><div><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui</span></div></div></div></article>
-<article class="case  revele"><div class="vue"><img src="details/regle.jpg" width="760" height="1002" loading="lazy" decoding="async" style="object-position:left center" alt="Détail d’une capture de l’appli : la règle à monnaie"></div><div class="mots"><h3>La règle à monnaie</h3><p>Posez la pièce sur l’écran et lisez son diamètre. Étalonnée avec une pièce en euros, elle tient à 0,3 mm environ.</p></div></article>
-<article class="case  revele"><div class="vue"><img src="details/accord.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : l’accord du propriétaire"></div><div class="mots"><h3>L’accord du propriétaire</h3><p>Un texte prérempli à relire, compléter et faire signer au doigt, en PDF. Ce n’est pas un conseil juridique.</p></div></article>
-<article class="case  revele"><div class="vue"><img src="details/calques.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : les calques de la carte"></div><div class="mots"><h3>Les calques</h3><p>Cadastre, noms des lieux, cultures, forêts publiques, bâtiments de 1850 disparus : un appui chacun.</p></div></article>
-<article class="case  revele"><div class="vue"><img src="details/trouvailles.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : la liste des trouvailles"></div><div class="mots"><h3>Le carnet</h3><p>Toutes vos trouvailles, à fouiller par nom ou par catégorie : monnaie, objet, déchet.</p></div></article>
+<div class="fonctions">
+<article class="fonction revele"><div class="tel"><img src="ecrans/explore.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le patrimoine autour de soi"></div><div class="mots"><h3>Savoir où ne pas chercher</h3><p>Les sites archéologiques et protégés autour de vous, du plus proche au plus loin, avec la règle à respecter.</p><ul class="points"><li>Châteaux, mottes, tumulus, menhirs, oppida : la distance de chacun</li><li>Recherche d’un village, d’un lieu-dit ou d’une adresse</li><li>Touchez une voie romaine sur la carte : son nom, sa certitude, sa longueur et, quand elles sont connues, ses étapes avec le village d’aujourd’hui</li></ul><div class="chiffres"><div><strong class="or">602 km</strong><span>de Via Domitia, avec les autres voies romaines de France</span></div><div><strong class="or">1 003</strong><span>étapes antiques situées, avec le village d’aujourd’hui</span></div></div></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/calques.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : les calques de la carte"></div><div class="mots"><h3>Les calques de la carte</h3><p>Sous les cartes, tout ce qui aide à choisir un champ : un appui pour afficher, un pour masquer.</p><ul class="points"><li>Cadastre : touchez une parcelle, puis « Écrire à la mairie »</li><li>Noms des lieux, cultures, forêts publiques, bâtiments de 1850 disparus</li><li>Vos zones déjà balayées et vos coins à trouvailles</li><li>Coupe du terrain : bosse ou creux, le long d’une ligne</li><li>La couleur de votre trace, en huit teintes fluo</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/trouvailles.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des trouvailles"></div><div class="mots"><h3>Le carnet de trouvailles</h3><p>Chaque trouvaille garde sa place exacte sur la carte, sa date et sa sortie.</p><ul class="points"><li>Recherche par nom, métal, lieu ou année ; tri Monnaie, Objet, Déchet</li><li>Photo, métal, profondeur, époque ; Numista en un appui</li><li>« Où sortent vos trouvailles » : vos coins, d’après votre carnet</li><li>Sauvegarde complète dans un fichier, à garder où vous voulez</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/outils.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la liste des outils : boussole, soleil, marée, règle à monnaie, lampe, loupe, accord du propriétaire, bouton sur la canne"></div><div class="mots"><h3>Les outils, sans réseau</h3><p>Ce qu’il faut sur le terrain, même sans une barre de réseau.</p><ul class="points"><li>Boussole, lever et coucher du soleil, marée</li><li>Règle à monnaie et accord du propriétaire</li><li>Bouton sur la canne : une télécommande Bluetooth note le trou (en essai)</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/regle.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : la règle à monnaie"></div><div class="mots"><h3>La règle à monnaie</h3><p>Posez la pièce sur l’écran, réglez le cercle sur son bord : le diamètre s’affiche.</p><ul class="points"><li>Au dixième de millimètre</li><li>Étalonnée une fois avec une pièce en euros, elle tient à 0,3 mm environ</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/accord.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’accord du propriétaire"></div><div class="mots"><h3>L’accord du propriétaire</h3><p>Un texte prérempli à relire et compléter, à faire signer au doigt sur l’écran.</p><ul class="points"><li>La commune, le lieu-dit et la parcelle où vous êtes</li><li>Les dates et le partage des trouvailles : à convenir, moitié-moitié…</li><li>En PDF ou en texte, envoyé par vous : l’appli ne garde ni n’envoie rien</li><li>Ce n’est pas un conseil juridique ni une autorisation de fouille</li></ul></div></article>
 </div>
 </div></section>
 
@@ -340,10 +338,12 @@ section[id]{scroll-margin-top:64px}
 <h2>Seul sur le terrain,<br><span class="or">jamais tout seul.</span></h2>
 <p class="chapeau">Avec un compte, facultatif. Seul votre pseudo apparaît, jamais votre nom.</p>
 </div>
-<div class="cases">
-<article class="case large revele"><div class="vue"><img src="details/rallye.jpg" width="760" height="1254" loading="lazy" decoding="async" style="object-position:50% 18%" alt="Détail d’une capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><div class="mots"><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de fin, et chacun compte ses pièces. Sortir de la zone est signalé.</p></div></article>
-<article class="case  revele"><div class="vue"><img src="details/amis.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : l’écran des amis"></div><div class="mots"><h3>Les amis</h3><p>Un code pour s’ajouter, des messages, et la position de chacun pendant la sortie, seulement si vous l’avez allumée.</p></div></article>
-<article class="case large pleine revele"><div class="vue"><img src="details/forum.jpg" width="760" height="836" loading="lazy" decoding="async" style="object-position:left top" alt="Détail d’une capture de l’appli : le sommaire du forum"></div><div class="mots"><h3>Le forum</h3><p>Par rubriques : identification, matériel, sorties, règles. « Demander au forum » depuis une trouvaille ; les photos partent sans leur position GPS.</p></div></article>
+<div class="fonctions">
+<article class="fonction revele"><div class="tel"><img src="ecrans/rallye.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><div class="mots"><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de début et de fin : chacun compte ses pièces.</p><ul class="points"><li>La zone tracée coin par coin, ou un cercle autour de vous</li><li>Les monnaies trouvées dans la zone, pendant la sortie, comptées seules ; « − / + Pièce » pour corriger</li><li>Sortir de la zone est signalé</li><li>Le classement en direct, les amis invités par message</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/amis.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran des amis"></div><div class="mots"><h3>Les amis</h3><p>Un code à six signes pour s’ajouter, puis on s’écrit.</p><ul class="points"><li>Messages, et envoi d’un repère, d’une trouvaille ou d’une trace</li><li>La position de chacun pendant la sortie, seulement si vous l’avez allumée, effacée à la fin</li><li>Le pseudo et la tête choisie : jamais votre nom</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/forum.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le sommaire du forum"></div><div class="mots"><h3>Le forum</h3><p>Entre détectoristes, par rubriques, avec une recherche dans tout le forum.</p><ul class="points"><li>Identification, Mes plus belles trouvailles, matériel, sorties et rallyes, règles</li><li>« Demander au forum » depuis une trouvaille, photos comprises</li><li>Les photos partent sans leur position GPS ; jamais de coordonnées de coin</li><li>Bonne réponse, sujet résolu, sujets suivis, message signalé</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/avatars.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le choix de sa tête, parmi des avatars de toutes les époques"></div><div class="mots"><h3>Votre tête</h3><p>Au forum, chez les amis et aux rallyes, chacun a sa tête dessinée, à choisir.</p><ul class="points"><li>38 têtes de toutes les époques : légionnaire, centurion, chevalier, pharaon, poilu…</li><li>Et des détectoristes d’aujourd’hui, casque sur les oreilles</li><li>Sans choix, une tête est donnée d’office, toujours la même</li></ul></div></article>
+<article class="fonction revele"><div class="tel"><img src="ecrans/plus.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le menu Plus : compte, amis, rallyes, forum, trouvailles, sorties, galerie, sauvegarde, outils"></div><div class="mots"><h3>Et tout le reste</h3><p>Le menu Plus range tout par usage.</p><ul class="points"><li>Compte, sorties, galerie de photos, sauvegarde et export</li><li>Votre détecteur, les packs des autres pays</li><li>Aide, quoi de neuf, signaler un problème</li></ul></div></article>
 </div>
 <p class="exemple">Écrans avec des données d’exemple : pseudos, sujets et positions sont inventés pour la démonstration.</p>
 </div></section>
