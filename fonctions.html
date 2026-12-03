@@ -189,6 +189,7 @@ section[id]{scroll-margin-top:64px}
 .champ .bouton{min-height:58px;border:0;cursor:pointer}
 .champ .bouton:disabled{opacity:.6;cursor:wait;transform:none}
 .piege{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.libelle{display:block;font-weight:600;font-size:16px;margin:0 0 10px 6px;color:var(--texte)}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .etat{min-height:1.6em;margin:14px 0 0;font-size:16px}
 .etat:empty{margin:0}
@@ -216,7 +217,6 @@ section[id]{scroll-margin-top:64px}
   .marque img{width:34px;height:34px}
 }
 @media (min-width:560px){
-  .champ{flex-direction:row}
   .champ input{flex:1;min-width:0}
 }
 @media (min-width:860px){
@@ -444,7 +444,7 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         form.reset(); etat.className = 'etat ok';
-        etat.textContent = 'C’est noté : nous vous enverrons le lien du test à ' + adresse + '. Merci !';
+        etat.textContent = 'C’est noté, merci ! Pas d’e-mail automatique : le lien du test arrivera à ' + adresse + ' quand nous vous aurons ajouté aux testeurs.';
       })
       .catch(function () {
         etat.className = 'etat erreur';

@@ -198,6 +198,7 @@ section[id]{scroll-margin-top:64px}
 .champ .bouton{min-height:58px;border:0;cursor:pointer}
 .champ .bouton:disabled{opacity:.6;cursor:wait;transform:none}
 .piege{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.libelle{display:block;font-weight:600;font-size:16px;margin:0 0 10px 6px;color:var(--texte)}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .etat{min-height:1.6em;margin:14px 0 0;font-size:16px}
 .etat:empty{margin:0}
@@ -225,7 +226,6 @@ section[id]{scroll-margin-top:64px}
   .marque img{width:34px;height:34px}
 }
 @media (min-width:560px){
-  .champ{flex-direction:row}
   .champ input{flex:1;min-width:0}
 }
 @media (min-width:860px){
@@ -345,15 +345,15 @@ section[id]{scroll-margin-top:64px}
 <h2>Essayez Metal Track<br><span class="or">sur votre terrain.</span></h2>
 <p>Le test Android est gratuit. Utilisez l’application pendant vos sorties et dites-nous ce qui vous aide ou vous gêne.</p>
 <ol class="etapes">
-<li>Laissez l’adresse Gmail de votre téléphone Android (celle de son compte Google).</li>
-<li>Nous vous envoyons le lien du test par e-mail.</li>
+<li>Laissez votre adresse Gmail : celle du compte Google de votre téléphone, la seule que Google Play laisse entrer dans le test.</li>
+<li>Nous vous ajoutons à la liste des testeurs et vous envoyons le lien du test par e-mail.</li>
 <li>Installez depuis le Play Store, utilisez réellement l’application et restez inscrit au test au moins 14 jours.</li>
 </ol>
-<p class="petit">Vous recevrez une invitation par e-mail : laisser votre adresse n’installe pas l’application. L’accès n’est pas immédiat. Pour faire un retour, utilisez « Signaler un problème » dans l’appli ou écrivez à <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a>.</p>
+<p class="petit">Aucun e-mail automatique : l’invitation arrive quand nous vous ajoutons au test, pas au moment où vous laissez votre adresse. Pour faire un retour, utilisez « Signaler un problème » dans l’appli ou écrivez à <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a>.</p>
 <form class="inscription" id="inscription" novalidate>
-<label class="cache" for="adresse">Adresse Gmail du téléphone</label>
+<label class="libelle" for="adresse">Votre adresse Gmail</label>
 <div class="champ"><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
-required maxlength="254" placeholder="Adresse Gmail du téléphone"><button class="bouton dore" type="submit">Demander mon accès gratuit</button></div>
+required maxlength="254" placeholder="exemple@gmail.com"><button class="bouton dore" type="submit">Envoyer ma demande</button></div>
 <input class="piege" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="etat" id="etat" role="status" aria-live="polite"></p>
 </form>
@@ -493,7 +493,7 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         form.reset(); etat.className = 'etat ok';
-        etat.textContent = 'C’est noté : nous vous enverrons le lien du test à ' + adresse + '. Merci !';
+        etat.textContent = 'C’est noté, merci ! Pas d’e-mail automatique : le lien du test arrivera à ' + adresse + ' quand nous vous aurons ajouté aux testeurs.';
       })
       .catch(function () {
         etat.className = 'etat erreur';
