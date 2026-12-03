@@ -277,7 +277,7 @@ section[id]{scroll-margin-top:64px}
 <a class="bouton dore petit" href="#testeur"><span class="long">Rejoindre le test</span><span class="court">Tester</span></a>
 </nav>
 
-<section class="hero" id="haut"><div class="fond" role="img" aria-label="Un détectoriste dans un champ, photo d’illustration"></div><div class="voile"></div><div class="hero-contenu largeur"><p class="puce"><span class="point"></span>Android · test gratuit · sans publicité</p><h1>Préparez votre sortie.<br>Retrouvez votre passage.<br><span class="or">Gardez vos trouvailles.</span></h1><p class="sous">Les cartes pour préparer. La trace pour suivre votre passage. Le carnet pour retrouver vos découvertes.</p><div class="vrai-ecran"><div class="tel"><img src="ecrans/sortie.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><p>Vrai écran de l’appli<br>Données d’exemple</p></div><div class="actions"><a class="bouton dore" href="#testeur">Rejoindre le test gratuit</a><a class="bouton verre" href="#cartes">Essayer les cartes</a></div><p class="note">L’application accompagne votre détecteur de métaux.</p></div></section>
+<section class="hero" id="haut"><div class="fond" role="img" aria-label="Un détectoriste dans un champ, photo d’illustration"></div><div class="voile"></div><svg class="repere" id="repere" aria-hidden="true"><defs><mask id="devant" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><polygon id="canne" fill="#000"/><ellipse id="tete" fill="#000"/></mask></defs><g mask="url(#devant)"><ellipse class="ombre"/><ellipse class="trait"/></g></svg><div class="hero-contenu largeur"><p class="puce"><span class="point"></span>Android · test gratuit · sans publicité</p><h1>Préparez votre sortie.<br>Retrouvez votre passage.<br><span class="or">Gardez vos trouvailles.</span></h1><p class="sous">Les cartes pour préparer. La trace pour suivre votre passage. Le carnet pour retrouver vos découvertes.</p><div class="vrai-ecran"><div class="tel"><img src="ecrans/sortie.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><p>Vrai écran de l’appli<br>Données d’exemple</p></div><div class="actions"><a class="bouton dore" href="#testeur">Rejoindre le test gratuit</a><a class="bouton verre" href="#cartes">Essayer les cartes</a></div><p class="note">L’application accompagne votre détecteur de métaux.</p></div></section>
 
 <section class="bloc cartes" id="cartes"><div class="largeur">
 <div class="revele">
@@ -385,9 +385,27 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
         [1139, 1842], [1136, 1836], [1133, 1830], [1130, 1826], [1128, 1822], [1121, 1818], [1118, 1814], [1114, 1806],
         [1110, 1794]] }
   };
+  // Sur téléphone, l'écran de l'appli cache la tête du détecteur : la photo est recadrée (agrandie au
+  // plus juste, jamais rapetissée) pour poser la tête à droite des boutons. Sans place, pas de rond.
+  function surTelephone(p, W, H, s0) {
+    var act = hero.querySelector('.hero-contenu .actions');
+    if (!act) return null;
+    var hr = hero.getBoundingClientRect(), ar = act.getBoundingClientRect(), droite = ar.left;
+    act.querySelectorAll('.bouton').forEach(function (b) { droite = Math.max(droite, b.getBoundingClientRect().right); });
+    var x0 = droite - hr.left + 12, x1 = ar.right - hr.left, tx = (x0 + x1) / 2, ty = (ar.top + ar.bottom) / 2 - hr.top;
+    var c = p.rond, s = Math.max(s0, tx / c[0], (W - tx) / (p.l - c[0]), ty / c[1], (H - ty) / (p.h - c[1]));
+    if (s > s0 * 1.6 || 2 * c[2] * s > x1 - x0) return null;
+    return { s: s, ox: tx - c[0] * s, oy: ty - c[1] * s };
+  }
   function placeRond() {
-    var p = window.innerWidth >= 860 ? PHOTOS.paysage : PHOTOS.vertical, W = hero.clientWidth, H = hero.clientHeight;
-    var s = Math.max(W / p.l, H / p.h), ox = (W - p.l * s) * p.px, oy = (H - p.h * s) * p.py;
+    var large = window.innerWidth >= 860, p = large ? PHOTOS.paysage : PHOTOS.vertical, W = hero.clientWidth, H = hero.clientHeight;
+    var fond = hero.querySelector('.fond'), s0 = Math.max(W / p.l, H / p.h);
+    var cadre = large ? { s: s0, ox: (W - p.l * s0) * p.px, oy: (H - p.h * s0) * p.py } : surTelephone(p, W, H, s0);
+    fond.style.backgroundSize = ''; fond.style.backgroundPosition = '';
+    rond.classList.remove('place');
+    if (!cadre) return;
+    var s = cadre.s, ox = cadre.ox, oy = cadre.oy;
+    if (!large) { fond.style.backgroundSize = (p.l * s) + 'px ' + (p.h * s) + 'px'; fond.style.backgroundPosition = ox + 'px ' + oy + 'px'; }
     function ellipse(el, e) {
       el.setAttribute('cx', ox + e[0] * s); el.setAttribute('cy', oy + e[1] * s);
       el.setAttribute('rx', e[2] * s); el.setAttribute('ry', e[3] * s);
@@ -395,9 +413,23 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
     ellipse(rond.querySelector('.ombre'), p.rond); ellipse(rond.querySelector('.trait'), p.rond);
     ellipse(document.getElementById('tete'), p.tete);
     document.getElementById('canne').setAttribute('points', p.canne.map(function (q) { return (ox + q[0] * s) + ',' + (oy + q[1] * s); }).join(' '));
+    // Jamais sur l'écran de l'appli ni sur un texte : le rond ne se pose que sur la photo libre.
+    // (calculé, pas mesuré : le dessin est masqué tant qu'il n'est pas « place »)
+    var hr = hero.getBoundingClientRect(), e = p.rond;
+    var r = { left: hr.left + ox + (e[0] - e[2]) * s, right: hr.left + ox + (e[0] + e[2]) * s,
+      top: hr.top + oy + (e[1] - e[3]) * s, bottom: hr.top + oy + (e[1] + e[3]) * s };
+    // Les textes comptent par leurs lignes écrites (un paragraphe occupe toute la colonne, pas ses mots).
+    var boites = [];
+    hero.querySelectorAll('.vrai-ecran, .actions .bouton').forEach(function (el) { boites.push(el.getBoundingClientRect()); });
+    hero.querySelectorAll('.hero-contenu h1, .hero-contenu .sous, .hero-contenu .note').forEach(function (el) {
+      var plage = document.createRange(); plage.selectNodeContents(el);
+      Array.prototype.forEach.call(plage.getClientRects(), function (b) { boites.push(b); });
+    });
+    var gene = boites.some(function (b) { return b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom; });
+    if (gene || r.left < hr.left || r.right > hr.right || r.bottom > hr.bottom) return;
     rond.classList.add('place');
   }
-  if (hero && rond) { placeRond(); window.addEventListener('resize', placeRond); }
+  if (hero && rond) { placeRond(); window.addEventListener('resize', placeRond); window.addEventListener('load', placeRond); }
   // L'apparition au défilement.
   var reveles = document.querySelectorAll('.revele');
   if (moins || !('IntersectionObserver' in window)) { reveles.forEach(function (e) { e.classList.add('vu'); }); }
