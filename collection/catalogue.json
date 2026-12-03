@@ -1,0 +1,772 @@
+[
+  {
+    "name": "centurion",
+    "label": "Centurion Sans-Pression",
+    "kind": "avatars",
+    "fichier": "avatars/centurion.jpg"
+  },
+  {
+    "name": "hoplite",
+    "label": "Hoplite Ça-Pique",
+    "kind": "avatars",
+    "fichier": "avatars/hoplite.jpg"
+  },
+  {
+    "name": "pharaon",
+    "label": "Ramsès la Pioche",
+    "kind": "avatars",
+    "fichier": "avatars/pharaon.jpg"
+  },
+  {
+    "name": "reine-egypte",
+    "label": "Cléo Pépite",
+    "kind": "avatars",
+    "fichier": "avatars/reine-egypte.jpg"
+  },
+  {
+    "name": "legionnaire",
+    "label": "Marcus Bipus",
+    "kind": "avatars",
+    "fichier": "avatars/legionnaire.jpg"
+  },
+  {
+    "name": "empereur",
+    "label": "Jules Trésorus",
+    "kind": "avatars",
+    "fichier": "avatars/empereur.jpg"
+  },
+  {
+    "name": "gaulois",
+    "label": "Farfouillix",
+    "kind": "avatars",
+    "fichier": "avatars/gaulois.jpg"
+  },
+  {
+    "name": "gladiateur",
+    "label": "Maximus Costaud",
+    "kind": "avatars",
+    "fichier": "avatars/gladiateur.jpg"
+  },
+  {
+    "name": "druide",
+    "label": "Gui-Tout",
+    "kind": "avatars",
+    "fichier": "avatars/druide.jpg"
+  },
+  {
+    "name": "chevalier",
+    "label": "Sire Bonne-Pioche",
+    "kind": "avatars",
+    "fichier": "avatars/chevalier.jpg"
+  },
+  {
+    "name": "prehistorique",
+    "label": "Grok le Caillou",
+    "kind": "avatars",
+    "fichier": "avatars/prehistorique.jpg"
+  },
+  {
+    "name": "roi",
+    "label": "Sa Majesté du Bip",
+    "kind": "avatars",
+    "fichier": "avatars/roi.jpg"
+  },
+  {
+    "name": "reine",
+    "label": "Reine Fouinette",
+    "kind": "avatars",
+    "fichier": "avatars/reine.jpg"
+  },
+  {
+    "name": "ecuyer",
+    "label": "Hugo du Casque",
+    "s": "Chinese young adult male medieval squire, iron kettle hat, chainmail",
+    "kind": "avatars",
+    "fichier": "avatars/ecuyer.jpg"
+  },
+  {
+    "name": "moine",
+    "label": "Frère Gribouille",
+    "s": "Black elderly monk, brown wool hood",
+    "kind": "avatars",
+    "fichier": "avatars/moine.jpg"
+  },
+  {
+    "name": "marchand",
+    "label": "Gaston Marchandage",
+    "s": "Arab medieval merchant, red chaperon, gold chain",
+    "kind": "avatars",
+    "fichier": "avatars/marchand.jpg"
+  },
+  {
+    "name": "archer",
+    "label": "Robin des Trouvailles",
+    "s": "Korean female medieval archer, green hood",
+    "kind": "avatars",
+    "fichier": "avatars/archer.jpg"
+  },
+  {
+    "name": "dame-hennin",
+    "label": "Dame Chapeau-Pointu",
+    "s": "Chinese medieval noblewoman, golden hennin and white veil",
+    "kind": "avatars",
+    "fichier": "avatars/dame-hennin.jpg"
+  },
+  {
+    "name": "alchimiste",
+    "label": "Professeur Patatras",
+    "s": "Indian elderly alchemist, dark cap, round brass glasses",
+    "kind": "avatars",
+    "fichier": "avatars/alchimiste.jpg"
+  },
+  {
+    "name": "mousquetaire",
+    "label": "Gaspard Fine-Lame",
+    "s": "Black French musketeer, broad hat and white red plume",
+    "kind": "avatars",
+    "fichier": "avatars/mousquetaire.jpg"
+  },
+  {
+    "name": "pirate",
+    "label": "Capitaine Bric-à-Brac",
+    "s": "Caribbean Black female pirate captain, gold trimmed tricorn",
+    "kind": "avatars",
+    "fichier": "avatars/pirate.jpg"
+  },
+  {
+    "name": "marquise",
+    "label": "Marquise de Farfouille",
+    "s": "Japanese marquise, eighteenth century powdered wig ribbons pearls",
+    "kind": "avatars",
+    "fichier": "avatars/marquise.jpg"
+  },
+  {
+    "name": "officier-empire",
+    "label": "Colonel Panache",
+    "s": "European Napoleonic officer, bicorne tricolor cockade",
+    "kind": "avatars",
+    "fichier": "avatars/officier-empire.jpg"
+  },
+  {
+    "name": "grognard",
+    "label": "Gégé la Grogne",
+    "s": "European older imperial guard grenadier, bearskin hat red plume",
+    "kind": "avatars",
+    "fichier": "avatars/grognard.jpg"
+  },
+  {
+    "name": "poilu",
+    "label": "Marcel la Moustache",
+    "s": "European WWI French soldier, horizon blue Adrian helmet",
+    "kind": "avatars",
+    "fichier": "avatars/poilu.jpg"
+  },
+  {
+    "name": "aviatrice",
+    "label": "Suzie Plein-Gaz",
+    "s": "Chinese 1930s female aviator, leather flight cap goggles raised",
+    "kind": "avatars",
+    "fichier": "avatars/aviatrice.jpg"
+  },
+  {
+    "name": "explorateur",
+    "label": "Oscar Tout-Terrain",
+    "s": "Black male explorer, beige pith helmet khaki collar",
+    "kind": "avatars",
+    "fichier": "avatars/explorateur.jpg"
+  },
+  {
+    "name": "archeologue",
+    "label": "Lila Truelle",
+    "s": "Indian female archaeologist, brown fedora",
+    "kind": "avatars",
+    "fichier": "avatars/archeologue.jpg"
+  },
+  {
+    "name": "mineur",
+    "label": "Norbert Charbon",
+    "s": "Black male historical miner, old hardhat with lamp soot",
+    "kind": "avatars",
+    "fichier": "avatars/mineur.jpg"
+  },
+  {
+    "name": "det-casquette",
+    "label": "Bip-Bip Bruno",
+    "s": "Chinese male modern metal detectorist, baseball cap headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-casquette.jpg"
+  },
+  {
+    "name": "det-bonnet",
+    "label": "Nina Pépite",
+    "s": "Black female modern metal detectorist, wool beanie headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-bonnet.jpg"
+  },
+  {
+    "name": "det-queue",
+    "label": "Zoé Bonne-Pioche",
+    "s": "Latina modern detectorist, baseball cap ponytail headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-queue.jpg"
+  },
+  {
+    "name": "det-bob",
+    "label": "Bob le Bip",
+    "s": "Japanese male modern detectorist, olive bucket hat headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-bob.jpg"
+  },
+  {
+    "name": "det-brousse",
+    "label": "Maya Farfouille",
+    "s": "Southeast Asian female detectorist, bush hat headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-brousse.jpg"
+  },
+  {
+    "name": "det-cire",
+    "label": "Gus Sous-la-Pluie",
+    "s": "Black male detectorist, yellow raincoat hood rain drops headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-cire.jpg"
+  },
+  {
+    "name": "det-papy",
+    "label": "Papy Pépite",
+    "s": "elder Chinese male detectorist, tweed flat cap vintage headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-papy.jpg"
+  },
+  {
+    "name": "det-frontale",
+    "label": "Lucie Luciole",
+    "s": "Arab female detectorist, baseball cap lit headlamp headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-frontale.jpg"
+  },
+  {
+    "name": "templier",
+    "label": "Sire Trouvaille",
+    "s": "Black Templar knight, raised steel visor visible face, white cloak red cross",
+    "kind": "avatars",
+    "fichier": "avatars/templier.jpg"
+  },
+  {
+    "name": "celte",
+    "label": "Brunehilde la Fouine",
+    "s": "European Celtic warrior woman, engraved bronze helmet gold torc",
+    "kind": "avatars",
+    "fichier": "avatars/celte.jpg"
+  },
+  {
+    "name": "hussard",
+    "label": "Hector Plumet",
+    "s": "European hussar, fur colback red plume golden cords",
+    "kind": "avatars",
+    "fichier": "avatars/hussard.jpg"
+  },
+  {
+    "name": "det-chapeau",
+    "label": "Mamie Jackpot",
+    "s": "elder Indian female detectorist, broad brim hat headphones",
+    "kind": "avatars",
+    "fichier": "avatars/det-chapeau.jpg"
+  },
+  {
+    "name": "fibule-aucissa",
+    "label": "Fibule aucissa",
+    "s": "Aucissa bow fibula brass hinged pin",
+    "kind": "objets",
+    "fichier": "objets/fibule-aucissa.jpg"
+  },
+  {
+    "name": "fibule-trompette",
+    "label": "Fibule trompette",
+    "s": "trumpet brooch bronze",
+    "kind": "objets",
+    "fichier": "objets/fibule-trompette.jpg"
+  },
+  {
+    "name": "fibule-genou",
+    "label": "Fibule genou",
+    "s": "knee fibula bronze spring",
+    "kind": "objets",
+    "fichier": "objets/fibule-genou.jpg"
+  },
+  {
+    "name": "fibule-emaillee",
+    "label": "Fibule emaillee",
+    "s": "disc fibula red blue geometric enamel bronze",
+    "kind": "objets",
+    "fichier": "objets/fibule-emaillee.jpg"
+  },
+  {
+    "name": "fibule-cheval",
+    "label": "Fibule cheval",
+    "s": "horse shaped bronze plate fibula",
+    "kind": "objets",
+    "fichier": "objets/fibule-cheval.jpg"
+  },
+  {
+    "name": "fibule-poisson",
+    "label": "Fibule poisson",
+    "s": "fish shaped enamel bronze fibula",
+    "kind": "objets",
+    "fichier": "objets/fibule-poisson.jpg"
+  },
+  {
+    "name": "fibule-peltiforme",
+    "label": "Fibule peltiforme",
+    "s": "pelta shaped bronze brooch",
+    "kind": "objets",
+    "fichier": "objets/fibule-peltiforme.jpg"
+  },
+  {
+    "name": "fibule-arbalete",
+    "label": "Fibule arbalete",
+    "s": "late Roman crossbow fibula gilded bronze onion knobs",
+    "kind": "objets",
+    "fichier": "objets/fibule-arbalete.jpg"
+  },
+  {
+    "name": "lampe-terre-cuite",
+    "label": "Lampe terre cuite",
+    "s": "terracotta oil lamp floral discus",
+    "kind": "objets",
+    "fichier": "objets/lampe-terre-cuite.jpg"
+  },
+  {
+    "name": "lampe-bronze",
+    "label": "Lampe bronze",
+    "s": "bronze oil lamp loop handle",
+    "kind": "objets",
+    "fichier": "objets/lampe-bronze.jpg"
+  },
+  {
+    "name": "lampe-volutes",
+    "label": "Lampe volutes",
+    "s": "terracotta volute oil lamp",
+    "kind": "objets",
+    "fichier": "objets/lampe-volutes.jpg"
+  },
+  {
+    "name": "lampe-suspendue",
+    "label": "Lampe suspendue",
+    "s": "bronze hanging oil lamp three suspension chains",
+    "kind": "objets",
+    "fichier": "objets/lampe-suspendue.jpg"
+  },
+  {
+    "name": "bague-intaille",
+    "label": "Bague intaille",
+    "s": "gold carnelian intaglio signet ring",
+    "kind": "objets",
+    "fichier": "objets/bague-intaille.jpg"
+  },
+  {
+    "name": "bague-cle",
+    "label": "Bague cle",
+    "s": "bronze key ring with projecting toothed bit",
+    "kind": "objets",
+    "fichier": "objets/bague-cle.jpg"
+  },
+  {
+    "name": "bague-serpent",
+    "label": "Bague serpent",
+    "s": "coiled gold snake ring",
+    "kind": "objets",
+    "fichier": "objets/bague-serpent.jpg"
+  },
+  {
+    "name": "bague-bronze",
+    "label": "Bague bronze",
+    "s": "bronze signet ring",
+    "kind": "objets",
+    "fichier": "objets/bague-bronze.jpg"
+  },
+  {
+    "name": "bague-niccolo",
+    "label": "Bague niccolo",
+    "s": "gold ring blue layered nicolo stone",
+    "kind": "objets",
+    "fichier": "objets/bague-niccolo.jpg"
+  },
+  {
+    "name": "bague-argent",
+    "label": "Bague argent",
+    "s": "silver garnet ring",
+    "kind": "objets",
+    "fichier": "objets/bague-argent.jpg"
+  },
+  {
+    "name": "cle-bronze",
+    "label": "Cle bronze",
+    "s": "bronze lift key angular toothed bit",
+    "kind": "objets",
+    "fichier": "objets/cle-bronze.jpg"
+  },
+  {
+    "name": "cle-fer",
+    "label": "Cle fer",
+    "s": "iron slide lock key",
+    "kind": "objets",
+    "fichier": "objets/cle-fer.jpg"
+  },
+  {
+    "name": "cle-coffret",
+    "label": "Cle coffret",
+    "s": "small bronze casket key round loop",
+    "kind": "objets",
+    "fichier": "objets/cle-coffret.jpg"
+  },
+  {
+    "name": "cadenas",
+    "label": "Cadenas",
+    "s": "bronze padlock iron bolt",
+    "kind": "objets",
+    "fichier": "objets/cadenas.jpg"
+  },
+  {
+    "name": "miroir",
+    "label": "Miroir",
+    "s": "bronze hand mirror decorated handle",
+    "kind": "objets",
+    "fichier": "objets/miroir.jpg"
+  },
+  {
+    "name": "peigne",
+    "label": "Peigne",
+    "s": "bone double sided comb",
+    "kind": "objets",
+    "fichier": "objets/peigne.jpg"
+  },
+  {
+    "name": "epingle-cheveux",
+    "label": "Epingle cheveux",
+    "s": "carved bone hairpin",
+    "kind": "objets",
+    "fichier": "objets/epingle-cheveux.jpg"
+  },
+  {
+    "name": "pince-epiler",
+    "label": "Pince epiler",
+    "s": "bronze tweezers",
+    "kind": "objets",
+    "fichier": "objets/pince-epiler.jpg"
+  },
+  {
+    "name": "spatule-cosmetique",
+    "label": "Spatule cosmetique",
+    "s": "bronze cosmetic spatula",
+    "kind": "objets",
+    "fichier": "objets/spatule-cosmetique.jpg"
+  },
+  {
+    "name": "flacon-parfum",
+    "label": "Flacon parfum",
+    "s": "pale blue glass unguentarium perfume bottle",
+    "kind": "objets",
+    "fichier": "objets/flacon-parfum.jpg"
+  },
+  {
+    "name": "aryballe",
+    "label": "Aryballe",
+    "s": "blue green glass spherical bath oil flask two handles",
+    "kind": "objets",
+    "fichier": "objets/aryballe.jpg"
+  },
+  {
+    "name": "strigile",
+    "label": "Strigile",
+    "s": "bronze strigil curved body scraper",
+    "kind": "objets",
+    "fichier": "objets/strigile.jpg"
+  },
+  {
+    "name": "cuillere",
+    "label": "Cuillere",
+    "s": "silver cochlear spoon pointed handle",
+    "kind": "objets",
+    "fichier": "objets/cuillere.jpg"
+  },
+  {
+    "name": "louche",
+    "label": "Louche",
+    "s": "bronze ladle hooked handle",
+    "kind": "objets",
+    "fichier": "objets/louche.jpg"
+  },
+  {
+    "name": "passoire",
+    "label": "Passoire",
+    "s": "bronze wine strainer perforated bowl",
+    "kind": "objets",
+    "fichier": "objets/passoire.jpg"
+  },
+  {
+    "name": "patera",
+    "label": "Patera",
+    "s": "bronze patera shallow libation pan handle",
+    "kind": "objets",
+    "fichier": "objets/patera.jpg"
+  },
+  {
+    "name": "gobelet-argent",
+    "label": "Gobelet argent",
+    "s": "silver drinking cup botanical relief",
+    "kind": "objets",
+    "fichier": "objets/gobelet-argent.jpg"
+  },
+  {
+    "name": "bol-sigillee",
+    "label": "Bol sigillee",
+    "s": "red terra sigillata bowl molded relief",
+    "kind": "objets",
+    "fichier": "objets/bol-sigillee.jpg"
+  },
+  {
+    "name": "cruche",
+    "label": "Cruche",
+    "s": "bronze trefoil jug",
+    "kind": "objets",
+    "fichier": "objets/cruche.jpg"
+  },
+  {
+    "name": "amphore",
+    "label": "Amphore",
+    "s": "terracotta two handled pointed transport amphora",
+    "kind": "objets",
+    "fichier": "objets/amphore.jpg"
+  },
+  {
+    "name": "assiette",
+    "label": "Assiette",
+    "s": "red terra sigillata plate",
+    "kind": "objets",
+    "fichier": "objets/assiette.jpg"
+  },
+  {
+    "name": "mortier",
+    "label": "Mortier",
+    "s": "ceramic mortarium with pouring spout",
+    "kind": "objets",
+    "fichier": "objets/mortier.jpg"
+  },
+  {
+    "name": "stylet",
+    "label": "Stylet",
+    "s": "bronze writing stylus pointed and flat ends",
+    "kind": "objets",
+    "fichier": "objets/stylet.jpg"
+  },
+  {
+    "name": "tablette-cire",
+    "label": "Tablette cire",
+    "s": "hinged wooden dark wax writing tablet no writing",
+    "kind": "objets",
+    "fichier": "objets/tablette-cire.jpg"
+  },
+  {
+    "name": "encrier",
+    "label": "Encrier",
+    "s": "bronze inkwell lid",
+    "kind": "objets",
+    "fichier": "objets/encrier.jpg"
+  },
+  {
+    "name": "de-jeu",
+    "label": "De jeu",
+    "s": "bone gaming die drilled pips",
+    "kind": "objets",
+    "fichier": "objets/de-jeu.jpg"
+  },
+  {
+    "name": "jetons",
+    "label": "Jetons",
+    "s": "small group amber blue glass gaming counters",
+    "kind": "objets",
+    "fichier": "objets/jetons.jpg"
+  },
+  {
+    "name": "balance",
+    "label": "Balance",
+    "s": "bronze steelyard balance hook sliding weight",
+    "kind": "objets",
+    "fichier": "objets/balance.jpg"
+  },
+  {
+    "name": "poids",
+    "label": "Poids",
+    "s": "bronze balance weight classical female bust",
+    "kind": "objets",
+    "fichier": "objets/poids.jpg"
+  },
+  {
+    "name": "clochette",
+    "label": "Clochette",
+    "s": "bronze bell clapper loop",
+    "kind": "objets",
+    "fichier": "objets/clochette.jpg"
+  },
+  {
+    "name": "boucle-ceinture",
+    "label": "Boucle ceinture",
+    "s": "oval bronze belt buckle tongue",
+    "kind": "objets",
+    "fichier": "objets/boucle-ceinture.jpg"
+  },
+  {
+    "name": "bulla",
+    "label": "Bulla",
+    "s": "gold lenticular bulla pendant",
+    "kind": "objets",
+    "fichier": "objets/bulla.jpg"
+  },
+  {
+    "name": "bijou-intaille-mars",
+    "label": "Bague en or, intaille de Mars",
+    "s": "Roman gold signet ring, exquisite deep red carnelian intaglio with incised Mars figure, visible recessed engraved lines",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-intaille-mars.jpg"
+  },
+  {
+    "name": "bijou-intaille-athena",
+    "label": "Intaille d’Athéna sur améthyste",
+    "s": "Roman gold ring with large polished purple amethyst intaglio of Athena, recessed carving",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-intaille-athena.jpg"
+  },
+  {
+    "name": "bijou-intaille-portrait",
+    "label": "Intaille impériale sur nicolo",
+    "s": "Roman gold signet ring with blue layered nicolo intaglio profile portrait",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-intaille-portrait.jpg"
+  },
+  {
+    "name": "bijou-camee",
+    "label": "Camée en sardonyx",
+    "s": "Roman gold pendant framing an exceptional white on brown sardonyx cameo classical woman's profile",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-camee.jpg"
+  },
+  {
+    "name": "bijou-collier-emeraudes",
+    "label": "Collier d’or et d’émeraudes",
+    "s": "Roman gold necklace with natural green emerald polished beads, elegant articulated chain",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-collier-emeraudes.jpg"
+  },
+  {
+    "name": "bijou-boucles-perles",
+    "label": "Boucles d’or et de perles",
+    "s": "pair of exquisite historically plausible Roman gold earrings with pearl pendants and small emeralds",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-boucles-perles.jpg"
+  },
+  {
+    "name": "bijou-bracelet-serpent",
+    "label": "Bracelet serpent en or",
+    "s": "museum quality Roman solid gold coiled snake bracelet, fine scales and garnet eyes",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-bracelet-serpent.jpg"
+  },
+  {
+    "name": "bijou-grenat",
+    "label": "Bague d’or et grenat",
+    "s": "Roman heavy gold ring, large polished deep red garnet cabochon, engraved shoulders",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-grenat.jpg"
+  },
+  {
+    "name": "bijou-saphir",
+    "label": "Bague d’or et saphir",
+    "s": "Roman gold ring with precious polished blue sapphire oval gemstone, plausible ancient setting, no modern brilliant cut",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-saphir.jpg"
+  },
+  {
+    "name": "bijou-cristal",
+    "label": "Cristal de roche gravé",
+    "s": "exceptional Roman carved rock crystal intaglio gem in oval gold pendant, fine recessed classical eagle motif",
+    "kind": "prestige",
+    "fichier": "prestige/bijou-cristal.jpg"
+  },
+  {
+    "name": "monnaie-aureus-auguste",
+    "label": "Aureus d’Auguste",
+    "s": "Roman gold aureus of Augustus, beautiful realistic numismatic obverse, laureate profile, crisp struck relief, authentic irregular flan",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-aureus-auguste.jpg"
+  },
+  {
+    "name": "monnaie-aureus-trajan",
+    "label": "Aureus de Trajan",
+    "s": "Roman gold aureus of Trajan, exceptional beautiful sharp portrait obverse, authentic struck ancient coin",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-aureus-trajan.jpg"
+  },
+  {
+    "name": "monnaie-aureus-hadrien",
+    "label": "Aureus d’Hadrien",
+    "s": "Roman gold aureus of Hadrian, bearded imperial portrait, realistic exquisite struck relief",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-aureus-hadrien.jpg"
+  },
+  {
+    "name": "monnaie-aureus-marc-aurele",
+    "label": "Aureus de Marc Aurèle",
+    "s": "Roman gold aureus of Marcus Aurelius, curly beard portrait obverse, excellent preservation",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-aureus-marc-aurele.jpg"
+  },
+  {
+    "name": "monnaie-solidus-constantin",
+    "label": "Solidus de Constantin",
+    "s": "Roman gold solidus of Constantine, diademed profile portrait obverse, delicate striking",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-solidus-constantin.jpg"
+  },
+  {
+    "name": "monnaie-denier-cesar",
+    "label": "Denier à l’éléphant",
+    "s": "Roman silver denarius of Julius Caesar, elephant trampling serpent on reverse, exquisite ancient silver coin",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-denier-cesar.jpg"
+  },
+  {
+    "name": "monnaie-denier-auguste",
+    "label": "Denier d’Auguste",
+    "s": "Roman silver denarius of Augustus, classical portrait obverse, crisp relief subtle warm patina",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-denier-auguste.jpg"
+  },
+  {
+    "name": "monnaie-denier-hadrien",
+    "label": "Denier d’Hadrien",
+    "s": "Roman silver denarius of Hadrian, refined bearded portrait obverse, subtle silver patina",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-denier-hadrien.jpg"
+  },
+  {
+    "name": "monnaie-denier-marc-aurele",
+    "label": "Denier de Marc Aurèle",
+    "s": "Roman silver denarius of Marcus Aurelius, magnificent curly bearded portrait obverse",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-denier-marc-aurele.jpg"
+  },
+  {
+    "name": "monnaie-denier-septime",
+    "label": "Denier de Septime Sévère",
+    "s": "Roman silver denarius of Septimius Severus, detailed curly hair and beard portrait obverse",
+    "kind": "prestige",
+    "fichier": "prestige/monnaie-denier-septime.jpg"
+  },
+  {
+    "name": "viking",
+    "label": "Björn Bonne-Pioche",
+    "kind": "avatars",
+    "fichier": "avatars/viking.jpg"
+  }
+]
