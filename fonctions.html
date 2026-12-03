@@ -1,11 +1,22 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toutes les fonctions — Metal Track</title><meta name="description" content="Les cartes, le carnet, les outils et les fonctions de Metal Track en détail."><link rel="canonical" href="https://metaltrack.fr/fonctions.html"><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toutes les fonctions — Metal Track</title><meta name="description" content="Toutes les fonctions de Metal Track avec les vrais écrans de l’appli : cartes, relief LiDAR, trace, carnet de trouvailles, outils, amis, forum et rallyes."><link rel="canonical" href="https://metaltrack.fr/fonctions.html"><meta property="og:title" content="Toutes les fonctions — Metal Track"><meta property="og:description" content="Toutes les fonctions de Metal Track avec les vrais écrans de l’appli : cartes, relief LiDAR, trace, carnet de trouvailles, outils, amis, forum et rallyes."><meta property="og:image" content="https://metaltrack.fr/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="679"><meta property="og:url" content="https://metaltrack.fr/fonctions.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#11161C"><script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='jour'&&t!=='nuit')t=matchMedia('(prefers-color-scheme: light)').matches?'jour':'nuit';document.documentElement.dataset.theme=t})()</script><style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(polices/Inter-Regular.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(polices/Inter-SemiBold.woff2) format('woff2')}
 @font-face{font-family:'Inter Display';font-weight:800;font-display:swap;src:url(polices/InterDisplay-ExtraBold.woff2) format('woff2')}
 @font-face{font-family:'Inter Display';font-weight:900;font-display:swap;src:url(polices/InterDisplay-Black.woff2) format('woff2')}
 
-:root{--noir:#07090C;--noir2:#0C1015;--carte:#10151C;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;
-  --or:#E3B86A;--or-vif:#F6D79A;--fluo:#39FF14}
+/* JOUR et NUIT (Bloo, 03/12 : « trop dark », « une version nuit et jour ») : sable clair ou bleu nuit, au choix du
+   bouton de la barre, sinon selon l'appareil. La barre, le grand visuel, le curseur des cartes, les vidéos et l'appel
+   restent sombres dans les deux : ils sont posés sur une photo ou une vidéo. */
+:root{--noir:#121A22;--noir2:#18222D;--carte:#1F2B38;--fin:#121A22;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--ombre:rgba(0,0,0,.6);--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);--fluo:#39FF14}
+:root[data-theme=jour]{--noir:#F3EDE1;--noir2:#EAE2D2;--carte:#FFFDF8;--fin:#11161C;--trait:rgba(30,26,20,.12);--texte:#1E1A14;--doux:#5F574A;--clair:#3A342B;--or:#8A5D12;--or-vif:#7A520A;--encre:30,26,20;--ombre:rgba(70,50,20,.22);--or-degrade:linear-gradient(100deg,#B98424,#8A5D12 55%,#6A4407)}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--noir:#F3EDE1;--noir2:#EAE2D2;--carte:#FFFDF8;--fin:#11161C;--trait:rgba(30,26,20,.12);--texte:#1E1A14;--doux:#5F574A;--clair:#3A342B;--or:#8A5D12;--or-vif:#7A520A;--encre:30,26,20;--ombre:rgba(70,50,20,.22);--or-degrade:linear-gradient(100deg,#B98424,#8A5D12 55%,#6A4407)}}
+.barre,.hero,.compare,.appel,.film-large,.cadre-video{color:var(--texte);--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A)}
+.theme{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#F2EFE8;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:background .2s}
+.theme:hover{background:rgba(255,255,255,.16)}
+.theme svg{width:20px;height:20px}
+.theme .soleil,:root[data-theme=jour] .theme .lune{display:none}
+:root[data-theme=jour] .theme .soleil{display:block}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--noir);color:var(--texte);font:17px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -13,16 +24,16 @@ a{color:var(--or)}
 img{max-width:100%}
 .largeur{max-width:1160px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
-.or{background:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.or{background:var(--or-degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* la barre du haut */
 .barre{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;
   transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
 .barre.pleine{background:rgba(7,9,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
-.marque{display:flex;align-items:center;gap:10px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto;white-space:nowrap}
+.marque{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto;white-space:nowrap}
 .marque img{width:38px;height:38px;border-radius:10px}
 .barre .liens{display:none;gap:22px}
-.barre .liens a{color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
+.barre .liens a{display:inline-flex;align-items:center;min-height:44px;color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
 .barre .liens a:hover{opacity:1;color:var(--or-vif)}
 
 /* les boutons */
@@ -31,8 +42,8 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .bouton:active{transform:scale(.97)}
 .bouton.dore{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;box-shadow:0 0 0 1px rgba(246,215,154,.6),0 10px 34px rgba(227,184,106,.32)}
 .bouton.dore:hover{box-shadow:0 0 0 1px rgba(246,215,154,.9),0 14px 48px rgba(227,184,106,.5);transform:translateY(-2px)}
-.bouton.verre{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.bouton.verre:hover{background:rgba(255,255,255,.14)}
+.bouton.verre{background:rgba(var(--encre),.08);color:var(--texte);border:1px solid rgba(var(--encre),.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bouton.verre:hover{background:rgba(var(--encre),.14)}
 .bouton.petit{min-height:44px;padding:10px 18px;font-size:15px;white-space:nowrap}
 .court{display:none}
 .bouton.grand{min-height:60px;padding:18px 34px;font-size:20px}
@@ -41,7 +52,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .hero{position:relative;min-height:max(100svh,620px);display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
 .hero .fond{position:absolute;inset:0;z-index:-3;background:#07090C url(fond-vertical.jpg) center 60%/cover no-repeat}
 .hero .voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.45) 26%,
-  rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,#07090C 100%)}
+  rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,var(--fin) 100%)}
 /* le rond en pointillé vert fluo des repères de l'appli, posé au sol autour de la tête du détecteur */
 .repere{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;display:none}
 .repere.place{display:block}
@@ -49,7 +60,6 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .repere .trait{fill:rgba(57,255,20,.07);stroke:var(--fluo);stroke-width:3.5;stroke-dasharray:11 9;animation:avance 1.8s linear infinite}
 @keyframes avance{to{stroke-dashoffset:-40}}
 @keyframes tourne{to{transform:rotate(360deg)}}
-.hero .dedans{width:100%;max-width:1160px;margin:0 auto;padding:92px 16px 46px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .puce{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(7,9,12,.55);
   border:1px solid rgba(227,184,106,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .point{width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none;animation:tourne 8s linear infinite}
@@ -57,7 +67,6 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .hero .sous{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:0 0 4px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
 .hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
-.hero .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
 
 /* les sections */
 .bloc{padding:72px 0}
@@ -72,7 +81,7 @@ section[id]{scroll-margin-top:64px}
 
 /* les téléphones : les vrais écrans de l'appli */
 .tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
-  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
+  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px var(--ombre)}
 .tel img{display:block;width:100%;height:100%;object-fit:cover}
 .defile img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .defile img.actif{opacity:1}
@@ -82,10 +91,10 @@ section[id]{scroll-margin-top:64px}
 .onglets{display:flex;gap:10px;margin:28px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 .onglets::-webkit-scrollbar{display:none}
 .onglets button{flex:none;white-space:nowrap;font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
-  color:var(--texte);background:rgba(255,255,255,.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
+  color:var(--texte);background:rgba(var(--encre),.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
 .onglets button[aria-selected=true]{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;border-color:#E3B86A;box-shadow:0 0 22px rgba(227,184,106,.35)}
 .compare{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
-  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1);touch-action:pan-y;--pos:50%}
+  box-shadow:0 40px 120px var(--ombre),0 0 0 1px rgba(227,184,106,.1);touch-action:pan-y;--pos:50%}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .compare .dessus{clip-path:inset(0 0 0 var(--pos))}
 .compare .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--or);
@@ -99,7 +108,7 @@ section[id]{scroll-margin-top:64px}
 .etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
 .explique{margin:0 0 18px;padding:14px 18px;border:1px solid rgba(227,184,106,.35);border-left:4px solid var(--or);border-radius:14px;background:rgba(227,184,106,.06);color:var(--texte);font-size:16.5px;line-height:1.6;max-width:860px}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
-.aussi{margin:22px 0 0;color:#DCD7CC;font-size:16px}
+.aussi{margin:22px 0 0;color:var(--clair);font-size:16px}
 .aussi b{color:var(--or-vif);font-weight:600}
 
 /* une sortie, en trois temps */
@@ -117,7 +126,7 @@ section[id]{scroll-margin-top:64px}
 .fonction{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;background:var(--carte);border:1px solid var(--trait);
   border-radius:28px;padding:18px;transition:border-color .3s}
 .fonction:hover{border-color:rgba(227,184,106,.45)}
-.fonction .tel{width:min(66vw,270px);justify-self:center;border-radius:22px;box-shadow:0 0 0 3px #0B0F14,0 0 0 4px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.55)}
+.fonction .tel{width:min(66vw,270px);justify-self:center;border-radius:22px;box-shadow:0 0 0 3px #0B0F14,0 0 0 4px rgba(255,255,255,.07),0 18px 40px var(--ombre)}
 .fonction h3{font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;margin:4px 0 8px}
 .fonction p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
 .points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
@@ -131,7 +140,7 @@ section[id]{scroll-margin-top:64px}
 
 /* les vidéos */
 .film-large{position:relative;margin:36px -16px 0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
-  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(227,184,106,.1)}
+  box-shadow:0 40px 120px var(--ombre),0 0 0 1px rgba(227,184,106,.1)}
 .cadre-video{position:relative;width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:480/854;
   border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
 .film-large video,.cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
@@ -139,21 +148,15 @@ section[id]{scroll-margin-top:64px}
   background:rgba(7,9,12,.62);color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .son[aria-pressed=true]{border-color:var(--or);color:var(--or-vif)}
 .avantapres{display:grid;gap:30px;align-items:center;margin-top:56px}
-.avantapres h3.grand{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
-.duo{display:grid;gap:12px}
-.duo div{border-radius:20px;padding:18px 20px;border:1px solid var(--trait);background:var(--carte)}
-.duo .avec{border-color:rgba(227,184,106,.45);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
-.duo h4{font:800 18px/1.2 'Inter Display',Inter,sans-serif;margin:0 0 6px}
-.duo .sans h4{color:var(--doux)}.duo .avec h4{color:var(--or-vif)}
-.duo p{margin:0;color:var(--doux)}
+.avantapres .grand{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
 .mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
 
 /* bon à savoir : trois engagements, puis les questions */
 .engagements{display:grid;gap:14px;margin:36px 0 0}
-.engagements div{border:1px solid var(--trait);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-radius:24px;padding:24px}
+.engagements div{border:1px solid var(--trait);background:linear-gradient(160deg,rgba(var(--encre),.05),rgba(var(--encre),.015));border-radius:24px;padding:24px}
 .engagements .loi{border-color:rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
 .engagements h3{font-weight:800;font-size:21px;color:var(--or-vif);margin:0 0 8px}
-.engagements p{margin:0 0 8px;color:#DCD7CC;font-size:16px;line-height:1.55}
+.engagements p{margin:0 0 8px;color:var(--clair);font-size:16px;line-height:1.55}
 .engagements .petit{font-size:14px;color:var(--doux);margin:0}
 .questions{margin-top:36px;border-top:1px solid var(--trait)}
 .questions details{border-bottom:1px solid var(--trait)}
@@ -167,11 +170,10 @@ section[id]{scroll-margin-top:64px}
 .toutes .points{margin:0 0 20px}
 .toutes .nb{margin-left:auto;margin-right:4px;font:600 14px/1 Inter,sans-serif;color:var(--doux)}
 
-/* l'appel, sur la vidéo du lever du soleil */
+/* l'appel : devenir testeur */
 .appel{position:relative;text-align:center;padding:84px 0 72px;overflow:hidden;isolation:isolate;border-top:1px solid var(--trait)}
-.appel .film-fond{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.5}
 .appel::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,#07090C 0%,rgba(7,9,12,.55) 30%,rgba(7,9,12,.7) 70%,#07090C 100%)}
+  background:linear-gradient(180deg,var(--fin) 0%,rgba(7,9,12,.55) 30%,rgba(7,9,12,.7) 70%,var(--fin) 100%)}
 .appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 .appel p{max-width:640px;margin:0 auto 14px;color:#E6E1D7}
 .appel .titre{justify-content:center}
@@ -197,10 +199,11 @@ section[id]{scroll-margin-top:64px}
 .etat.erreur{color:#FFB4A8}
 .appel .petit a{color:var(--doux)}
 .appel .petit{font-size:14px;color:var(--doux)}
-.appel .mention{position:absolute;right:16px;bottom:10px;margin:0;font-size:11px;color:rgba(242,239,232,.5)}
 
 .credits{font-size:12px;color:var(--doux);text-align:center;padding:0 16px 10px}
 .accueil footer{max-width:1160px;margin:0 auto;padding:18px 16px 34px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+.accueil footer a{display:inline-block;padding:12px 0}
+.intro-details > a{display:inline-block;padding:12px 0}
 
 /* l'apparition au défilement */
 .js .revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -229,8 +232,7 @@ section[id]{scroll-margin-top:64px}
   .hero .fond{background-image:url(fond-paysage.jpg);background-position:30% center}
   .hero h1{font-size:clamp(56px,7.4vw,98px)}
   .hero .voile{background:linear-gradient(90deg,rgba(7,9,12,.94) 0%,rgba(7,9,12,.72) 36%,rgba(7,9,12,.1) 60%,rgba(7,9,12,0) 72%),
-    linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,#07090C 100%)}
-  .hero .dedans{justify-content:center;padding-top:120px;padding-bottom:80px}
+    linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,var(--fin) 100%)}
   .hero .bas{margin-top:10px}
   .compare{aspect-ratio:16/9;max-height:80vh}
   .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;overflow:visible;margin:60px 0 0;padding:0}
@@ -249,12 +251,12 @@ section[id]{scroll-margin-top:64px}
   .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
   .film-large{margin:36px 0 0;border-radius:28px}
 }
-.intro-details{padding:100px 16px 30px;max-width:1160px;margin:auto}.collection-apercu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:460px;width:100%}.collection-apercu img{display:block;width:100%;height:auto;border-radius:16px}</style></head><body><nav class="barre pleine" id="barre"><a class="marque" href="/">Metal Track</a><a class="bouton dore petit" href="/#testeur">Rejoindre le test</a></nav><header class="intro-details"><a href="/">Retour à l’accueil</a><h1>Toutes les fonctions</h1><p>Les usages en détail, avec les vrais écrans de l’application.</p></header><section class="bloc" id="tour"><div class="largeur">
+.intro-details{padding:100px 16px 30px;max-width:1160px;margin:auto}.collection-apercu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:460px;width:100%}.collection-apercu img{display:block;width:100%;height:auto;border-radius:16px}</style></head><body class="accueil"><nav class="barre pleine" id="barre" aria-label="Navigation"><a class="marque" href="/">Metal Track</a><button class="theme" id="theme" type="button" aria-label="Passer en mode jour"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><a class="bouton dore petit" href="/#testeur"><span class="long">Rejoindre le test</span><span class="court">Tester</span></a></nav><main id="contenu"><header class="intro-details"><a href="/">Retour à l’accueil</a><h1>Toutes les fonctions</h1><p>Les usages en détail, avec les vrais écrans de l’application.</p></header><section class="bloc" id="tour"><div class="largeur">
 <div class="avantapres">
 <div class="cadre-video revele"><video controls src="film-fonctions.mp4" poster="film-fonctions.jpg" width="480" height="854" playsinline preload="none"
 aria-label="Film d’illustration : le tour des fonctions, chaque passage titré — préparer la sortie, relief LiDAR, cartes de Cassini et d’état-major, Plan IGN, voies romaines, patrimoine, cadastre, trace et zone du rallye, amis en direct, trouvailles"></video></div>
 <div class="revele">
-<h3 class="grand">Le tour de l’appli<br><span class="or">en 50 secondes.</span></h3>
+<h2 class="grand">Le tour de l’appli<br><span class="or">en 50 secondes.</span></h2>
 <ul class="points">
 <li>Préparer la sortie : coucher du soleil, saison, terre remuée</li>
 <li>Relief LiDAR, infrarouge, cartes de Cassini et d’état-major, Plan IGN</li>
@@ -294,12 +296,7 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
 <article class="fonction revele"><div class="tel"><img src="ecrans/rallye.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"></div><div class="mots"><h3>Les rallyes</h3><p>Une zone tracée sur la carte, une heure de début et de fin : chacun compte ses pièces.</p><ul class="points"><li>La zone tracée coin par coin, ou un cercle autour de vous</li><li>Les monnaies trouvées dans la zone, pendant la sortie, comptées seules ; « − / + Pièce » pour corriger</li><li>Sortir de la zone est signalé</li><li>Le classement en direct, les amis invités par message</li></ul></div></article>
 <article class="fonction revele"><div class="tel"><img src="ecrans/amis.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : l’écran des amis"></div><div class="mots"><h3>Les amis</h3><p>Un code à six signes pour s’ajouter, puis on s’écrit.</p><ul class="points"><li>Messages, et envoi d’un repère, d’une trouvaille ou d’une trace</li><li>La position de chacun pendant la sortie, seulement si vous l’avez allumée, effacée à la fin</li><li>Le pseudo et la tête choisie : jamais votre nom</li></ul></div></article>
 <article class="fonction revele"><div class="tel"><img src="ecrans/forum.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le sommaire du forum"></div><div class="mots"><h3>Le forum</h3><p>Entre détectoristes, par rubriques, avec une recherche dans tout le forum.</p><ul class="points"><li>Identification, Mes plus belles trouvailles, matériel, sorties et rallyes, règles</li><li>« Demander au forum » depuis une trouvaille, photos comprises</li><li>Les photos partent sans leur position GPS ; jamais de coordonnées de coin</li><li>Bonne réponse, sujet résolu, sujets suivis, message signalé</li></ul></div></article>
-<article class="fonction revele"><div class="collection-apercu" aria-label="Aperçu des nouveaux avatars">
-<a href="collection/#avatars"><img src="collection/avatars/legionnaire.jpg" width="768" height="768" loading="lazy" alt="Marcus Bipus, légionnaire"></a>
-<a href="collection/#avatars"><img src="collection/avatars/reine.jpg" width="768" height="768" loading="lazy" alt="Reine Fouinette"></a>
-<a href="collection/#avatars"><img src="collection/avatars/ecuyer.jpg" width="768" height="768" loading="lazy" alt="Hugo du Casque, écuyer"></a>
-<a href="collection/#avatars"><img src="collection/avatars/det-papy.jpg" width="768" height="768" loading="lazy" alt="Papy Pépite, détectoriste"></a>
-</div><div class="mots"><h3>Des têtes de caractère</h3><p>Découvrez la nouvelle collection de 42 portraits : Marcus Bipus, Reine Fouinette, Papy Pépite…</p><ul class="points"><li>Des personnages de toutes les époques et des origines variées</li><li>Des visages adultes, tournés vers la gauche, sur fond noir</li><li>70 objets, bijoux et monnaies inspirés de l’Antiquité à découvrir aussi</li></ul><a class="bouton verre" href="collection/">Voir toute la collection</a></div></article>
+<article class="fonction revele"><div class="collection-apercu" aria-label="Quelques avatars"><a href="collection/#legionnaire"><img src="collection/mini/legionnaire.jpg" width="384" height="384" loading="lazy" alt="Marcus Bipus"></a><a href="collection/#reine"><img src="collection/mini/reine.jpg" width="384" height="384" loading="lazy" alt="Reine Fouinette"></a><a href="collection/#ecuyer"><img src="collection/mini/ecuyer.jpg" width="384" height="384" loading="lazy" alt="Hugo du Casque"></a><a href="collection/#det-papy"><img src="collection/mini/det-papy.jpg" width="384" height="384" loading="lazy" alt="Papy Pépite"></a></div><div class="mots"><h3>Votre avatar</h3><p>52 avatars au choix : 42 portraits de toutes les époques et 10 monnaies romaines.</p><ul class="points"><li>Il s’affiche au forum, chez vos amis et au classement des rallyes</li><li>Il se choisit dans Plus → Compte, ou depuis votre profil du forum</li><li>Sans choix, l’appli vous en donne un, toujours le même</li></ul><a class="bouton verre" href="collection/">Voir tous les avatars</a></div></article>
 <article class="fonction revele"><div class="tel"><img src="ecrans/plus.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : le menu Plus : compte, amis, rallyes, forum, trouvailles, sorties, galerie, sauvegarde, outils"></div><div class="mots"><h3>Et tout le reste</h3><p>Le menu Plus range tout par usage.</p><ul class="points"><li>Compte, sorties, galerie de photos, sauvegarde et export</li><li>Votre détecteur, les packs des autres pays</li><li>Aide, quoi de neuf, signaler un problème</li></ul></div></article>
 </div>
 <p class="exemple">Écrans avec des données d’exemple : pseudos, sujets et positions sont inventés pour la démonstration.</p>
@@ -316,14 +313,27 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
 </div>
 </div></section>
 
-<footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer><script>
+</main><footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="supprimer-mon-compte.html">Supprimer mon compte</a></footer><script>
 (function () {
   var SERVEUR = "https://kbcwxgsktwxkkrrspszc.supabase.co", CLE = "sb_publishable_1OzUVYWXyAZQTavFXFLVgQ_9JB-YQXh";
   var moins = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // La barre se remplit quand on quitte le haut.
   var barre = document.getElementById('barre');
-  function barreSuit() { barre.classList.toggle('pleine', window.scrollY > 40); }
+  // Sans grand visuel dessous (page des fonctions), elle reste pleine : en mode jour, ses liens clairs s'y perdraient.
+  var surPhoto = !!document.getElementById('haut');
+  function barreSuit() { barre.classList.toggle('pleine', !surPhoto || window.scrollY > 40); }
   window.addEventListener('scroll', barreSuit, { passive: true }); barreSuit();
+  // Jour ou nuit : le choix est retenu sur cet appareil (sinon, celui de l'appareil).
+  var bascule = document.getElementById('theme'), racine = document.documentElement;
+  function nommeBascule() { bascule.setAttribute('aria-label', racine.dataset.theme === 'jour' ? 'Passer en mode nuit' : 'Passer en mode jour'); }
+  if (bascule) {
+    nommeBascule();
+    bascule.addEventListener('click', function () {
+      racine.dataset.theme = racine.dataset.theme === 'jour' ? 'nuit' : 'jour';
+      try { localStorage.setItem('theme', racine.dataset.theme); } catch (e) {}
+      nommeBascule();
+    });
+  }
   // Le rond en pointillé autour de la tête du détecteur, posé AU SOL : mesuré sur chaque photo en pixels
   // de l'image, avec ce qui est DEVANT lui (la canne, son câble, la tête du détecteur) découpé par le
   // masque, pour que le rond passe derrière la canne. Puis le calcul du « cover » du fond (même cadrage
@@ -478,15 +488,5 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
       });
     }, { threshold: 0.35 }).observe(v);
   });
-  // Le fond de l'appel (vidéo muette, décorative) : seulement quand il est à l'écran, jamais si l'on a demandé moins d'animations.
-  var fond = document.querySelector('.film-fond');
-  if (fond && !moins && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (vus) {
-      vus.forEach(function (e) {
-        if (e.isIntersecting) { fond.preload = 'auto'; var p = fond.play(); if (p && p.catch) p.catch(function () {}); }
-        else { fond.pause(); }
-      });
-    }, { threshold: 0.1 }).observe(fond);
-  }
 })();
 </script></body></html>

@@ -6,7 +6,8 @@
 <title>Confidentialité — Metal Track</title>
 <meta name="description" content="Politique de confidentialité de l’application Metal Track.">
 <link rel="icon" href="icone.png">
-<link rel="canonical" href="https://metaltrack.fr/confidentialite.html">
+<link rel="canonical" href="https://metaltrack.fr/confidentialite.html"><meta property="og:title" content="Confidentialité — Metal Track"><meta property="og:description" content="Politique de confidentialité de l’application Metal Track."><meta property="og:image" content="https://metaltrack.fr/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="679"><meta property="og:url" content="https://metaltrack.fr/confidentialite.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='jour'&&t!=='nuit')t=matchMedia('(prefers-color-scheme: light)').matches?'jour':'nuit';document.documentElement.dataset.theme=t})()</script>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(polices/Inter-Regular.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(polices/Inter-SemiBold.woff2) format('woff2')}
@@ -14,28 +15,32 @@
 @font-face{font-family:'Inter Display';font-weight:900;font-display:swap;src:url(polices/InterDisplay-Black.woff2) format('woff2')}
 
 :root{--fond:#F4F1EA;--carte:#FFFFFF;--texte:#23272D;--doux:#5E5A52;--or:#8A5D12;--trait:#E6DFD0}
-@media (prefers-color-scheme:dark){:root{--fond:#07090C;--carte:#11161D;--texte:#ECE8E0;--doux:#A39D90;--or:#E3B86A;--trait:#222932}}
+/* le même choix jour / nuit que l'accueil (retenu sur l'appareil, sinon celui de l'appareil) */
+:root[data-theme=nuit]{--fond:#121A22;--carte:#1F2B38;--texte:#ECE8E0;--doux:#A7A194;--or:#E3B86A;--trait:#2A3644}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--fond:#121A22;--carte:#1F2B38;--texte:#ECE8E0;--doux:#A7A194;--or:#E3B86A;--trait:#2A3644}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
 header{display:flex;align-items:center;gap:14px;margin:8px 0 20px}
 header img{width:56px;height:56px;border-radius:12px}
 header a{color:inherit;text-decoration:none}
-header .nom{font:800 22px/1.2 'Inter Display',Inter,sans-serif}
+header .nom{display:inline-flex;align-items:center;min-height:44px;font:800 22px/1.2 'Inter Display',Inter,sans-serif}
 header .sous{color:var(--doux);font-size:14px}
 .carte{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:20px 22px;margin:0 0 16px}
 h1{font:800 30px/1.2 'Inter Display',Inter,sans-serif;margin:4px 0 14px}
 h2{font:800 22px/1.3 'Inter Display',Inter,sans-serif;margin:28px 0 10px;color:var(--or)}
 a{color:var(--or)}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:15px}
+.tableau{overflow-x:auto;margin:0 0 16px}.tableau:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:1px solid var(--trait);padding:8px 10px;text-align:left;vertical-align:top}
 li{margin:4px 0}
 footer{color:var(--doux);font-size:14px;margin-top:28px;border-top:1px solid var(--trait);padding-top:14px}
+footer a{display:inline-block;padding:12px 0}
 </style>
 </head>
 <body>
 <main>
-<header><a href="index.html"><img src="icone.png" alt="" width="56" height="56"></a>
+<header><a href="index.html" tabindex="-1" aria-hidden="true"><img src="icone.png" alt="" width="56" height="56"></a>
 <div><a href="index.html" class="nom">Metal Track</a><div class="sous">La carte et le carnet du détectoriste</div></div></header>
 <div class="carte"><h1>Politique de confidentialité de Metal Track</h1>
 <p>Dernière mise à jour : 3 décembre 2026</p>
@@ -199,7 +204,7 @@ gardé sur notre serveur (§ 5, « Où sont les données »).</p>
 Ces demandes ne contiennent ni votre compte, ni vos trouvailles, ni votre trace.
 Mais, comme toute connexion à Internet, chaque service voit <strong>l'adresse IP</strong> de
 votre téléphone, et ce que vous lui demandez.</p>
-<table>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau 1"><table>
 <thead>
 <tr>
 <th>Service</th>
@@ -299,7 +304,7 @@ votre téléphone, et ce que vous lui demandez.</p>
 <td>votre IP, la zone de carte affichée (découpée en carrés d'environ 1 km)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Quand la carte suit votre position, la zone affichée correspond à l'endroit où
 vous êtes. Ces services ont leurs propres règles de confidentialité ; nous ne
 leur transmettons rien d'autre.</p>
@@ -416,7 +421,7 @@ fonctionner le forum, les amis et les rallyes.</p>
 <p>Metal Track s'adresse aux adultes (18 ans et plus). Elle n'est pas destinée aux
 enfants et ne collecte pas sciemment de données d'enfants.</p>
 <h2>11. Les autorisations Android demandées</h2>
-<table>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau 2"><table>
 <thead>
 <tr>
 <th>Autorisation</th>
@@ -469,7 +474,7 @@ enfants et ne collecte pas sciemment de données d'enfants.</p>
 <td>cartes, sauvegarde, mises à jour</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>L'application n'utilise pas le microphone et ne lit pas vos contacts.</p>
 <h2>12. Mises à jour du code</h2>
 <p>L'application peut recevoir des mises à jour de son code depuis GitHub, sans
