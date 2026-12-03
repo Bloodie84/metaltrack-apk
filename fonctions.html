@@ -74,6 +74,8 @@ section[id]{scroll-margin-top:64px}
 .tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
   border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
 .tel img{display:block;width:100%;height:100%;object-fit:cover}
+.defile img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.defile img.actif{opacity:1}
 
 /* le curseur photo / carte, tout de suite sous le grand visuel */
 .cartes{padding-top:24px}
@@ -95,6 +97,7 @@ section[id]{scroll-margin-top:64px}
 .etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
 .etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
+.explique{margin:16px 0 0;color:#DCD7CC;font-size:16px;line-height:1.6;max-width:760px;min-height:6.4em}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
 .aussi{margin:22px 0 0;color:#DCD7CC;font-size:16px}
 .aussi b{color:var(--or-vif);font-weight:600}
@@ -254,7 +257,7 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
 <h3 class="grand">Le tour de l’appli<br><span class="or">en 50 secondes.</span></h3>
 <ul class="points">
 <li>Préparer la sortie : coucher du soleil, saison, terre remuée</li>
-<li>Relief LiDAR, cartes de Cassini et d’état-major, Plan IGN</li>
+<li>Relief LiDAR, infrarouge, cartes de Cassini et d’état-major, Plan IGN</li>
 <li>Voies romaines et patrimoine autour de vous</li>
 <li>Cadastre : la parcelle et sa mairie</li>
 <li>Votre trace, la zone du rallye, vos amis en direct</li>
@@ -397,6 +400,16 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
     }, { threshold: 0.12 });
     reveles.forEach(function (e) { obs.observe(e); });
   }
+  // L'écran vivant : un vrai écran toutes les 3,5 s (pas d'animation si on l'a demandé, ni onglet caché).
+  var defile = document.getElementById('defile'), defileNom = document.getElementById('defile-nom');
+  if (defile && !moins) {
+    var ecrans = defile.querySelectorAll('img'), n = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      ecrans[n].classList.remove('actif'); n = (n + 1) % ecrans.length; ecrans[n].classList.add('actif');
+      defileNom.textContent = ecrans[n].dataset.nom;
+    }, 3500);
+  }
   // Le curseur photo aérienne / carte, et ses onglets.
   var cmp = document.getElementById('compare');
   if (cmp) {
@@ -409,6 +422,7 @@ aria-label="Film d’illustration : le tour des fonctions, chaque passage titr�
         dessous.src = 'cartes/photo-' + b.dataset.couche + '.jpg';
         dessus.src = 'cartes/' + b.dataset.couche + '.jpg';
         dessus.alt = b.textContent; etiq.textContent = b.textContent;
+        document.getElementById('explique').textContent = b.dataset.explique;
       });
     });
   }

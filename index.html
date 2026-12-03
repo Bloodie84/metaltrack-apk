@@ -83,6 +83,8 @@ section[id]{scroll-margin-top:64px}
 .tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
   border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65)}
 .tel img{display:block;width:100%;height:100%;object-fit:cover}
+.defile img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.defile img.actif{opacity:1}
 
 /* le curseur photo / carte, tout de suite sous le grand visuel */
 .cartes{padding-top:24px}
@@ -104,6 +106,7 @@ section[id]{scroll-margin-top:64px}
 .etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
 .etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
+.explique{margin:16px 0 0;color:#DCD7CC;font-size:16px;line-height:1.6;max-width:760px;min-height:6.4em}
 .credit{font-size:13px;color:var(--doux);margin:12px 0 0}
 .aussi{margin:22px 0 0;color:#DCD7CC;font-size:16px}
 .aussi b{color:var(--or-vif);font-weight:600}
@@ -277,15 +280,15 @@ section[id]{scroll-margin-top:64px}
 <a class="bouton dore petit" href="#testeur"><span class="long">Rejoindre le test</span><span class="court">Tester</span></a>
 </nav>
 
-<section class="hero" id="haut"><div class="fond" role="img" aria-label="Un détectoriste dans un champ, photo d’illustration"></div><div class="voile"></div><svg class="repere" id="repere" aria-hidden="true"><defs><mask id="devant" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><polygon id="canne" fill="#000"/><ellipse id="tete" fill="#000"/></mask></defs><g mask="url(#devant)"><ellipse class="ombre"/><ellipse class="trait"/></g></svg><div class="hero-contenu largeur"><p class="puce"><span class="point"></span>Android · test gratuit · sans publicité</p><h1>Préparez votre sortie.<br>Retrouvez votre passage.<br><span class="or">Gardez vos trouvailles.</span></h1><p class="sous">Les cartes pour préparer. La trace pour suivre votre passage. Le carnet pour retrouver vos découvertes.</p><div class="vrai-ecran"><div class="tel"><img src="ecrans/sortie.jpg" width="600" height="1299" loading="lazy" decoding="async" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"></div><p>Vrai écran de l’appli<br>Données d’exemple</p></div><div class="actions"><a class="bouton dore" href="#testeur">Rejoindre le test gratuit</a><a class="bouton verre" href="#cartes">Essayer les cartes</a></div><p class="note">L’application accompagne votre détecteur de métaux.</p></div></section>
+<section class="hero" id="haut"><div class="fond" role="img" aria-label="Un détectoriste dans un champ, photo d’illustration"></div><div class="voile"></div><svg class="repere" id="repere" aria-hidden="true"><defs><mask id="devant" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><polygon id="canne" fill="#000"/><ellipse id="tete" fill="#000"/></mask></defs><g mask="url(#devant)"><ellipse class="ombre"/><ellipse class="trait"/></g></svg><div class="hero-contenu largeur"><p class="puce"><span class="point"></span>Android · test gratuit · sans publicité</p><h1>Préparez votre sortie.<br>Retrouvez votre passage.<br><span class="or">Gardez vos trouvailles.</span></h1><p class="sous">Les cartes pour préparer. La trace pour suivre votre passage. Le carnet pour retrouver vos découvertes.</p><div class="vrai-ecran"><div class="tel defile" id="defile"><img src="ecrans/sortie.jpg" width="600" height="1299" loading="eager" decoding="async" data-nom="La sortie en cours" class="actif" alt="Capture de l’appli : une sortie en cours : la trace en pointillé orange fluo, la durée, la distance et les trouvailles"><img src="ecrans/calques.jpg" width="600" height="1299" loading="lazy" decoding="async" data-nom="Les calques de la carte" class="" alt="Capture de l’appli : les calques de la carte"><img src="ecrans/trouvaille.jpg" width="600" height="1299" loading="lazy" decoding="async" data-nom="La fiche d’une trouvaille" class="" alt="Capture de l’appli : la fiche d’une trouvaille, un liard de Louis XIV"><img src="ecrans/rallye.jpg" width="600" height="1299" loading="lazy" decoding="async" data-nom="Un rallye entre amis" class="" alt="Capture de l’appli : un rallye : la zone tracée sur la carte et le compteur de pièces"><img src="ecrans/forum.jpg" width="600" height="1299" loading="lazy" decoding="async" data-nom="Le forum" class="" alt="Capture de l’appli : le sommaire du forum"><img src="ecrans/outils.jpg" width="600" height="1299" loading="lazy" decoding="async" data-nom="Les outils" class="" alt="Capture de l’appli : la liste des outils : boussole, soleil, marée, règle à monnaie, lampe, loupe, accord du propriétaire, bouton sur la canne"></div><p><span class="or" id="defile-nom">La sortie en cours</span><br>Vrai écran de l’appli · données d’exemple</p></div><div class="actions"><a class="bouton dore" href="#testeur">Rejoindre le test gratuit</a><a class="bouton verre" href="#cartes">Essayer les cartes</a></div><p class="note">L’application accompagne votre détecteur de métaux.</p></div></section>
 
 <section class="bloc cartes" id="cartes"><div class="largeur">
 <div class="revele">
 <p class="titre">Les cartes</p>
 <h2>Glissez.<br><span class="or">Le relief apparaît.</span></h2>
-<p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : comparez la photo aérienne, le relief du sol et les cartes anciennes pour préparer votre sortie.</p>
+<p class="chapeau">Les vraies cartes de l’IGN, sur un bocage du Finistère : comparez la photo aérienne, le relief du sol, l’infrarouge et les cartes anciennes pour préparer votre sortie.</p>
 </div>
-<div class="onglets" role="tablist" aria-label="Choisir la carte"><button type="button" role="tab" data-couche="lidar" aria-selected="true">Relief LiDAR</button><button type="button" role="tab" data-couche="cassini" aria-selected="false">Cassini · vers 1750</button><button type="button" role="tab" data-couche="etatmajor" aria-selected="false">État-major · 1820-1866</button></div>
+<div class="onglets" role="tablist" aria-label="Choisir la carte"><button type="button" role="tab" data-couche="lidar" data-explique="Le relief LiDAR : le sol mesuré au laser depuis un avion par l’IGN, arbres et cultures retirés, puis éclairé de biais. Il montre les bosses et les creux que la photo ne voit pas, même sous les bois : talus, fossés, anciens chemins, mottes." aria-selected="true">Relief LiDAR</button><button type="button" role="tab" data-couche="cassini" data-explique="La carte de Cassini, levée au XVIIIe siècle : les villages, hameaux, moulins, chapelles et grands chemins d’alors. Un lieu qui y figure et qui a disparu depuis se repère en la comparant à la photo." aria-selected="false">Cassini · vers 1750</button><button type="button" role="tab" data-couche="etatmajor" data-explique="La carte d’état-major, levée de 1820 à 1866, bien plus précise : fermes, chemins, bois et prés du XIXe siècle, pour voir ce qui a changé ou disparu depuis." aria-selected="false">État-major · 1820-1866</button><button type="button" role="tab" data-couche="irc" data-explique="La photo infrarouge de l’IGN : la végétation vigoureuse ressort en rouge, celle qui souffre plus pâle. Au-dessus d’un mur enfoui, la culture pousse moins bien ; au-dessus d’un fossé comblé, mieux : des lignes qu’on voit mal sur la photo normale. Seulement sur une culture sur pied, à la bonne saison. La date de prise de vue change selon le lieu." aria-selected="false">Infrarouge</button></div>
 <div class="compare revele" id="compare">
 <img class="dessous" src="cartes/photo-lidar.jpg" width="1000" height="800" alt="La photo aérienne de l’IGN" decoding="async">
 <img class="dessus" src="cartes/lidar.jpg" width="1000" height="800" alt="Relief LiDAR" decoding="async">
@@ -293,7 +296,8 @@ section[id]{scroll-margin-top:64px}
 <span class="etiquette g">Photo aérienne</span><span class="etiquette d" id="etiq">Relief LiDAR</span>
 <input type="range" min="0" max="100" value="50" aria-label="Faire glisser entre la photo aérienne et la carte">
 </div>
-<p class="credit">Cartes © IGN — Géoplateforme. Bocage près de Saint-Renan (Finistère).</p>
+<p class="explique" id="explique">Le relief LiDAR : le sol mesuré au laser depuis un avion par l’IGN, arbres et cultures retirés, puis éclairé de biais. Il montre les bosses et les creux que la photo ne voit pas, même sous les bois : talus, fossés, anciens chemins, mottes.</p>
+<p class="credit">Cartes © IGN — Géoplateforme. Bocage près de Saint-Renan (Finistère). Une trace de mur ou de fossé peut signaler un site archéologique : y détecter est interdit sans autorisation.</p>
 <p class="aussi">Aussi dans l’appli : <b>Plan IGN HD</b>, <b>cadastre</b>, <b>noms des lieux</b>, <b>bâtiments de 1850 disparus</b>, cultures, forêts publiques.</p>
 </div></section>
 
@@ -445,6 +449,16 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
     }, { threshold: 0.12 });
     reveles.forEach(function (e) { obs.observe(e); });
   }
+  // L'écran vivant : un vrai écran toutes les 3,5 s (pas d'animation si on l'a demandé, ni onglet caché).
+  var defile = document.getElementById('defile'), defileNom = document.getElementById('defile-nom');
+  if (defile && !moins) {
+    var ecrans = defile.querySelectorAll('img'), n = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      ecrans[n].classList.remove('actif'); n = (n + 1) % ecrans.length; ecrans[n].classList.add('actif');
+      defileNom.textContent = ecrans[n].dataset.nom;
+    }, 3500);
+  }
   // Le curseur photo aérienne / carte, et ses onglets.
   var cmp = document.getElementById('compare');
   if (cmp) {
@@ -457,6 +471,7 @@ required maxlength="254" placeholder="Adresse Gmail du téléphone"><button clas
         dessous.src = 'cartes/photo-' + b.dataset.couche + '.jpg';
         dessus.src = 'cartes/' + b.dataset.couche + '.jpg';
         dessus.alt = b.textContent; etiq.textContent = b.textContent;
+        document.getElementById('explique').textContent = b.dataset.explique;
       });
     });
   }
