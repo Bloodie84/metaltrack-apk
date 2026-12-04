@@ -10,7 +10,7 @@
 :root{--noir:#121A22;--noir2:#18222D;--carte:#1F2B38;--fin:#121A22;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--ombre:rgba(0,0,0,.6);--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);--fluo:#39FF14}
 :root[data-theme=jour]{--noir:#F3EDE1;--noir2:#EAE2D2;--carte:#FFFDF8;--fin:#11161C;--trait:rgba(30,26,20,.12);--texte:#1E1A14;--doux:#5F574A;--clair:#3A342B;--or:#8A5D12;--or-vif:#7A520A;--encre:30,26,20;--ombre:rgba(70,50,20,.22);--or-degrade:linear-gradient(100deg,#B98424,#8A5D12 55%,#6A4407)}
 @media (prefers-color-scheme:light){:root:not([data-theme]){--noir:#F3EDE1;--noir2:#EAE2D2;--carte:#FFFDF8;--fin:#11161C;--trait:rgba(30,26,20,.12);--texte:#1E1A14;--doux:#5F574A;--clair:#3A342B;--or:#8A5D12;--or-vif:#7A520A;--encre:30,26,20;--ombre:rgba(70,50,20,.22);--or-degrade:linear-gradient(100deg,#B98424,#8A5D12 55%,#6A4407)}}
-.barre,.hero,.compare,.appel,.film-large,.cadre-video{color:var(--texte);--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A)}
+.barre,.accroche,.compare,.appel,.cadre-video{color:var(--texte);--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A)}
 .theme{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#F2EFE8;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:background .2s}
 .theme:hover{background:rgba(255,255,255,.16)}
@@ -48,25 +48,27 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 .court{display:none}
 .bouton.grand{min-height:60px;padding:18px 34px;font-size:20px}
 
-/* le grand visuel */
-.hero{position:relative;min-height:max(100svh,620px);display:flex;align-items:stretch;overflow:hidden;isolation:isolate}
-.hero .fond{position:absolute;inset:0;z-index:-3;background:#07090C url(fond-vertical.jpg) center 60%/cover no-repeat}
-.hero .voile{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,9,12,.88) 0%,rgba(7,9,12,.45) 26%,
-  rgba(7,9,12,0) 40%,rgba(7,9,12,.15) 55%,rgba(7,9,12,.82) 70%,var(--fin) 100%)}
-/* le rond en pointillé vert fluo des repères de l'appli, posé au sol autour de la tête du détecteur */
-.repere{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-.repere.place{display:block}
-.repere .ombre{fill:none;stroke:rgba(0,0,0,.45);stroke-width:7}
-.repere .trait{fill:rgba(57,255,20,.07);stroke:var(--fluo);stroke-width:3.5;stroke-dasharray:11 9;animation:avance 1.8s linear infinite}
-@keyframes avance{to{stroke-dashoffset:-40}}
-@keyframes tourne{to{transform:rotate(360deg)}}
-.puce{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(7,9,12,.55);
-  border:1px solid rgba(227,184,106,.35);font-size:14px;font-weight:600;margin:0 0 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.point{width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none;animation:tourne 8s linear infinite}
-.hero h1{font-weight:900;font-size:clamp(34px,11.2vw,112px);line-height:.95;letter-spacing:-.035em;text-shadow:0 8px 40px rgba(0,0,0,.6)}
-.hero .sous{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:0 0 4px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
-.hero .note{font-size:14px;color:rgba(242,239,232,.78);margin:0}
+/* L'ACCROCHE : la photo aérienne et le relief LiDAR du même lieu, en plein écran ; la ligne dorée et sa poignée
+   en pointillé fluo partagent les deux. Le texte est posé dans les bandes sombres du haut et du bas. */
+.accroche{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#07090C;touch-action:pan-y;--pos:96%}
+.accroche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.accroche .relief{clip-path:inset(0 0 0 var(--pos))}
+.accroche .voile{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,9,12,.9) 0%,rgba(7,9,12,.4) 30%,rgba(7,9,12,0) 46%,rgba(7,9,12,.15) 62%,rgba(7,9,12,.92) 92%,var(--fin) 100%)}
+.accroche .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--or);box-shadow:0 0 18px rgba(227,184,106,.9);pointer-events:none}
+.accroche .poignee{position:absolute;top:52%;left:var(--pos);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;
+  border:3px dashed var(--fluo);background:rgba(7,9,12,.55);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 28px rgba(57,255,20,.35)}
+.accroche .poignee svg{width:26px;height:26px}
+.accroche input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.accroche .etiq{position:absolute;top:calc(52% + 44px);padding:7px 12px;border-radius:999px;font-weight:600;font-size:13px;line-height:1;background:rgba(7,9,12,.72);pointer-events:none}
+.accroche .etiq.g{left:14px}.accroche .etiq.d{right:14px;color:var(--or-vif)}
+@media (max-height:720px) and (max-width:859px){.accroche .etiq{display:none}}
+.accroche .texte-haut{position:absolute;left:0;right:0;top:0;padding-top:86px;pointer-events:none}
+.accroche h1{font-weight:900;font-size:clamp(44px,11.5vw,116px);line-height:.94;letter-spacing:-.045em;max-width:10.5ch;margin:0;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+.accroche .texte-bas{position:absolute;left:0;right:0;bottom:0;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.accroche .sous{font-size:clamp(16px,2vw,20px);line-height:1.45;max-width:36ch;margin:0 0 16px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.accroche .note{display:block;margin:12px 0 0;font-size:13px;color:#C5BFB3}
+.accroche .credit{display:block;margin:6px 0 0;font-size:11.5px;line-height:1.4;color:#948E82;max-width:70ch}
 
 /* les sections */
 .bloc{padding:72px 0}
@@ -83,8 +85,6 @@ section[id]{scroll-margin-top:64px}
 .tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
   border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px var(--ombre)}
 .tel img{display:block;width:100%;height:100%;object-fit:cover}
-.defile img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
-.defile img.actif{opacity:1}
 
 /* le curseur photo / carte, tout de suite sous le grand visuel */
 .cartes{padding-top:24px}
@@ -111,53 +111,26 @@ section[id]{scroll-margin-top:64px}
 .aussi{margin:22px 0 0;color:var(--clair);font-size:16px}
 .aussi b{color:var(--or-vif);font-weight:600}
 
-/* une sortie, en trois temps */
-.temps{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -16px 0;padding:4px 16px 10px;list-style:none;scrollbar-width:none}
-.temps::-webkit-scrollbar{display:none}
-.temps li{flex:0 0 min(72vw,300px);scroll-snap-align:center}
-.temps .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px dashed var(--fluo);
-  font:800 16px/1 'Inter Display',Inter,sans-serif;margin:28px 0 12px}
-.temps h3{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 8px}
-.temps p{margin:0;color:var(--doux);font-size:16px;line-height:1.55}
-.glisser{font-size:13px;color:var(--doux);margin:12px 0 0;text-align:center}
-
-/* les cases : un détail agrandi de l'écran, son titre, une phrase */
-.fonctions{display:grid;gap:18px;margin:40px 0 0}
-.fonction{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;background:var(--carte);border:1px solid var(--trait);
-  border-radius:28px;padding:18px;transition:border-color .3s}
-.fonction:hover{border-color:rgba(227,184,106,.45)}
-.fonction .tel{width:min(66vw,270px);justify-self:center;border-radius:22px;box-shadow:0 0 0 3px #0B0F14,0 0 0 4px rgba(255,255,255,.07),0 18px 40px var(--ombre)}
-.fonction h3{font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;margin:4px 0 8px}
-.fonction p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
 .points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .points li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--texte,#F2EFE8)}
 .points li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;border:2px dashed var(--fluo)}
-.fonction .chiffres{gap:12px 22px;margin-top:16px}
-.fonction .chiffres strong{font-size:clamp(28px,3.4vw,40px)}
-.chiffres{display:flex;flex-wrap:wrap;gap:16px 32px;margin:22px 0 0}
-.chiffres strong{display:block;font:900 clamp(38px,4.6vw,52px)/1 'Inter Display',Inter,sans-serif;letter-spacing:-.03em;word-spacing:.12em}
-.chiffres span{display:block;color:var(--doux);font-size:14px;line-height:1.4;margin-top:6px;max-width:190px}
 
 /* les vidéos */
-.film-large{position:relative;margin:36px -16px 0;overflow:hidden;background:#000;border:1px solid var(--trait);aspect-ratio:16/9;
-  box-shadow:0 40px 120px var(--ombre),0 0 0 1px rgba(227,184,106,.1)}
 .cadre-video{position:relative;width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:480/854;
   border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
-.film-large video,.cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
-.son{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
-  background:rgba(7,9,12,.62);color:#fff;font:600 14px/1 Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.son[aria-pressed=true]{border-color:var(--or);color:var(--or-vif)}
-.avantapres{display:grid;gap:30px;align-items:center;margin-top:56px}
-.avantapres .grand{font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+.cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
 .mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
 
-/* bon à savoir : trois engagements, puis les questions */
-.engagements{display:grid;gap:14px;margin:36px 0 0}
-.engagements div{border:1px solid var(--trait);background:linear-gradient(160deg,rgba(var(--encre),.05),rgba(var(--encre),.015));border-radius:24px;padding:24px}
-.engagements .loi{border-color:rgba(227,184,106,.35);background:linear-gradient(160deg,rgba(227,184,106,.10),rgba(227,184,106,.02))}
-.engagements h3{font-weight:800;font-size:21px;color:var(--or-vif);margin:0 0 8px}
-.engagements p{margin:0 0 8px;color:var(--clair);font-size:16px;line-height:1.55}
-.engagements .petit{font-size:14px;color:var(--doux);margin:0}
+/* LES RANGÉES : un vrai écran, un titre court, une phrase */
+.rangees{display:grid;gap:64px;margin:0}
+.rangee{display:grid;gap:26px;align-items:center}
+.rangee .tel{width:min(64vw,290px);justify-self:center}
+.rangee h2{font-weight:900;font-size:clamp(38px,7vw,76px);line-height:.96;letter-spacing:-.035em;margin:0 0 14px}
+.rangee p{margin:0;color:var(--doux);font-size:clamp(17px,1.9vw,20px);line-height:1.5;max-width:30ch}
+.suite{margin:56px 0 0;text-align:center}
+.rangee .points{margin-top:18px}.rangee .points li{font-size:16px}.rangee .lien{margin:22px 0 0}
+.rangee .collection-apercu{width:min(80vw,380px);justify-self:center}
+.rangee .cadre-video{width:min(66vw,300px)}
 .questions{margin-top:36px;border-top:1px solid var(--trait)}
 .questions details{border-bottom:1px solid var(--trait)}
 .questions summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;
@@ -210,7 +183,6 @@ section[id]{scroll-margin-top:64px}
 .js .revele.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .repere .trait,.point{animation:none}
   .js .revele{opacity:1;transform:none;transition:none}
 }
 @media (max-width:359px){
@@ -229,27 +201,16 @@ section[id]{scroll-margin-top:64px}
   .appel{padding:130px 0 110px}
   .onglets{margin:28px 0 18px;padding:0;flex-wrap:wrap;overflow:visible}
   .barre .liens{display:flex}
-  .hero .fond{background-image:url(fond-paysage.jpg);background-position:30% center}
-  .hero h1{font-size:clamp(56px,7.4vw,98px)}
-  .hero .voile{background:linear-gradient(90deg,rgba(7,9,12,.94) 0%,rgba(7,9,12,.72) 36%,rgba(7,9,12,.1) 60%,rgba(7,9,12,0) 72%),
-    linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,0) 20%,rgba(7,9,12,0) 78%,var(--fin) 100%)}
-  .hero .bas{margin-top:10px}
   .compare{aspect-ratio:16/9;max-height:80vh}
-  .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;overflow:visible;margin:60px 0 0;padding:0}
-  .temps li{max-width:300px;width:100%;justify-self:center}
-  .temps li:nth-child(2){transform:translateY(-28px)}
-  .glisser{display:none}
-  .fonctions{grid-template-columns:repeat(2,1fr);gap:22px}
-  .fonction{grid-template-columns:minmax(0,42%) 1fr;gap:26px;padding:24px}
-  .fonction .tel{width:100%;border-radius:18px}
-  .fonction:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:minmax(0,calc(21% - 13px)) 1fr}
-  .fonction p{font-size:16px}
   .points li{font-size:15.5px}
-  .engagements{grid-template-columns:repeat(3,1fr);gap:18px}
   .etapes{grid-template-columns:repeat(3,1fr)}
   .etapes li{flex-direction:column;align-items:flex-start;text-align:left}
-  .avantapres{grid-template-columns:.8fr 1.2fr;gap:48px}
-  .film-large{margin:36px 0 0;border-radius:28px}
+  .accroche .texte-haut{padding-top:108px}
+  .accroche .etiq.g{left:auto;right:calc(100% - var(--pos) + 14px)}.accroche .etiq.d{right:auto;left:calc(var(--pos) + 14px)}
+  .rangees{gap:110px}
+  .rangee{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
+  .rangee .tel{width:min(100%,320px)}
+  .rangee:nth-child(even) .mots{order:2}
 }
 .intro-details{padding:100px 16px 10px;max-width:1160px;margin:auto}.intro-details p{color:var(--doux);max-width:760px}.puces{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.puces a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--trait);background:rgba(var(--encre),.06);color:var(--texte);text-decoration:none;font-weight:600;font-size:15px}.galerie{max-width:1160px;margin:auto;padding:0 16px 60px}.galerie h2{font:800 clamp(24px,3vw,32px)/1.2 'Inter Display',Inter,sans-serif;margin:46px 0 16px;color:var(--or)}.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:14px}.grille figure{margin:0;background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;scroll-margin-top:80px}.grille img{display:block;width:100%;height:auto;aspect-ratio:1;background:#000}.grille figcaption{padding:10px 14px;font-weight:600;font-size:15px;line-height:1.35}</style></head><body class="accueil"><nav class="barre pleine" id="barre" aria-label="Navigation"><a class="marque" href="/">Metal Track</a><button class="theme" id="theme" type="button" aria-label="Passer en mode jour"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><a class="bouton dore petit" href="/#testeur"><span class="long">Rejoindre le test</span><span class="court">Tester</span></a></nav><main id="contenu"><header class="intro-details"><a href="/">Retour à l’accueil</a><h1>Les avatars</h1><p>42 portraits de toutes les époques et 10 monnaies romaines. Le vôtre se choisit dans Plus → Compte, ou depuis votre profil du forum.</p><p>Des créations illustrées : les monnaies sont des interprétations artistiques, pas des références pour identifier une trouvaille.</p><nav class="puces" aria-label="Les époques"><a href="#prehistoire-et-antiquite">Préhistoire et Antiquité</a><a href="#moyen-age">Moyen Âge</a><a href="#temps-modernes">Temps modernes</a><a href="#xixe-xxe-siecle">XIXe – XXe siècle</a><a href="#detectoristes">Détectoristes</a><a href="#les-monnaies">Les monnaies</a></nav></header><div class="galerie"><h2 id="prehistoire-et-antiquite">Préhistoire et Antiquité</h2><div class="grille"><figure id="legionnaire"><a href="legionnaire.jpg" aria-label="Agrandir : Marcus Bipus"><img loading="lazy" decoding="async" src="mini/legionnaire.jpg" width="384" height="384" alt="Marcus Bipus"></a><figcaption>Marcus Bipus</figcaption></figure><figure id="centurion"><a href="centurion.jpg" aria-label="Agrandir : Centurion Sans-Pression"><img loading="lazy" decoding="async" src="mini/centurion.jpg" width="384" height="384" alt="Centurion Sans-Pression"></a><figcaption>Centurion Sans-Pression</figcaption></figure><figure id="empereur"><a href="empereur.jpg" aria-label="Agrandir : Jules Trésorus"><img loading="lazy" decoding="async" src="mini/empereur.jpg" width="384" height="384" alt="Jules Trésorus"></a><figcaption>Jules Trésorus</figcaption></figure><figure id="gladiateur"><a href="gladiateur.jpg" aria-label="Agrandir : Maximus Costaud"><img loading="lazy" decoding="async" src="mini/gladiateur.jpg" width="384" height="384" alt="Maximus Costaud"></a><figcaption>Maximus Costaud</figcaption></figure><figure id="hoplite"><a href="hoplite.jpg" aria-label="Agrandir : Hoplite Ça-Pique"><img loading="lazy" decoding="async" src="mini/hoplite.jpg" width="384" height="384" alt="Hoplite Ça-Pique"></a><figcaption>Hoplite Ça-Pique</figcaption></figure><figure id="pharaon"><a href="pharaon.jpg" aria-label="Agrandir : Ramsès la Pioche"><img loading="lazy" decoding="async" src="mini/pharaon.jpg" width="384" height="384" alt="Ramsès la Pioche"></a><figcaption>Ramsès la Pioche</figcaption></figure><figure id="reine-egypte"><a href="reine-egypte.jpg" aria-label="Agrandir : Cléo Pépite"><img loading="lazy" decoding="async" src="mini/reine-egypte.jpg" width="384" height="384" alt="Cléo Pépite"></a><figcaption>Cléo Pépite</figcaption></figure><figure id="gaulois"><a href="gaulois.jpg" aria-label="Agrandir : Farfouillix"><img loading="lazy" decoding="async" src="mini/gaulois.jpg" width="384" height="384" alt="Farfouillix"></a><figcaption>Farfouillix</figcaption></figure><figure id="druide"><a href="druide.jpg" aria-label="Agrandir : Gui-Tout"><img loading="lazy" decoding="async" src="mini/druide.jpg" width="384" height="384" alt="Gui-Tout"></a><figcaption>Gui-Tout</figcaption></figure><figure id="prehistorique"><a href="prehistorique.jpg" aria-label="Agrandir : Grok le Caillou"><img loading="lazy" decoding="async" src="mini/prehistorique.jpg" width="384" height="384" alt="Grok le Caillou"></a><figcaption>Grok le Caillou</figcaption></figure><figure id="celte"><a href="celte.jpg" aria-label="Agrandir : Brunehilde la Fouine"><img loading="lazy" decoding="async" src="mini/celte.jpg" width="384" height="384" alt="Brunehilde la Fouine"></a><figcaption>Brunehilde la Fouine</figcaption></figure></div>
 <h2 id="moyen-age">Moyen Âge</h2><div class="grille"><figure id="viking"><a href="viking.jpg" aria-label="Agrandir : Björn Bonne-Pioche"><img loading="lazy" decoding="async" src="mini/viking.jpg" width="384" height="384" alt="Björn Bonne-Pioche"></a><figcaption>Björn Bonne-Pioche</figcaption></figure><figure id="chevalier"><a href="chevalier.jpg" aria-label="Agrandir : Sire Bonne-Pioche"><img loading="lazy" decoding="async" src="mini/chevalier.jpg" width="384" height="384" alt="Sire Bonne-Pioche"></a><figcaption>Sire Bonne-Pioche</figcaption></figure><figure id="ecuyer"><a href="ecuyer.jpg" aria-label="Agrandir : Hugo du Casque"><img loading="lazy" decoding="async" src="mini/ecuyer.jpg" width="384" height="384" alt="Hugo du Casque"></a><figcaption>Hugo du Casque</figcaption></figure><figure id="roi"><a href="roi.jpg" aria-label="Agrandir : Sa Majesté du Bip"><img loading="lazy" decoding="async" src="mini/roi.jpg" width="384" height="384" alt="Sa Majesté du Bip"></a><figcaption>Sa Majesté du Bip</figcaption></figure><figure id="reine"><a href="reine.jpg" aria-label="Agrandir : Reine Fouinette"><img loading="lazy" decoding="async" src="mini/reine.jpg" width="384" height="384" alt="Reine Fouinette"></a><figcaption>Reine Fouinette</figcaption></figure><figure id="moine"><a href="moine.jpg" aria-label="Agrandir : Frère Gribouille"><img loading="lazy" decoding="async" src="mini/moine.jpg" width="384" height="384" alt="Frère Gribouille"></a><figcaption>Frère Gribouille</figcaption></figure><figure id="marchand"><a href="marchand.jpg" aria-label="Agrandir : Gaston Marchandage"><img loading="lazy" decoding="async" src="mini/marchand.jpg" width="384" height="384" alt="Gaston Marchandage"></a><figcaption>Gaston Marchandage</figcaption></figure><figure id="archer"><a href="archer.jpg" aria-label="Agrandir : Robin des Trouvailles"><img loading="lazy" decoding="async" src="mini/archer.jpg" width="384" height="384" alt="Robin des Trouvailles"></a><figcaption>Robin des Trouvailles</figcaption></figure><figure id="dame-hennin"><a href="dame-hennin.jpg" aria-label="Agrandir : Dame Chapeau-Pointu"><img loading="lazy" decoding="async" src="mini/dame-hennin.jpg" width="384" height="384" alt="Dame Chapeau-Pointu"></a><figcaption>Dame Chapeau-Pointu</figcaption></figure><figure id="alchimiste"><a href="alchimiste.jpg" aria-label="Agrandir : Professeur Patatras"><img loading="lazy" decoding="async" src="mini/alchimiste.jpg" width="384" height="384" alt="Professeur Patatras"></a><figcaption>Professeur Patatras</figcaption></figure><figure id="templier"><a href="templier.jpg" aria-label="Agrandir : Sire Trouvaille"><img loading="lazy" decoding="async" src="mini/templier.jpg" width="384" height="384" alt="Sire Trouvaille"></a><figcaption>Sire Trouvaille</figcaption></figure></div>
@@ -278,73 +239,27 @@ section[id]{scroll-margin-top:64px}
       nommeBascule();
     });
   }
-  // Le rond en pointillé autour de la tête du détecteur, posé AU SOL : mesuré sur chaque photo en pixels
-  // de l'image, avec ce qui est DEVANT lui (la canne, son câble, la tête du détecteur) découpé par le
-  // masque, pour que le rond passe derrière la canne. Puis le calcul du « cover » du fond (même cadrage
-  // que le CSS : 30 % en paysage, centre 60 % en vertical).
-  var hero = document.getElementById('haut'), rond = document.getElementById('repere');
-  var PHOTOS = {
-    paysage: { l: 2688, h: 1520, px: 0.30, py: 0.5, rond: [1497.2, 1349.8, 234, 92.6], tete: [1497, 1351.5, 158, 44.5],
-      canne: [[1584, 1222], [1580, 1230], [1573, 1235], [1564, 1240], [1558, 1245], [1554, 1250], [1550, 1255], [1548, 1260],
-        [1546, 1265], [1544, 1270], [1543, 1280], [1540, 1290], [1536, 1295], [1532, 1305], [1500, 1330], [1566, 1330],
-        [1562, 1305], [1566, 1295], [1572, 1290], [1578, 1280], [1584, 1270], [1591, 1260], [1596, 1250], [1605, 1240],
-        [1620, 1230], [1628, 1222]] },
-    vertical: { l: 1520, h: 2688, px: 0.5, py: 0.6, rond: [1159, 1884.3, 164, 64.9], tete: [1159, 1885.5, 111, 28.5],
-      canne: [[1092, 1794], [1096, 1806], [1100, 1814], [1104, 1822], [1103, 1866], [1162, 1866], [1146, 1850], [1144, 1846],
-        [1139, 1842], [1136, 1836], [1133, 1830], [1130, 1826], [1128, 1822], [1121, 1818], [1118, 1814], [1114, 1806],
-        [1110, 1794]] }
-  };
-  // Sur téléphone, l'écran de l'appli cache la tête du détecteur : la photo est recadrée (agrandie au
-  // plus juste, jamais rapetissée) pour poser la tête à droite des boutons. Sans place, pas de rond.
-  function surTelephone(p, W, H, s0) {
-    var act = hero.querySelector('.hero-contenu .actions');
-    if (!act) return null;
-    var hr = hero.getBoundingClientRect(), ar = act.getBoundingClientRect(), droite = ar.left;
-    act.querySelectorAll('.bouton').forEach(function (b) { droite = Math.max(droite, b.getBoundingClientRect().right); });
-    var x0 = droite - hr.left + 12, x1 = ar.right - hr.left, tx = (x0 + x1) / 2, ty = (ar.top + ar.bottom) / 2 - hr.top;
-    var c = p.rond, s = Math.max(s0, tx / c[0], (W - tx) / (p.l - c[0]), ty / c[1], (H - ty) / (p.h - c[1]));
-    if (s > s0 * 1.6 || 2 * c[2] * s > x1 - x0) return null;
-    return { s: s, ox: tx - c[0] * s, oy: ty - c[1] * s };
-  }
-  // Sur grand écran, la photo garde son cadrage, mais remonte (sans jamais laisser de vide) si la tête du
-  // détecteur tomberait sous le bas du grand visuel.
-  function surOrdinateur(p, W, H, s0) {
-    var c = p.rond, oy = Math.min((H - p.h * s0) * p.py, H - 16 - (c[1] + c[3]) * s0);
-    return { s: s0, ox: (W - p.l * s0) * p.px, oy: Math.max(oy, H - p.h * s0) };
-  }
-  function placeRond() {
-    var large = window.innerWidth >= 860, p = large ? PHOTOS.paysage : PHOTOS.vertical, W = hero.clientWidth, H = hero.clientHeight;
-    var fond = hero.querySelector('.fond'), s0 = Math.max(W / p.l, H / p.h);
-    var cadre = large ? surOrdinateur(p, W, H, s0) : surTelephone(p, W, H, s0);
-    fond.style.backgroundSize = ''; fond.style.backgroundPosition = '';
-    rond.classList.remove('place');
-    if (!cadre) return;
-    var s = cadre.s, ox = cadre.ox, oy = cadre.oy;
-    fond.style.backgroundSize = (p.l * s) + 'px ' + (p.h * s) + 'px'; fond.style.backgroundPosition = ox + 'px ' + oy + 'px';
-    function ellipse(el, e) {
-      el.setAttribute('cx', ox + e[0] * s); el.setAttribute('cy', oy + e[1] * s);
-      el.setAttribute('rx', e[2] * s); el.setAttribute('ry', e[3] * s);
+  // L'ACCROCHE : la ligne balaie seule à l'arrivée (de droite à gauche, puis revient à 30 %), le relief LiDAR se dévoile ;
+  // dès qu'on la touche, elle suit le doigt. Rien ne bouge si l'on a demandé moins d'animations.
+  var acc = document.getElementById('accroche');
+  if (acc) {
+    var glisse = acc.querySelector('input'), touche = false;
+    var pose = function (v) { acc.style.setProperty('--pos', v + '%'); glisse.value = v; };
+    glisse.addEventListener('input', function () { touche = true; pose(glisse.value); });
+    if (moins) pose(30);
+    else {
+      var t0 = null, D = 2600;
+      var doux = function (x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+      var pas = function (t) {
+        if (touche) return;
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / D);
+        pose(k < .65 ? 96 - 90 * doux(k / .65) : 6 + 24 * (1 - Math.pow(1 - (k - .65) / .35, 3)));
+        if (k < 1) requestAnimationFrame(pas);
+      };
+      setTimeout(function () { requestAnimationFrame(pas); }, 450);
     }
-    ellipse(rond.querySelector('.ombre'), p.rond); ellipse(rond.querySelector('.trait'), p.rond);
-    ellipse(document.getElementById('tete'), p.tete);
-    document.getElementById('canne').setAttribute('points', p.canne.map(function (q) { return (ox + q[0] * s) + ',' + (oy + q[1] * s); }).join(' '));
-    // Jamais sur l'écran de l'appli ni sur un texte : le rond ne se pose que sur la photo libre.
-    // (calculé, pas mesuré : le dessin est masqué tant qu'il n'est pas « place »)
-    var hr = hero.getBoundingClientRect(), e = p.rond;
-    var r = { left: hr.left + ox + (e[0] - e[2]) * s, right: hr.left + ox + (e[0] + e[2]) * s,
-      top: hr.top + oy + (e[1] - e[3]) * s, bottom: hr.top + oy + (e[1] + e[3]) * s };
-    // Les textes comptent par leurs lignes écrites (un paragraphe occupe toute la colonne, pas ses mots).
-    var boites = [];
-    hero.querySelectorAll('.vrai-ecran, .actions .bouton').forEach(function (el) { boites.push(el.getBoundingClientRect()); });
-    hero.querySelectorAll('.hero-contenu h1, .hero-contenu .sous, .hero-contenu .note').forEach(function (el) {
-      var plage = document.createRange(); plage.selectNodeContents(el);
-      Array.prototype.forEach.call(plage.getClientRects(), function (b) { boites.push(b); });
-    });
-    var gene = boites.some(function (b) { return b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom; });
-    if (gene || r.left < hr.left || r.right > hr.right || r.bottom > hr.bottom) return;
-    rond.classList.add('place');
   }
-  if (hero && rond) { placeRond(); window.addEventListener('resize', placeRond); window.addEventListener('load', placeRond); }
   // L'apparition au défilement.
   var reveles = document.querySelectorAll('.revele');
   if (moins || !('IntersectionObserver' in window)) { reveles.forEach(function (e) { e.classList.add('vu'); }); }
@@ -353,16 +268,6 @@ section[id]{scroll-margin-top:64px}
       vus.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
     }, { threshold: 0.12 });
     reveles.forEach(function (e) { obs.observe(e); });
-  }
-  // L'écran vivant : un vrai écran toutes les 3,5 s (pas d'animation si on l'a demandé, ni onglet caché).
-  var defile = document.getElementById('defile'), defileNom = document.getElementById('defile-nom');
-  if (defile && !moins) {
-    var ecrans = defile.querySelectorAll('img'), n = 0;
-    setInterval(function () {
-      if (document.hidden) return;
-      ecrans[n].classList.remove('actif'); n = (n + 1) % ecrans.length; ecrans[n].classList.add('actif');
-      defileNom.textContent = ecrans[n].dataset.nom;
-    }, 3500);
   }
   // Le curseur photo aérienne / carte, et ses onglets.
   var cmp = document.getElementById('compare');
@@ -405,32 +310,6 @@ section[id]{scroll-margin-top:64px}
         etat.innerHTML = 'L’envoi n’a pas marché. Réessayez dans un moment, ou écrivez-nous à <a href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">contact@metaltrack.fr</a>.';
       })
       .then(function () { bouton.disabled = false; if (minuterie) clearTimeout(minuterie); });
-  });
-  // Les vidéos se lancent, sans le son, quand elles arrivent à l'écran, et s'arrêtent quand on les quitte.
-  // « Activer le son » : une seule vidéo parle à la fois.
-  var films = Array.prototype.slice.call(document.querySelectorAll('video[data-auto]'));
-  function sonCoupe(x) {
-    x.muted = true;
-    var b = x.parentNode.querySelector('.son');
-    if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Activer le son'; }
-  }
-  films.forEach(function (v) {
-    var b = v.parentNode.querySelector('.son');
-    if (b) b.addEventListener('click', function () {
-      var allumer = v.muted;
-      films.forEach(sonCoupe);
-      if (allumer) {
-        v.muted = false; b.setAttribute('aria-pressed', 'true'); b.textContent = 'Couper le son';
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-      }
-    });
-    if (moins || !('IntersectionObserver' in window)) { v.controls = true; if (b) b.hidden = true; return; }
-    new IntersectionObserver(function (vus) {
-      vus.forEach(function (e) {
-        if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; if (b) b.hidden = true; }); }
-        else { v.pause(); }
-      });
-    }, { threshold: 0.35 }).observe(v);
   });
 })();
 </script></body></html>
