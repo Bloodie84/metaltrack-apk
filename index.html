@@ -130,6 +130,14 @@ section[id]{scroll-margin-top:64px}
   border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
 .cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
 .mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
+.films{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,260px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:30px 10px 18px;margin:0 -10px;scrollbar-color:rgba(227,184,106,.5) transparent}
+.films:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.film{margin:0;scroll-snap-align:start}
+.films .cadre-video{width:100%;border-radius:26px;box-shadow:0 0 0 6px rgba(7,9,12,.9),0 20px 50px rgba(0,0,0,.6)}
+.film figcaption{margin:16px 2px 0;display:grid;gap:4px}
+.film figcaption b{font:800 18px/1.25 'Inter Display',Inter,sans-serif}
+.film figcaption span{color:var(--doux);font-size:14.5px;line-height:1.45}
 
 /* LES RANGÉES : un vrai écran, un titre court, une phrase */
 .rangees{display:grid;gap:64px;margin:0}
@@ -229,7 +237,7 @@ section[id]{scroll-margin-top:64px}
 <body class="accueil">
 <nav class="barre" id="barre" aria-label="Navigation">
 <a class="marque" href="#haut"><img src="icone.png" alt="" width="38" height="38">Metal Track</a>
-<div class="liens"><a href="#cartes">Les cartes</a><a href="#appli">L’appli</a><a href="fonctions.html">Toutes les fonctions</a><a href="#questions">Questions</a></div>
+<div class="liens"><a href="#cartes">Les cartes</a><a href="#appli">L’appli</a><a href="#films">Les films</a><a href="fonctions.html">Toutes les fonctions</a><a href="#questions">Questions</a></div>
 <button class="theme" id="theme" type="button" aria-label="Passer en mode jour"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><a class="bouton dore petit" href="#testeur"><span class="long">Rejoindre le test</span><span class="court">Tester</span></a>
 </nav>
 <main id="contenu">
@@ -271,6 +279,13 @@ section[id]{scroll-margin-top:64px}
 </div>
 <p class="suite"><a class="bouton verre" href="fonctions.html">Toutes les fonctions →</a></p>
 <p class="mention-ia">Vrais écrans de l’appli, données d’exemple.</p>
+</div></section>
+
+<section class="bloc" id="films"><div class="largeur">
+<div class="revele"><h2>En vidéo,<br><span class="or">dix films.</span></h2>
+<p class="chapeau">Quinze secondes chacun : les cartes, la sortie, la trouvaille, entre amis.</p></div>
+<div class="films" tabindex="0" aria-label="Les films, à faire défiler"><figure class="film"><div class="cadre-video"><video controls src="films/film-1.mp4" poster="films/film-1.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Le champ se souvient"></video></div><figcaption><b>Le champ se souvient</b><span>Le relief LiDAR révèle une maison romaine sous la prairie.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-2.mp4" poster="films/film-2.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Le même village, en 1750"></video></div><figcaption><b>Le même village, en 1750</b><span>Le village d’aujourd’hui sur la carte de Cassini.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-3.mp4" poster="films/film-3.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : La ferme oubliée"></video></div><figcaption><b>La ferme oubliée</b><span>Les bâtiments disparus réapparaissent dans le pré.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-4.mp4" poster="films/film-4.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Sous le chemin, Rome"></video></div><figcaption><b>Sous le chemin, Rome</b><span>Une voie romaine sous un chemin de terre.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-5.mp4" poster="films/film-5.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Chaque pas compte"></video></div><figcaption><b>Chaque pas compte</b><span>La trace de la sortie, en direct.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-6.mp4" poster="films/film-6.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Au dixième de millimètre"></video></div><figcaption><b>Au dixième de millimètre</b><span>Les outils, dont la règle à monnaie.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-7.mp4" poster="films/film-7.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Les mains dans la terre"></video></div><figcaption><b>Les mains dans la terre</b><span>La fiche de la trouvaille.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-8.mp4" poster="films/film-8.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Une poignée de main"></video></div><figcaption><b>Une poignée de main</b><span>L’accord du propriétaire, signé au doigt.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-9.mp4" poster="films/film-9.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Prêts ?"></video></div><figcaption><b>Prêts ?</b><span>Un rallye entre amis.</span></figcaption></figure><figure class="film"><div class="cadre-video"><video controls src="films/film-10.mp4" poster="films/film-10.jpg" width="480" height="854" playsinline preload="none" aria-label="Film : Montrer sa pièce"></video></div><figcaption><b>Montrer sa pièce</b><span>Le forum et « Mes plus belles trouvailles ».</span></figcaption></figure></div>
+<p class="mention-ia">Films d’illustration créés par IA ; les écrans du téléphone sont les vrais écrans de l’appli.</p>
 </div></section>
 
 <section class="bloc" id="questions"><div class="largeur">

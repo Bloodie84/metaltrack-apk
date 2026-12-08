@@ -120,6 +120,14 @@ section[id]{scroll-margin-top:64px}
   border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
 .cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
 .mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
+.films{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,260px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:30px 10px 18px;margin:0 -10px;scrollbar-color:rgba(227,184,106,.5) transparent}
+.films:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.film{margin:0;scroll-snap-align:start}
+.films .cadre-video{width:100%;border-radius:26px;box-shadow:0 0 0 6px rgba(7,9,12,.9),0 20px 50px rgba(0,0,0,.6)}
+.film figcaption{margin:16px 2px 0;display:grid;gap:4px}
+.film figcaption b{font:800 18px/1.25 'Inter Display',Inter,sans-serif}
+.film figcaption span{color:var(--doux);font-size:14.5px;line-height:1.45}
 
 /* LES RANGÉES : un vrai écran, un titre court, une phrase */
 .rangees{display:grid;gap:64px;margin:0}
