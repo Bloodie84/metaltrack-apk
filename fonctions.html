@@ -50,7 +50,7 @@ h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
 
 /* L'ACCROCHE : la photo aérienne et le relief LiDAR du même lieu, en plein écran ; la ligne dorée et sa poignée
    en pointillé fluo partagent les deux. Le texte est posé dans les bandes sombres du haut et du bas. */
-.accroche{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#07090C;touch-action:pan-y;--pos:96%}
+.accroche{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#07090C;touch-action:pan-y;--pos:92%}
 .accroche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .accroche .relief{clip-path:inset(0 0 0 var(--pos))}
 .accroche .voile{position:absolute;inset:0;pointer-events:none;
@@ -193,9 +193,14 @@ section[id]{scroll-margin-top:64px}
   html{scroll-behavior:auto}
   .js .revele{opacity:1;transform:none;transition:none}
 }
-@media (max-width:359px){
+/* Bloo, 09/12 (capture à 412 px) : « Rejoindre le test » poussait la lune sur « Metal Track » : le libellé court
+   jusqu'à 479 px, et sur le grand visuel le bouton de la barre se tait (celui du visuel suffit, un seul doré). */
+.barre:not(.pleine) .bouton.dore{display:none}
+@media (max-width:479px){
   .barre .long{display:none}
   .barre .court{display:inline}
+}
+@media (max-width:359px){
   .marque{font-size:17px}
   .marque img{width:34px;height:34px}
 }
@@ -267,14 +272,15 @@ section[id]{scroll-margin-top:64px}
       nommeBascule();
     });
   }
-  // L'ACCROCHE : la ligne balaie seule à l'arrivée (de droite à gauche, puis revient à 30 %), le relief LiDAR se dévoile ;
+  // L'ACCROCHE : la ligne balaie seule à l'arrivée (de droite à gauche, puis revient au MILIEU : Bloo, 09/12, la poignée
+  // restait coupée au bord), le relief LiDAR se dévoile ; jamais à moins de 8 % d'un bord ;
   // dès qu'on la touche, elle suit le doigt. Rien ne bouge si l'on a demandé moins d'animations.
   var acc = document.getElementById('accroche');
   if (acc) {
     var glisse = acc.querySelector('input'), touche = false;
     var pose = function (v) { acc.style.setProperty('--pos', v + '%'); glisse.value = v; };
     glisse.addEventListener('input', function () { touche = true; pose(glisse.value); });
-    if (moins) pose(30);
+    if (moins) pose(50);
     else {
       var t0 = null, D = 2600;
       var doux = function (x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
@@ -282,7 +288,7 @@ section[id]{scroll-margin-top:64px}
         if (touche) return;
         if (t0 === null) t0 = t;
         var k = Math.min(1, (t - t0) / D);
-        pose(k < .65 ? 96 - 90 * doux(k / .65) : 6 + 24 * (1 - Math.pow(1 - (k - .65) / .35, 3)));
+        pose(k < .65 ? 92 - 80 * doux(k / .65) : 12 + 38 * (1 - Math.pow(1 - (k - .65) / .35, 3)));
         if (k < 1) requestAnimationFrame(pas);
       };
       setTimeout(function () { requestAnimationFrame(pas); }, 450);
