@@ -1,0 +1,433 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acheter un détecteur : ce qu’il faut savoir avant de sortir — Metal Track</title><meta name="description" content="Acheter un détecteur ne règle pas la question de son usage. Autorisation, terrain, découverte : les repères à connaître avant une sortie."><link rel="canonical" href="https://metaltrack.fr/blog/detecteur-acheter-utiliser.html"><meta property="og:title" content="Acheter un détecteur : ce qu’il faut savoir avant de sortir — Metal Track"><meta property="og:description" content="Acheter un détecteur ne règle pas la question de son usage. Autorisation, terrain, découverte : les repères à connaître avant une sortie."><meta property="og:image" content="https://metaltrack.fr/blog/images/detecteur-terrain-photo.jpg"><meta property="og:url" content="https://metaltrack.fr/blog/detecteur-acheter-utiliser.html"><meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Acheter un détecteur : ce qu’il faut savoir avant de sortir", "description": "Acheter un détecteur ne règle pas la question de son usage. Autorisation, terrain, découverte : les repères à connaître avant une sortie.", "datePublished": "2026-12-10", "inLanguage": "fr", "image": "https://metaltrack.fr/blog/images/detecteur-terrain-photo.jpg", "mainEntityOfPage": "https://metaltrack.fr/blog/detecteur-acheter-utiliser.html", "author": {"@type": "Organization", "name": "Metal Track"}, "publisher": {"@type": "Organization", "name": "Metal Track"}}</script><meta name="theme-color" content="#11161C"><link rel="icon" href="/icone.png"><script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='jour'&&t!=='nuit')t=matchMedia('(prefers-color-scheme: light)').matches?'jour':'nuit';document.documentElement.dataset.theme=t})()</script><style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/polices/Inter-Regular.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/polices/Inter-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:800;font-display:swap;src:url(/polices/InterDisplay-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:900;font-display:swap;src:url(/polices/InterDisplay-Black.woff2) format('woff2')}
+
+/* JOUR et NUIT (Bloo, 03/12 : « trop dark », « une version nuit et jour ») : sable clair ou bleu nuit, au choix du
+   bouton de la barre, sinon selon l'appareil. La barre, le grand visuel, le curseur des cartes, les vidéos et l'appel
+   restent sombres dans les deux : ils sont posés sur une photo ou une vidéo. */
+:root{--noir:#121A22;--noir2:#18222D;--carte:#1F2B38;--fin:#121A22;--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--ombre:rgba(0,0,0,.6);--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A);--fluo:#39FF14}
+:root[data-theme=jour]{--noir:#F3EDE1;--noir2:#EAE2D2;--carte:#FFFDF8;--fin:#11161C;--trait:rgba(30,26,20,.12);--texte:#1E1A14;--doux:#5F574A;--clair:#3A342B;--or:#8A5D12;--or-vif:#7A520A;--encre:30,26,20;--ombre:rgba(70,50,20,.22);--or-degrade:linear-gradient(100deg,#B98424,#8A5D12 55%,#6A4407)}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--noir:#F3EDE1;--noir2:#EAE2D2;--carte:#FFFDF8;--fin:#11161C;--trait:rgba(30,26,20,.12);--texte:#1E1A14;--doux:#5F574A;--clair:#3A342B;--or:#8A5D12;--or-vif:#7A520A;--encre:30,26,20;--ombre:rgba(70,50,20,.22);--or-degrade:linear-gradient(100deg,#B98424,#8A5D12 55%,#6A4407)}}
+.barre,.accroche,.compare,.appel,.cadre-video{color:var(--texte);--trait:rgba(255,255,255,.09);--texte:#F2EFE8;--doux:#A7A194;--clair:#DCD7CC;--or:#E3B86A;--or-vif:#F6D79A;--encre:255,255,255;--or-degrade:linear-gradient(100deg,#FFE7B0,#E3B86A 55%,#B8873A)}
+.theme{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#F2EFE8;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:background .2s}
+.theme:hover{background:rgba(255,255,255,.16)}
+.theme svg{width:20px;height:20px}
+.theme .soleil,:root[data-theme=jour] .theme .lune{display:none}
+:root[data-theme=jour] .theme .soleil{display:block}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--texte);font:17px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--or)}
+img{max-width:100%}
+.largeur{max-width:1160px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:'Inter Display',Inter,sans-serif;margin:0}
+.or{background:var(--or-degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* la barre du haut */
+.barre{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;
+  transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.barre.pleine{background:rgba(7,9,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--trait)}
+.marque{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--texte);text-decoration:none;font:800 19px/1 'Inter Display',Inter,sans-serif;margin-right:auto;white-space:nowrap}
+.marque img{width:38px;height:38px;border-radius:10px}
+.barre .liens{display:none;gap:22px}
+.barre .liens a{display:inline-flex;align-items:center;min-height:44px;color:var(--texte);text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
+.barre .liens a:hover{opacity:1;color:var(--or-vif)}
+
+/* les boutons */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:999px;
+  font:800 17px/1 'Inter Display',Inter,sans-serif;text-decoration:none;letter-spacing:.2px;transition:transform .2s,box-shadow .2s,background .2s}
+.bouton:active{transform:scale(.97)}
+.bouton.dore{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;box-shadow:0 0 0 1px rgba(246,215,154,.6),0 10px 34px rgba(227,184,106,.32)}
+.bouton.dore:hover{box-shadow:0 0 0 1px rgba(246,215,154,.9),0 14px 48px rgba(227,184,106,.5);transform:translateY(-2px)}
+.bouton.verre{background:rgba(var(--encre),.08);color:var(--texte);border:1px solid rgba(var(--encre),.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bouton.verre:hover{background:rgba(var(--encre),.14)}
+.bouton.petit{min-height:44px;padding:10px 18px;font-size:15px;white-space:nowrap}
+.court{display:none}
+.bouton.grand{min-height:60px;padding:18px 34px;font-size:20px}
+
+/* L'ACCROCHE : la photo aérienne et le relief LiDAR du même lieu, en plein écran ; la ligne dorée et sa poignée
+   en pointillé fluo partagent les deux. Le texte est posé dans les bandes sombres du haut et du bas. */
+.accroche{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#07090C;touch-action:pan-y;--pos:92%}
+.accroche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.accroche .relief{clip-path:inset(0 0 0 var(--pos))}
+.accroche .voile{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,9,12,.9) 0%,rgba(7,9,12,.4) 30%,rgba(7,9,12,0) 46%,rgba(7,9,12,.15) 62%,rgba(7,9,12,.92) 92%,var(--fin) 100%)}
+.accroche .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--or);box-shadow:0 0 18px rgba(227,184,106,.9);pointer-events:none}
+.accroche .poignee{position:absolute;top:52%;left:var(--pos);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;
+  border:3px dashed var(--fluo);background:rgba(7,9,12,.55);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 28px rgba(57,255,20,.35)}
+.accroche .poignee svg{width:26px;height:26px}
+.accroche input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.accroche .etiq{position:absolute;top:calc(52% + 44px);padding:7px 12px;border-radius:999px;font-weight:600;font-size:13px;line-height:1;background:rgba(7,9,12,.72);pointer-events:none}
+.accroche .etiq.g{left:14px}.accroche .etiq.d{right:14px;color:var(--or-vif)}
+@media (max-height:720px) and (max-width:859px){.accroche .etiq{display:none}}
+.accroche .texte-haut{position:absolute;left:0;right:0;top:0;padding-top:86px;pointer-events:none}
+.accroche h1{font-weight:900;font-size:clamp(44px,11.5vw,116px);line-height:.94;letter-spacing:-.045em;max-width:10.5ch;margin:0;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+.accroche .texte-bas{position:absolute;left:0;right:0;bottom:0;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.accroche .sous{font-size:clamp(16px,2vw,20px);line-height:1.45;max-width:36ch;margin:0 0 16px;color:#EDE9E1;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.accroche .note{display:block;margin:12px 0 0;font-size:13px;color:#C5BFB3}
+.accroche .credit{display:block;margin:6px 0 0;font-size:11.5px;line-height:1.4;color:#948E82;max-width:70ch}
+
+/* les sections */
+.bloc{padding:72px 0}
+section[id]{scroll-margin-top:64px}
+.titre{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:600;margin:0 0 12px}
+.titre::before{content:"";width:15px;height:15px;border-radius:50%;border:2px dashed var(--fluo);flex:none}
+.bloc h2{font-weight:900;font-size:clamp(34px,6.4vw,64px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
+.bloc .chapeau{font-size:clamp(17px,2vw,20px);color:var(--doux);max-width:640px;margin:0}
+.centre{text-align:center}.centre .titre{justify-content:center}.centre .chapeau{margin:0 auto}
+.bloc + .bloc{border-top:1px solid var(--trait)}
+.exemple{font-size:13px;color:var(--doux);margin:18px 0 0}
+
+/* les téléphones : les vrais écrans de l'appli */
+.tel{position:relative;border-radius:clamp(26px,3.4vw,36px);overflow:hidden;background:#000;aspect-ratio:1236/2676;
+  border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 5px #0B0F14,0 0 0 6px rgba(255,255,255,.07),0 30px 80px var(--ombre)}
+.tel img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* le curseur photo / carte, tout de suite sous le grand visuel */
+.cartes{padding-top:24px}
+.onglets{display:flex;gap:10px;margin:28px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.onglets::-webkit-scrollbar{display:none}
+.onglets button{flex:none;white-space:nowrap;font:600 15px/1 Inter,sans-serif;min-height:44px;padding:12px 18px;border-radius:999px;cursor:pointer;
+  color:var(--texte);background:rgba(var(--encre),.06);border:1px solid var(--trait);transition:background .2s,color .2s,box-shadow .2s}
+.onglets button[aria-selected=true]{background:linear-gradient(180deg,#F6D79A,#D6A24A);color:#241705;border-color:#E3B86A;box-shadow:0 0 22px rgba(227,184,106,.35)}
+.compare{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--trait);background:#0f1418;
+  box-shadow:0 40px 120px var(--ombre),0 0 0 1px rgba(227,184,106,.1);touch-action:pan-y;--pos:50%}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.compare .dessus{clip-path:inset(0 0 0 var(--pos))}
+.compare .ligne{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--or);
+  box-shadow:0 0 14px rgba(227,184,106,.7);pointer-events:none}
+.compare .poignee{position:absolute;top:50%;left:var(--pos);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
+  background:rgba(7,9,12,.6);border:3px dashed var(--fluo);display:grid;place-items:center;
+  box-shadow:0 0 0 3px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.etiquette{position:absolute;bottom:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(7,9,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.etiquette.g{left:14px}.etiquette.d{right:14px;color:var(--or-vif)}
+.explique{margin:0 0 18px;padding:14px 18px;border:1px solid rgba(227,184,106,.35);border-left:4px solid var(--or);border-radius:14px;background:rgba(227,184,106,.06);color:var(--texte);font-size:16.5px;line-height:1.6;max-width:860px}
+.credit{font-size:13px;color:var(--doux);margin:12px 0 0}
+.aussi{margin:22px 0 0;color:var(--clair);font-size:16px}
+.aussi b{color:var(--or-vif);font-weight:600}
+
+.points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.points li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--texte,#F2EFE8)}
+.points li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;border:2px dashed var(--fluo)}
+
+/* les vidéos */
+.cadre-video{position:relative;width:min(78vw,340px);margin:0 auto;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:480/854;
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 8px rgba(7,9,12,.9),0 0 60px rgba(227,184,106,.2),0 40px 100px rgba(0,0,0,.7)}
+.cadre-video video{display:block;width:100%;height:100%;object-fit:cover}
+.mention-ia{font-size:13px;color:var(--doux);margin:22px 0 0}
+.films{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,260px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:30px 10px 18px;margin:0 -10px;scrollbar-color:rgba(227,184,106,.5) transparent}
+.films:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.film{margin:0;scroll-snap-align:start}
+.films .cadre-video{width:100%;border-radius:26px;box-shadow:0 0 0 6px rgba(7,9,12,.9),0 20px 50px rgba(0,0,0,.6)}
+.film figcaption{margin:16px 2px 0;display:grid;gap:4px}
+.film figcaption b{font:800 18px/1.25 'Inter Display',Inter,sans-serif}
+.film figcaption span{color:var(--doux);font-size:14.5px;line-height:1.45}
+
+/* LES RANGÉES : un vrai écran, un titre court, une phrase */
+.rangees{display:grid;gap:64px;margin:0}
+.rangee{display:grid;gap:26px;align-items:center}
+.rangee .tel{width:min(64vw,290px);justify-self:center}
+.rangee h2{font-weight:900;font-size:clamp(38px,7vw,76px);line-height:.96;letter-spacing:-.035em;margin:0 0 14px}
+.rangee p{margin:0;color:var(--doux);font-size:clamp(17px,1.9vw,20px);line-height:1.5;max-width:30ch}
+.suite{margin:56px 0 0;text-align:center}
+.rangee .points{margin-top:18px}.rangee .points li{font-size:16px}.rangee .lien{margin:22px 0 0}
+.rangee .collection-apercu{width:min(80vw,380px);justify-self:center}
+.rangee .cadre-video{width:min(66vw,300px)}
+.questions{margin-top:36px;border-top:1px solid var(--trait)}
+.questions details{border-bottom:1px solid var(--trait)}
+.questions summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;
+  font:700 18px/1.35 'Inter Display',Inter,sans-serif}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(227,184,106,.5);color:var(--or);font:400 22px/1 Inter,sans-serif}
+.questions details[open] summary::after{content:"−"}
+.questions p{margin:0 0 18px;color:var(--doux);max-width:760px}
+.toutes .points{margin:0 0 20px}
+.toutes .nb{margin-left:auto;margin-right:4px;font:600 14px/1 Inter,sans-serif;color:var(--doux)}
+
+/* l'appel : devenir testeur */
+.appel{position:relative;text-align:center;padding:84px 0 72px;overflow:hidden;isolation:isolate;border-top:1px solid var(--trait)}
+.appel::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,var(--fin) 0%,rgba(7,9,12,.55) 30%,rgba(7,9,12,.7) 70%,var(--fin) 100%)}
+.appel h2{font-weight:900;font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.appel p{max-width:640px;margin:0 auto 14px;color:#E6E1D7}
+.appel .titre{justify-content:center}
+.etapes{list-style:none;margin:30px auto 0;padding:0;max-width:820px;display:grid;gap:10px;text-align:left;counter-reset:e}
+.etapes li{counter-increment:e;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
+  background:rgba(7,9,12,.55);border:1px solid var(--trait);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:16px;line-height:1.45}
+.etapes li::before{content:counter(e);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:2px dashed var(--fluo);font:800 15px/1 'Inter Display',Inter,sans-serif}
+.inscription{max-width:600px;margin:30px auto 20px;position:relative}
+.champ{display:flex;flex-direction:column;gap:12px}
+.champ input{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(7,9,12,.6);
+  color:var(--texte);font:17px/1.2 Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.champ input::placeholder{color:#9A9488}
+.champ input:focus{border-color:var(--or);background:rgba(7,9,12,.75);box-shadow:0 0 0 4px rgba(227,184,106,.18)}
+.champ .bouton{min-height:58px;border:0;cursor:pointer}
+.champ .bouton:disabled{opacity:.6;cursor:wait;transform:none}
+.piege{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.libelle{display:block;font-weight:600;font-size:16px;margin:0 0 10px 6px;color:var(--texte)}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.etat{min-height:1.6em;margin:14px 0 0;font-size:16px}
+.etat:empty{margin:0}
+.etat.ok{color:var(--or-vif);font-weight:600}
+.etat.erreur{color:#FFB4A8}
+.appel .petit a{color:var(--doux)}
+.appel .petit{font-size:14px;color:var(--doux)}
+
+.credits{font-size:12px;color:var(--doux);text-align:center;padding:0 16px 10px}
+.accueil footer{max-width:1160px;margin:0 auto;padding:18px 16px 34px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+.accueil footer a{display:inline-block;padding:12px 0}
+.intro-details > a{display:inline-block;padding:12px 0}
+
+/* l'apparition au défilement */
+.js .revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .revele.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .revele{opacity:1;transform:none;transition:none}
+}
+/* Bloo, 09/12 (capture à 412 px) : « Rejoindre le test » poussait la lune sur « Metal Track » : le libellé court
+   jusqu'à 479 px, et sur le grand visuel le bouton de la barre se tait (celui du visuel suffit, un seul doré). */
+.barre:not(.pleine) .bouton.dore{display:none}
+@media (max-width:479px){
+  .barre .long{display:none}
+  .barre .court{display:inline}
+}
+@media (max-width:359px){
+  .marque{font-size:17px}
+  .marque img{width:34px;height:34px}
+}
+@media (min-width:560px){
+  .champ input{flex:1;min-width:0}
+}
+@media (min-width:860px){
+  .barre{padding:14px 28px}
+  .bloc{padding:104px 0}
+  .cartes{padding-top:40px}
+  .appel{padding:130px 0 110px}
+  .onglets{margin:28px 0 18px;padding:0;flex-wrap:wrap;overflow:visible}
+  .barre .liens{display:flex}
+  .compare{aspect-ratio:16/9;max-height:80vh}
+  .points li{font-size:15.5px}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+  .etapes li{flex-direction:column;align-items:flex-start;text-align:left}
+  .accroche .texte-haut{padding-top:108px}
+  .accroche .etiq.g{left:auto;right:calc(100% - var(--pos) + 14px)}.accroche .etiq.d{right:auto;left:calc(var(--pos) + 14px)}
+  .rangees{gap:110px}
+  .rangee{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
+  .rangee .tel{width:min(100%,320px)}
+  .rangee:nth-child(even) .mots{order:2}
+}
+
+.blog #contenu{padding-top:96px;overflow-wrap:anywhere}
+.blog #contenu *{box-sizing:border-box}
+.blog a:focus-visible,.blog button:focus-visible{outline:3px solid var(--or);outline-offset:5px}
+.blog-evitement{position:fixed;left:16px;top:-100px;z-index:1000;background:var(--carte);color:var(--texte);padding:14px}
+.blog-evitement:focus{top:12px}
+.blog-intro,.blog-edition,.blog-entete,.blog-ouverture,.blog-lecture,.blog-appel{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.blog-retour{display:inline-flex;align-items:center;min-height:44px;color:var(--doux)}
+.blog-surtitre{color:var(--or);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.blog-intro{padding-block:12px 36px}
+.blog h1{font-size:clamp(34px,5.5vw,68px);line-height:1.08;letter-spacing:-.04em;margin:16px 0 20px;max-width:22ch;color:var(--texte)}
+.blog-chapo{font-size:clamp(18px,2.2vw,23px);line-height:1.55;max-width:60ch;color:var(--clair);margin:0 0 20px}
+.blog-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--doux);line-height:1.6}
+.blog-une,.blog-carte{background:var(--carte);border:1px solid var(--trait);border-radius:20px;overflow:hidden;min-width:0}
+.blog-une{display:grid;grid-template-columns:1.25fr 1fr;margin-bottom:48px}
+.blog-une > img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.blog-une-texte{padding:clamp(22px,3vw,40px);align-self:center}
+.blog-une h2{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.025em;margin:14px 0}
+.blog-une p,.blog-carte p{color:var(--clair);line-height:1.6}
+.blog-une a,.blog-carte a{color:var(--texte);text-decoration:none}
+.blog-une a:hover,.blog-carte a:hover{text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:5px}
+.blog-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-bottom:56px}
+.blog-carte > img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.blog-carte-texte{padding:24px}
+.blog-carte h2{font-size:25px;line-height:1.22;margin:12px 0}
+.blog-sans-image{grid-template-columns:1fr}
+.blog-entete{padding-block:10px 28px}
+.blog-entete h1{max-width:24ch}
+.blog-ouverture{margin-block:0 40px}
+.blog-ouverture img,.blog-lecture img{width:100%;height:auto;display:block;border-radius:16px}
+.blog figcaption{font-size:14px;line-height:1.5;color:var(--doux);margin-top:10px}
+.blog-lecture{display:grid;grid-template-columns:minmax(0,1fr) min(65ch,100%) minmax(0,1fr);font-size:19px;line-height:1.8;color:var(--clair);padding-bottom:32px}
+.blog-lecture > *{grid-column:2;min-width:0}
+.blog-lecture p,.blog-lecture ul,.blog-lecture ol{margin:0 0 24px}
+.blog-lecture li{margin-block:8px}
+.blog-lecture ul,.blog-lecture ol{padding-left:1.3em}
+.blog-lecture h2{font-size:clamp(26px,3vw,34px);line-height:1.25;color:var(--texte);margin:36px 0 18px;letter-spacing:-.02em}
+.blog-lecture h3{font-size:23px;line-height:1.3;color:var(--texte);margin:24px 0 14px}
+.blog-lecture a{color:var(--or);text-underline-offset:4px}
+.blog-lecture figure{grid-column:1/-1;margin:24px 0 36px}
+.blog-lecture blockquote{margin:16px 0 32px;padding:8px 0 8px 24px;border-left:3px solid var(--or);font-family:Georgia,serif;font-size:clamp(23px,3vw,30px);line-height:1.6;color:var(--texte)}
+.blog-lecture blockquote p:last-child{margin-bottom:0}
+.blog-essentiel{background:var(--carte);border:1px solid var(--trait);border-top:3px solid var(--or);border-radius:16px;padding:clamp(20px,3vw,32px);margin:16px 0 28px}
+.blog-essentiel h2{margin-top:0;font-size:26px}
+.blog-essentiel > :last-child{margin-bottom:0}
+.blog-sources{border-top:1px solid var(--trait);margin-top:32px;padding-top:16px;font-size:15px;line-height:1.7;color:var(--doux)}
+.blog-sources h2{font-size:22px;margin-top:12px}
+.blog-sources a{color:inherit}
+.blog-appel{background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:clamp(24px,4vw,48px);margin-block:0 56px}
+.blog-appel h2{font-size:30px;line-height:1.2;margin:0 0 16px;color:var(--texte)}
+.blog-appel p{max-width:65ch;color:var(--clair);line-height:1.7;margin-bottom:24px}
+.blog-appel a{min-height:44px}
+.blog footer{max-width:1120px;margin:auto;padding:20px 20px 40px;color:var(--doux);font-size:14px;border-top:1px solid var(--trait)}
+.blog footer a{display:inline-block;padding-block:12px}
+@media(min-width:1100px){.blog-grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .blog-une{grid-template-columns:1fr;margin-bottom:32px}
+ .blog-une > img{height:auto;min-height:0;aspect-ratio:4/3}
+ .blog-grille{grid-template-columns:1fr;gap:24px}
+ .blog-lecture{font-size:18px;line-height:1.75}
+ .blog-ouverture{width:100%}.blog-ouverture img{border-radius:0}
+ .blog-ouverture figcaption{padding-inline:20px}
+ .blog-intro{padding-bottom:24px}
+}
+</style></head><body class="accueil blog"><a class="blog-evitement" href="#contenu">Aller au contenu</a><nav class="barre pleine" id="barre" aria-label="Navigation"><a class="marque" href="/">Metal Track</a><button class="theme" id="theme" type="button" aria-label="Passer en mode jour"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><a class="bouton dore petit" href="/#testeur"><span class="long">Rejoindre le test</span><span class="court">Tester</span></a></nav><main id="contenu"><article><header class="blog-entete"><a class="blog-retour" href="/blog/">← Le journal</a><p class="blog-surtitre">Le journal de Metal Track</p><h1>Acheter un détecteur : ce qu’il faut savoir avant de sortir</h1><p class="blog-chapo">Acheter un détecteur ne règle pas la question de son usage. Autorisation, terrain, découverte : les repères à connaître avant une sortie.</p><div class="blog-meta"><time datetime="2026-12-10">10 décembre 2026</time><span>6 min de lecture</span></div></header><figure class="blog-ouverture"><img loading="eager" fetchpriority="high" decoding="async" src="images/detecteur-terrain-photo.jpg" alt="Avant de choisir un terrain, vérifier les règles qui s’y appliquent. Photographie aérienne © IGN — Géoplateforme, Licence Ouverte."><figcaption>Avant de choisir un terrain, vérifier les règles qui s’y appliquent. Photographie aérienne © IGN — Géoplateforme, Licence Ouverte.</figcaption></figure><div class="blog-lecture"><p><i>Un détecteur se commande en quelques clics. Avant le premier signal, il reste une autre question : dans quelles conditions peut-on s’en servir ?</i></p>
+
+<p>Le détecteur est arrivé. Vous avez chargé la batterie, réglé la canne et repéré un terrain. Il ne manque plus que la première sortie.</p>
+<p>C’est à ce moment-là qu’une confusion peut s’installer : puisque l’appareil est en vente libre, son utilisation le serait aussi.</p>
+<p>Pour comprendre les règles françaises, il faut distinguer trois moments : l’achat du matériel, la recherche sur le terrain et l’éventuelle découverte. Chacun soulève des questions différentes.</p>
+<section class="blog-essentiel"><h2>L’essentiel</h2>
+<ul><li><b>Acheter un détecteur ne vaut pas autorisation de recherche.</b> La vente de l’appareil et son utilisation sont deux sujets distincts.</li><li><b>La finalité de la recherche compte.</b> L’article L542-1 du Code du patrimoine impose une autorisation préalable pour rechercher des monuments ou des objets pouvant intéresser la préhistoire, l’histoire, l’art ou l’archéologie.</li><li><b>L’accord du propriétaire ne remplace pas cette autorisation.</b> Dans le dossier prévu par l’article R542-1, son consentement écrit est demandé lorsque le terrain ne vous appartient pas.</li><li><b>Une découverte pouvant intéresser l’archéologie doit être signalée sans attendre.</b> La déclaration se fait auprès du maire de la commune concernée.</li><li><b>Avant une sortie, renseignez-vous sur votre situation et le lieu.</b> La DRAC de votre région est un interlocuteur pour les questions liées au patrimoine archéologique.</li></ul>
+</section><h2>Acheter : ce que la vente de l’appareil ne dit pas</h2>
+<p>La fiche produit parle de profondeur, de fréquence, de discrimination et d’autonomie. Elle ne vous dit pas si la recherche que vous envisagez est autorisée.</p>
+<p>Les textes cités dans cet article ne prévoient pas de démarche administrative générale pour le seul achat d’un détecteur. Ils encadrent en revanche certains usages. L’article L542-2 prévoit aussi que les publicités et les notices rappellent les règles de l’article L542-1, leurs motifs et les sanctions encourues.</p>
+<p>La première chose à préparer n’est donc pas seulement le matériel. C’est aussi le cadre de votre sortie : où, pour chercher quoi, avec quels accords et quelles autorisations ?</p>
+<h2>Utiliser : pourquoi l’objectif de la recherche compte</h2>
+<p>Voici le passage central de l’article L542-1 du Code du patrimoine :</p>
+<blockquote><p>« Nul ne peut utiliser du matériel permettant la détection d’objets métalliques, à l’effet de recherches de monuments et d’objets pouvant intéresser la préhistoire, l’histoire, l’art ou l’archéologie, sans avoir, au préalable, obtenu une autorisation administrative […] »</p></blockquote>
+<p>Ce texte vise une utilisation définie par la finalité de la recherche. Il ne suffit donc pas de regarder l’appareil : il faut aussi considérer ce que vous cherchez.</p>
+<p>Chercher des monnaies anciennes ou des objets historiques entre dans le champ de cette question. Présenter sa sortie comme un simple loisir ne permet pas, à lui seul, d’écarter les règles applicables.</p>
+<p>Inversement, réduire le texte à « tout détecteur est interdit partout » ferait disparaître cette précision sur la finalité. Pour un projet concret, mieux vaut décrire votre objectif et le lieu à la DRAC plutôt que de vous appuyer sur une formule trouvée en ligne.</p>
+<p>Des restrictions locales peuvent également s’appliquer, notamment dans des secteurs exposés aux munitions des conflits passés. Le choix du terrain mérite donc sa propre vérification.</p>
+<h2>Le propriétaire est d’accord : est-ce suffisant ?</h2>
+<figure><img loading="lazy" decoding="async" src="images/detecteur-accord-illustration.jpg" alt="L’accord du propriétaire est une étape distincte de l’autorisation administrative. Illustration créée par IA, issue du film Metal Track « Une poignée de main »."><figcaption>L’accord du propriétaire est une étape distincte de l’autorisation administrative. Illustration créée par IA, issue du film Metal Track « Une poignée de main ».</figcaption></figure>
+<p>L’accord du propriétaire règle la question de son consentement. Il ne remplace pas l’autorisation administrative lorsque celle-ci est nécessaire.</p>
+<p>L’article R542-1 prévoit une autorisation délivrée par arrêté du préfet de la région où se trouve le terrain. La demande comporte notamment l’identité, les compétences et l’expérience du demandeur, ainsi que la localisation, l’objectif scientifique et la durée des recherches. Si le terrain appartient à quelqu’un d’autre, le consentement écrit du propriétaire fait partie du dossier.</p>
+<p>Ce cadre explique pourquoi une demande ne se résume pas à « je souhaite essayer mon détecteur ». Dans sa réponse au Sénat du 28 novembre 2024, le ministère de la Culture évoque une compétence scientifique et un projet de recherche raisonné.</p>
+<p>Avant d’engager des démarches, demandez à la DRAC quelle procédure correspond à votre projet.</p>
+<h2>Trouver : une découverte ne se résume pas à son partage</h2>
+<p>Une découverte pouvant intéresser l’archéologie appelle une déclaration. Publier une photo dans un groupe ou enregistrer un point sur une carte ne remplace pas cette démarche.</p>
+<p>La déclaration se fait sans attendre auprès du maire de la commune concernée. Elle permet d’informer les services compétents et de déterminer les suites à donner.</p>
+<p>La question de la propriété de l’objet vient ensuite. La règle souvent résumée par « moitié pour l’inventeur, moitié pour le propriétaire » ne suffit pas à décrire le régime des biens archéologiques. Ne partez pas du principe que l’objet vous appartient : demandez aux services compétents ce qui s’applique à votre découverte.</p>
+<h2>Si l’objet ressemble à une munition</h2>
+<p>Un objet rouillé peut encore être dangereux. Si vous soupçonnez une munition ou un engin explosif, ne le manipulez pas, ne le déplacez pas et n’essayez pas de le nettoyer.</p>
+<p>Éloignez-vous et prévenez la police ou la gendarmerie au <b>17</b>. La fiche de la préfecture de l’Orne citée en sources demande aussi de limiter la diffusion de la découverte pour ne pas attirer les curieux. Suivez les consignes données par les services contactés.</p>
+<h2>Avant la première sortie</h2>
+<p>Prenez le temps de clarifier ces trois points :</p>
+<ol><li><b>Votre objectif.</b> Que cherchez-vous exactement, et quelles règles s’appliquent à cette recherche ?</li><li><b>Votre terrain.</b> Qui en est propriétaire, et existe-t-il des restrictions particulières sur ce secteur ?</li><li><b>Vos démarches.</b> Quels accords et quelles autorisations devez-vous obtenir avant de commencer ?</li></ol>
+<p>L’usage sans l’autorisation requise peut entraîner des sanctions et la confiscation du matériel. Les fouilles non autorisées et le défaut de déclaration d’une découverte relèvent aussi de dispositions spécifiques. Ces règles méritent d’être vérifiées avant la sortie, plutôt qu’après une découverte.</p>
+<p>Les réponses ministérielles et les propositions de réforme peuvent aider à comprendre les débats. Pour décider de ce que vous pouvez faire, c’est le droit en vigueur et la situation de votre projet qu’il faut examiner.</p>
+<p>Une carte aide à lire un terrain. Un carnet aide à conserver ses observations. Les outils de Metal Track peuvent accompagner cette préparation ; ils ne délivrent aucune autorisation de recherche.</p>
+<section class="blog-sources"><h2>Sources</h2>
+<ul><li><a href="https://www.culture.gouv.fr/catalogue-des-demarches-et-subventions/autorisation/utilisation-de-materiel-permettant-la-detection-d-objets-metalliques-a-l-effet-de-recherches-de-monuments-et-d-objets-pouvant-interesser-la-prehist" rel="noopener" target="_blank">Ministère de la Culture, démarche : utilisation de matériel permettant la détection d'objets métalliques</a></li></ul>
+<ul><li><a href="https://www.culture.gouv.fr/fr/regions/dac-martinique/disciplines-et-secteurs/archeologie/protection-et-conservation/detecteurs-de-metaux" rel="noopener" target="_blank">Direction des affaires culturelles de Martinique, détecteurs de métaux</a></li></ul>
+<ul><li><a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE2859.pdf" rel="noopener" target="_blank">Assemblée nationale, question écrite n° 2859, réponse du 13 décembre 2022</a></li></ul>
+<ul><li><a href="https://www.senat.fr/questions/base/2024/qSEQ241001286.html" rel="noopener" target="_blank">Sénat, question n° 01286, réponse du 28 novembre 2024</a></li></ul>
+<ul><li><a href="https://www.culture.gouv.fr/switchToLanguage/134854/fre-FR" rel="noopener" target="_blank">Ministère de la Culture, les découvertes archéologiques fortuites</a></li></ul>
+<ul><li><a href="https://www.culture.gouv.fr/Media/Thematiques/Securite-Surete/Fichiers/Liste-des-infractions-concernant-l-archeologie-avec-Natinf-janvier-2019" rel="noopener" target="_blank">Ministère de la Culture, liste des infractions en matière d'archéologie (NATINF), janvier 2019</a></li></ul>
+<ul><li><a href="https://www.orne.gouv.fr/contenu/telechargement/19730/158914/file/Fiche%20d%C3%A9minage%20-%20Que%20faire%20en%20cas%20de%20d%C3%A9couverte%20d%27un%20engin%20explosif.pdf" rel="noopener" target="_blank">Préfecture de l'Orne, fiche « Que faire en cas de découverte d'un engin explosif ? »</a></li></ul>
+<ul><li>Photographie aérienne : © IGN — Géoplateforme, Licence Ouverte, visuel déjà utilisé sur metaltrack.fr.</li></ul>
+<ul><li>Illustration du propriétaire : image du film Metal Track « Une poignée de main », créé par IA.</li></ul></section></div></article><aside class="blog-appel" aria-labelledby="blog-appel-titre"><h2 id="blog-appel-titre">Le terrain, avec Metal Track.</h2><p>Cartes IGN, relief LiDAR, cartes anciennes, trace de la sortie et carnet de trouvailles : retrouvez les outils de Metal Track pour préparer et garder une trace de vos sorties.</p><a class="bouton verre petit" href="/">Découvrir l’appli</a></aside></main><footer>Metal Track · éditeur : Bloo · contact : <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a> · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/blog/">Blog</a> · <a href="/confidentialite.html">Confidentialité</a> · <a href="/supprimer-mon-compte.html">Supprimer mon compte</a><br>Hébergeur : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</footer><script>
+(function () {
+  var SERVEUR = "https://kbcwxgsktwxkkrrspszc.supabase.co", CLE = "sb_publishable_1OzUVYWXyAZQTavFXFLVgQ_9JB-YQXh";
+  var moins = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // La barre se remplit quand on quitte le haut.
+  var barre = document.getElementById('barre');
+  // Sans grand visuel dessous (page des fonctions), elle reste pleine : en mode jour, ses liens clairs s'y perdraient.
+  var surPhoto = !!document.getElementById('haut');
+  function barreSuit() { barre.classList.toggle('pleine', !surPhoto || window.scrollY > 40); }
+  window.addEventListener('scroll', barreSuit, { passive: true }); barreSuit();
+  // Jour ou nuit : le choix est retenu sur cet appareil (sinon, celui de l'appareil).
+  var bascule = document.getElementById('theme'), racine = document.documentElement;
+  function nommeBascule() { bascule.setAttribute('aria-label', racine.dataset.theme === 'jour' ? 'Passer en mode nuit' : 'Passer en mode jour'); }
+  if (bascule) {
+    nommeBascule();
+    bascule.addEventListener('click', function () {
+      racine.dataset.theme = racine.dataset.theme === 'jour' ? 'nuit' : 'jour';
+      try { localStorage.setItem('theme', racine.dataset.theme); } catch (e) {}
+      nommeBascule();
+    });
+  }
+  // L'ACCROCHE : la ligne balaie seule à l'arrivée (de droite à gauche, puis revient au MILIEU : Bloo, 09/12, la poignée
+  // restait coupée au bord), le relief LiDAR se dévoile ; jamais à moins de 8 % d'un bord ;
+  // dès qu'on la touche, elle suit le doigt. Rien ne bouge si l'on a demandé moins d'animations.
+  var acc = document.getElementById('accroche');
+  if (acc) {
+    var glisse = acc.querySelector('input'), touche = false;
+    var pose = function (v) { acc.style.setProperty('--pos', v + '%'); glisse.value = v; };
+    glisse.addEventListener('input', function () { touche = true; pose(glisse.value); });
+    if (moins) pose(50);
+    else {
+      var t0 = null, D = 2600;
+      var doux = function (x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+      var pas = function (t) {
+        if (touche) return;
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / D);
+        pose(k < .65 ? 92 - 80 * doux(k / .65) : 12 + 38 * (1 - Math.pow(1 - (k - .65) / .35, 3)));
+        if (k < 1) requestAnimationFrame(pas);
+      };
+      setTimeout(function () { requestAnimationFrame(pas); }, 450);
+    }
+  }
+  // L'apparition au défilement.
+  var reveles = document.querySelectorAll('.revele');
+  if (moins || !('IntersectionObserver' in window)) { reveles.forEach(function (e) { e.classList.add('vu'); }); }
+  else {
+    var obs = new IntersectionObserver(function (vus) {
+      vus.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveles.forEach(function (e) { obs.observe(e); });
+  }
+  // Le curseur photo aérienne / carte, et ses onglets.
+  var cmp = document.getElementById('compare');
+  if (cmp) {
+    var curseur = cmp.querySelector('input');
+    var dessous = cmp.querySelector('.dessous'), dessus = cmp.querySelector('.dessus'), etiq = document.getElementById('etiq');
+    curseur.addEventListener('input', function () { cmp.style.setProperty('--pos', curseur.value + '%'); });
+    document.querySelectorAll('.onglets button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.onglets button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        dessous.src = 'cartes/photo-' + b.dataset.couche + '.jpg';
+        dessus.src = 'cartes/' + b.dataset.couche + '.jpg';
+        dessus.alt = b.textContent; etiq.textContent = b.textContent;
+        document.getElementById('explique').textContent = b.dataset.explique;
+      });
+    });
+  }
+  // « Devenir testeur » : l'adresse part au serveur de l'appli (`demander_test`), sans ouvrir d'appli mail.
+  var form = document.getElementById('inscription');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var champ = document.getElementById('adresse'), etat = document.getElementById('etat'), bouton = form.querySelector('button');
+    if (form.querySelector('.piege').value) return;
+    var adresse = champ.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adresse) || adresse.length > 254) {
+      etat.className = 'etat erreur'; etat.textContent = 'Cette adresse e-mail n’est pas complète.'; champ.focus(); return;
+    }
+    bouton.disabled = true; etat.className = 'etat'; etat.textContent = 'Envoi…';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var minuterie = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    fetch(SERVEUR + '/rest/v1/rpc/demander_test', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ adresse: adresse }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        form.reset(); etat.className = 'etat ok';
+        etat.textContent = 'C’est noté, merci ! Pas d’e-mail automatique : le lien du test arrivera à ' + adresse + ' quand nous vous aurons ajouté aux testeurs.';
+      })
+      .catch(function () {
+        etat.className = 'etat erreur';
+        etat.innerHTML = 'L’envoi n’a pas marché. Réessayez dans un moment, ou écrivez-nous à <a href="mailto:contact@metaltrack.fr?subject=Devenir%20testeur%20de%20Metal%20Track">contact@metaltrack.fr</a>.';
+      })
+      .then(function () { bouton.disabled = false; if (minuterie) clearTimeout(minuterie); });
+  });
+})();
+</script></body></html>
