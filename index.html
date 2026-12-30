@@ -316,7 +316,7 @@ section[id]{scroll-margin-top:64px}
 <li>Nous vous ajoutons à la liste des testeurs et vous envoyons le lien du test par e-mail.</li>
 <li>Installez depuis le Play Store, utilisez réellement l’application et restez inscrit au test au moins 14 jours.</li>
 </ol>
-<p class="petit">Aucun e-mail automatique : l’invitation arrive quand nous vous ajoutons au test, pas au moment où vous laissez votre adresse. Pour faire un retour, utilisez « Signaler un problème » dans l’appli ou écrivez à <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a>.</p>
+<p class="petit">Vous recevrez un accusé de réception par e-mail. L’invitation arrive ensuite quand nous vous ajoutons au test. Pour faire un retour, utilisez « Signaler un problème » dans l’appli ou écrivez à <a href="mailto:contact@metaltrack.fr">contact@metaltrack.fr</a>.</p>
 <form class="inscription" id="inscription" novalidate>
 <label class="libelle" for="adresse">Votre adresse Gmail</label>
 <div class="champ"><input id="adresse" name="adresse" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"
@@ -419,7 +419,7 @@ required maxlength="254" placeholder="exemple@gmail.com"><button class="bouton d
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         form.reset(); etat.className = 'etat ok';
-        etat.textContent = 'C’est noté, merci ! Pas d’e-mail automatique : le lien du test arrivera à ' + adresse + ' quand nous vous aurons ajouté aux testeurs.';
+        etat.textContent = 'C’est noté, merci ! Votre demande est enregistrée. Le lien du test arrivera à ' + adresse + ' quand nous vous aurons ajouté aux testeurs.';
       })
       .catch(function () {
         etat.className = 'etat erreur';
