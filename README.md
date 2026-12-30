@@ -1,34 +1,26 @@
 # Metal Track — APK Android
 
-Dépôt de distribution. Il ne contient **que les APK compilés**, aucun code source.
+Dépôt public de distribution de Metal Track. Le code source reste dans son dépôt de développement.
 
 ## Installer
 
-### 👉 [Télécharger Metal Track 2.3.1](https://github.com/Bloodie84/metaltrack-apk/raw/main/metal-track-2.3.1.apk)
+### 👉 [Télécharger Metal Track 4.46.1](https://github.com/Bloodie84/metaltrack-apk/raw/main/metal-track-4.46.1.zip)
 
-Ouvrez ce lien **depuis le téléphone**. Le fichier se télécharge, il n'y a plus
-qu'à l'ouvrir pour l'installer. Android demandera d'autoriser l'installation
-depuis cette source : c'est normal pour une application distribuée hors Play
-Store.
+Décompresser le ZIP, puis ouvrir l’APK sur le téléphone. [APK direct](https://github.com/Bloodie84/metaltrack-apk/raw/main/metal-track-4.46.1.apk).
 
-Aucun compte GitHub n'est nécessaire.
+Depuis une version 4.30 ou plus récente, installer la mise à jour par-dessus l’application existante, **sans désinstaller**, pour conserver ses données. Pour une version plus ancienne, exporter ses données avant toute désinstallation et lire `INSTALLER.txt` dans le ZIP.
 
-⚠️ **Si une version précédente de Metal Track est installée, la désinstaller
-d'abord.** L'identifiant de l'application a changé en 2.3.0 : Android considère
-qu'il s'agit d'une application différente et refusera la mise à jour.
+Aucun compte GitHub n’est nécessaire. Application Android pour processeur arm64, signée avec la clé de Metal Track.
 
-## À savoir
+## Dans cette version
 
-- **Android uniquement**, processeurs arm64 (tous les téléphones récents).
-- L'application est signée avec une clé de développement : Android affichera un
-  avertissement à l'installation, c'est normal hors Play Store.
-- Metal Track fonctionne **hors réseau** pour le GPS, l'enregistrement des sorties
-  et les trouvailles. Seul l'affichage des fonds de carte demande une connexion.
-- Pensez à désactiver l'optimisation de batterie pour Metal Track, sans quoi
-  certains téléphones (Xiaomi, Huawei, Samsung) coupent le suivi GPS quand
-  l'écran s'éteint.
+- GPS compact à droite du lever/coucher, avec satellites utilisés et reçus ; Calques → Bandeaux permet de masquer séparément Soleil et GPS.
+- Photos du forum préparées en JPEG plus léger et vérifiées sans position GPS avant envoi.
+- Données pays et images de carte distinguées ; téléchargement unique par pays et récupération après interruption.
+- Sauvegardes renforcées ; 15 localisations de trésors contradictoires suspendues et 1 734 liens de catalogues rétablis. Les sources archéologiques ne sont pas toutes confirmées individuellement.
+
+Le GPS, les sorties et les trouvailles fonctionnent sans réseau. Les packs pays conservent leurs données ; les images de carte nécessitent du réseau ou une zone enregistrée hors ligne. La tenue du GPS écran éteint dépend aussi des réglages d’économie d’énergie du téléphone.
 
 ## Cartographie
 
-Fonds et calques fournis par la Géoplateforme IGN : orthophotos, Plan IGN v2,
-ombrage du MNT LiDAR HD, et carte de Cassini (IGN / Archives nationales).
+France : Géoplateforme IGN. Autres pays : fonds et services disponibles selon leur couverture. Les sources, précisions et licences sont indiquées dans l’application, Plus → Sources et licences.
