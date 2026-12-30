@@ -8,7 +8,9 @@ Dépôt public de distribution de Metal Track. Le code source reste dans son dé
 
 Décompresser le ZIP, puis ouvrir l’APK sur le téléphone. [APK direct](https://github.com/Bloodie84/metaltrack-apk/raw/main/metal-track-4.46.1.apk).
 
-Depuis une version 4.30 ou plus récente, installer la mise à jour par-dessus l’application existante, **sans désinstaller**, pour conserver ses données. Pour une version plus ancienne, exporter ses données avant toute désinstallation et lire `INSTALLER.txt` dans le ZIP.
+**Si l’app actuelle vient du Play Store : effectuer la mise à jour depuis le Play Store.** Google signe cette version avec une autre clé ; l’APK de ce dépôt ne la remplace pas directement. Garder l’application installée pour préserver ses données. [Fichier AAB et marche à suivre pour le développeur](POUR-PLAY-STORE.md).
+
+Pour une installation précédente par APK officiel hors Play Store, depuis la 4.30.0 et avec la même signature, installer par-dessus **sans désinstaller**. Lire `INSTALLER.txt` en cas de refus ou de version plus ancienne.
 
 Aucun compte GitHub n’est nécessaire. Application Android pour processeur arm64, signée avec la clé de Metal Track.
 
